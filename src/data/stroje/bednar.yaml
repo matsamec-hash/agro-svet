@@ -5,10 +5,10 @@ founded: 1997
 website: https://www.bednar.com/
 wikipedia: https://cs.wikipedia.org/wiki/BEDNAR_FMT
 wikidata: https://www.wikidata.org/wiki/Q36877873
-hero_image: /images/stroje/bednar/bednar-hero.webp
-hero_credit: MarcelX42
-hero_credit_url: https://commons.wikimedia.org/wiki/File:Bednar_Matador_MO_4500_Agritechnica_2025_(DSC06214).jpg
-hero_license: CC BY-SA 4.0
+hero_image: /images/stroje/bednar/bednar-omega-oo.webp
+hero_credit: Využito se svolením společnosti Bednar fmt
+hero_credit_url: https://www.bednar.com/en/
+hero_license: Se svolením výrobce
 description: >
   BEDNAR FMT je český výrobce prémiových strojů pro zpracování půdy, setí a aplikaci hnojiv,
   založený v roce 1997 v Rychnově nad Kněžnou. Firma vyrábí robustní stroje pro velké provozy
@@ -21,6 +21,10 @@ categories:
     series:
       - slug: omega
         name: OMEGA
+        image_url: /images/stroje/bednar/bednar-omega-oo.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: omega
         subcategory: seci-stroje-pneumaticke
         description: |
@@ -32,6 +36,10 @@ categories:
         models:
           - slug: omega-oo
             name: OMEGA OO
+            image_url: /images/stroje/bednar/bednar-omega-oo.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/omega-oo_l/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/omega-oo_l/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 200
@@ -39,28 +47,20 @@ categories:
             typ_zavesu: tazeny
           - slug: omega-of
             name: OMEGA OF
+            image_url: /images/stroje/bednar/bednar-omega-of.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/omega-oo_fl/
+            image_license: Se svolením výrobce
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 220
             prikon_traktor_hp_max: 400
             typ_zavesu: tazeny
-      - slug: ferox
-        name: FEROX
-        family: ferox
-        subcategory: seci-stroje-pneumaticke
-        description: |
-          FEROX je rychlostní pneumatický secí stroj BEDNAR optimalizovaný pro vysoké pracovní
-          rychlosti až 18 km/h. Krátká pracovní délka, agresivní disková sekce a přesné dávkování
-          umožňují vysokou plošnou výkonnost na velkých honech. Záběr 4–6 m, ideální pro
-          kombinaci s předzpracováním půdy.
-        models:
-          - slug: ferox-fo
-            name: FEROX FO
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 180
-            prikon_traktor_hp_max: 300
-            typ_zavesu: tazeny
       - slug: corsa
         name: CORSA
+        image_url: /images/stroje/bednar/bednar-corsa-cn.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: corsa
         subcategory: seci-stroje-presne
         description: |
@@ -71,6 +71,10 @@ categories:
         models:
           - slug: corsa-cn
             name: CORSA CN
+            image_url: /images/stroje/bednar/bednar-corsa-cn.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/corsa-cn/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/corsa-cn/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 150
@@ -78,6 +82,10 @@ categories:
             typ_zavesu: tazeny
       - slug: ferti-box
         name: FERTI-BOX
+        image_url: /images/stroje/bednar/bednar-ferti-box-fb.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: ferti-box
         subcategory: seci-kombinace
         description: |
@@ -88,6 +96,10 @@ categories:
         models:
           - slug: ferti-box-fb
             name: FERTI-BOX FB
+            image_url: /images/stroje/bednar/bednar-ferti-box-fb.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/ferti-box-fb/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/ferti-box-fb/
             prikon_traktor_hp_min: 150
             prikon_traktor_hp_max: 400
@@ -97,6 +109,10 @@ categories:
     series:
       - slug: terraland
         name: TERRALAND
+        image_url: /images/stroje/bednar/bednar-terraland-to.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: terraland
         subcategory: kyprice
         description: |
@@ -107,6 +123,10 @@ categories:
         models:
           - slug: terraland-tn
             name: TERRALAND TN
+            image_url: /images/stroje/bednar/bednar-terraland-tn.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/terraland-tn/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland-tn/
             pracovni_zaber_m: 3
             prikon_traktor_hp_min: 200
@@ -114,6 +134,10 @@ categories:
             typ_zavesu: neseny
           - slug: terraland-to
             name: TERRALAND TO
+            image_url: /images/stroje/bednar/bednar-terraland-to.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/terraland-to/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland-to/
             pracovni_zaber_m: 5
             prikon_traktor_hp_min: 300
@@ -121,16 +145,20 @@ categories:
             typ_zavesu: tazeny
           - slug: terraland-do
             name: TERRALAND DO
+            image_url: /images/stroje/bednar/bednar-terraland-do.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/terraland_do/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland_do/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 350
             prikon_traktor_hp_max: 500
             typ_zavesu: tazeny
       - slug: swifter
-        image_url: /images/stroje/bednar/bednar-swifter.webp
-        image_credit_url: https://commons.wikimedia.org/wiki/File:Bednar_swifterdisc.jpg
-        image_credit: Blonder1984
-        image_license: CC BY-SA 4.0
+        image_url: /images/stroje/bednar/bednar-swifter-so.webp
+        image_credit_url: https://www.bednar.com/en/
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_license: Se svolením výrobce
         name: SWIFTER
         family: swifter
         subcategory: kompaktomaty
@@ -142,6 +170,10 @@ categories:
         models:
           - slug: swifter-so
             name: SWIFTER SO
+            image_url: /images/stroje/bednar/bednar-swifter-so.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/swifter-so_f/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-so_f/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 150
@@ -149,6 +181,10 @@ categories:
             typ_zavesu: neseny
           - slug: swifter-sm
             name: SWIFTER SM
+            image_url: /images/stroje/bednar/bednar-swifter-sm.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/swifter-sm/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-sm/
             pracovni_zaber_m: 10
             prikon_traktor_hp_min: 250
@@ -156,6 +192,10 @@ categories:
             typ_zavesu: tazeny
           - slug: swifter-sn
             name: SWIFTER SN
+            image_url: /images/stroje/bednar/bednar-swifter-sn.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/swifter-sn/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-sn/
             pracovni_zaber_m: 15
             prikon_traktor_hp_min: 350
@@ -163,6 +203,10 @@ categories:
             typ_zavesu: tazeny
       - slug: atlas
         name: ATLAS
+        image_url: /images/stroje/bednar/bednar-atlas-ao.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: atlas
         subcategory: podmitace-diskove
         description: |
@@ -173,6 +217,10 @@ categories:
         models:
           - slug: atlas-ao
             name: ATLAS AO
+            image_url: /images/stroje/bednar/bednar-atlas-ao.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/atlas-ao_profi/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/atlas-ao_profi/
             pracovni_zaber_m: 4
             prikon_traktor_hp_min: 150
@@ -180,6 +228,10 @@ categories:
             typ_zavesu: neseny
           - slug: atlas-an
             name: ATLAS AN
+            image_url: /images/stroje/bednar/bednar-atlas-an.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/atlas-an_profi/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/atlas-an_profi/
             pracovni_zaber_m: 8
             prikon_traktor_hp_min: 250
@@ -192,10 +244,10 @@ categories:
             prikon_traktor_hp_max: 600
             typ_zavesu: tazeny
       - slug: fenix
-        image_url: /images/stroje/bednar/bednar-fenix.webp
-        image_credit_url: https://commons.wikimedia.org/wiki/File:Bednar_Grubber.jpg
-        image_credit: Blonder1984
-        image_license: CC BY-SA 4.0
+        image_url: /images/stroje/bednar/bednar-fenix-fn.webp
+        image_credit_url: https://www.bednar.com/en/
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_license: Se svolením výrobce
         name: FENIX
         family: fenix
         subcategory: podmitace-radlickove
@@ -207,6 +259,10 @@ categories:
         models:
           - slug: fenix-fn
             name: FENIX FN
+            image_url: /images/stroje/bednar/bednar-fenix-fn.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/fenix-fn/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/fenix-fn/
             pracovni_zaber_m: 4
             prikon_traktor_hp_min: 150
@@ -214,6 +270,10 @@ categories:
             typ_zavesu: neseny
           - slug: fenix-fo
             name: FENIX FO
+            image_url: /images/stroje/bednar/bednar-fenix-fo.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/fenix-fo-profi/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/fenix-fo-profi/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 250
@@ -221,6 +281,10 @@ categories:
             typ_zavesu: tazeny
       - slug: versatill
         name: VERSATILL
+        image_url: /images/stroje/bednar/bednar-versatill-vo.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: versatill
         subcategory: podmitace-radlickove
         description: |
@@ -230,44 +294,21 @@ categories:
         models:
           - slug: versatill-vo
             name: VERSATILL VO
+            image_url: /images/stroje/bednar/bednar-versatill-vo.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/versatill-vo_l/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/versatill-vo_l/
             pracovni_zaber_m: 5
             prikon_traktor_hp_min: 200
             prikon_traktor_hp_max: 350
             typ_zavesu: tazeny
-      - slug: kor
-        name: KOR
-        family: kor
-        subcategory: podmitace-diskove
-        description: |
-          KOR je kompaktní nesený diskový podmítač BEDNAR pro menší a střední farmy. Disky 510 mm
-          v X-uspořádání zajišťují agresivní řez a promíchání. Záběr 2,5–4 m, vhodný pro traktory
-          od 100 HP. Model KO je dostupný pouze v neseném provedení.
-        models:
-          - slug: kor-ko
-            name: KOR KO
-            pracovni_zaber_m: 3
-            prikon_traktor_hp_min: 100
-            prikon_traktor_hp_max: 200
-            typ_zavesu: neseny
-      - slug: mulchfarmer
-        name: MULCHFARMER
-        family: mulchfarmer
-        subcategory: kyprice
-        description: |
-          MULCHFARMER je kombinovaný kypřič BEDNAR navržený pro mulch-till technologii. Spojuje
-          diskovou sekci, radličky a pěch v jedné jízdě, což umožňuje přípravu půdy s vysokým
-          podílem rostlinných zbytků. Záběr 4–6 m, model MF zvládá náročné podmínky po kukuřici
-          a řepce.
-        models:
-          - slug: mulchfarmer-mf
-            name: MULCHFARMER MF
-            pracovni_zaber_m: 5
-            prikon_traktor_hp_min: 250
-            prikon_traktor_hp_max: 400
-            typ_zavesu: tazeny
       - slug: strip-master
         name: STRIP-MASTER
+        image_url: /images/stroje/bednar/bednar-strip-master-sm.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: strip-master
         subcategory: kyprice
         description: |
@@ -278,12 +319,20 @@ categories:
         models:
           - slug: strip-master-sm
             name: STRIP-MASTER SM
+            image_url: /images/stroje/bednar/bednar-strip-master-sm.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/strip-master/
+            image_license: Se svolením výrobce
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 250
             prikon_traktor_hp_max: 400
             typ_zavesu: tazeny
       - slug: row-master
         name: ROW-MASTER
+        image_url: /images/stroje/bednar/bednar-row-master-rn.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: row-master
         subcategory: kyprice
         description: |
@@ -294,6 +343,10 @@ categories:
         models:
           - slug: row-master-rn
             name: ROW-MASTER RN
+            image_url: /images/stroje/bednar/bednar-row-master-rn.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/row-master-rn/
+            image_license: Se svolením výrobce
             url: https://www.bednar.com/en/row-master-rn/
             pracovni_zaber_m: 6
             prikon_traktor_hp_min: 100
@@ -301,6 +354,10 @@ categories:
             typ_zavesu: neseny
       - slug: presspack
         name: PRESSPACK
+        image_url: /images/stroje/bednar/bednar-presspack-pp.webp
+        image_credit: Využito se svolením společnosti Bednar fmt
+        image_credit_url: https://www.bednar.com/en/
+        image_license: Se svolením výrobce
         family: presspack
         subcategory: valce
         description: |
@@ -311,22 +368,11 @@ categories:
         models:
           - slug: presspack-pp
             name: PRESSPACK PP
+            image_url: /images/stroje/bednar/bednar-presspack-pp.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/v-presspack-vt-profi/
+            image_license: Se svolením výrobce
             pracovni_zaber_m: 4
             prikon_traktor_hp_min: 100
             prikon_traktor_hp_max: 250
             typ_zavesu: neseny
-      - slug: presser
-        name: PRESSER
-        family: presser
-        subcategory: valce
-        description: |
-          PRESSER PE je tažený pres-válec BEDNAR za pluhem pro průběžnou reconsolidaci ornice
-          během orby. Eliminuje druhý přejezd s válcem a umožňuje rovnou návaznost na setí.
-          Záběry odpovídají velikosti pluhu, model PE pro 5–9 radlicové pluhy.
-        models:
-          - slug: presser-pe
-            name: PRESSER PE
-            pracovni_zaber_m: 3
-            prikon_traktor_hp_min: 150
-            prikon_traktor_hp_max: 300
-            typ_zavesu: tazeny

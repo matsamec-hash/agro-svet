@@ -14,6 +14,21 @@ const ZAKAZANI_AUTORI = /^(wikimedia commons|commons|wikipedia|unknown|unknown a
 /** Licence, u kterých se jméno autora uvádět nemusí. */
 const BEZ_ATRIBUCE = /(^|\b)(cc0|public domain|volné dílo|pd-)/i;
 const ZAKAZANE_LICENCE = /(editorial|press use|press only|volné užití)/i;
+/**
+ * Výslovné svolení držitele práv (ne volná licence, ne domněnka o „press use").
+ * Projde jen přesně vyjmenovaná dvojice výrobce + znění kreditu + web, odkud fotka
+ * je — žádné obecné uvolnění testu. Další výrobce = nový řádek tady, až bude svolení.
+ *  - BEDNAR FMT: svolení používat fotky jejich techniky (user, 7. 12. 2026).
+ */
+const SVOLENI_VYROBCE = [
+  {
+    licence: 'Se svolením výrobce',
+    autor: 'Využito se svolením společnosti Bednar fmt',
+    zdroj: /^https:\/\/www\.bednar\.com\//,
+  },
+];
+const jeSvoleniVyrobce = (z: { licence?: string; autor?: string; zdroj?: string }) =>
+  SVOLENI_VYROBCE.some((s) => z.licence === s.licence && z.autor === s.autor && s.zdroj.test(z.zdroj ?? ''));
 
 function souboryYaml(dir: string): string[] {
   const out: string[] = [];
@@ -77,7 +92,9 @@ describe('atribuce fotek', () => {
 
   it('licence je rozpoznatelně volná, ne domněnka o „press use"', () => {
     const VOLNA = /(cc0|cc by|public domain|volné dílo|gfdl|pd-)/i;
-    const spatne = sKreditem.filter((z) => !z.licence || !VOLNA.test(z.licence));
+    const spatne = sKreditem
+      .filter((z) => !jeSvoleniVyrobce(z))
+      .filter((z) => !z.licence || !VOLNA.test(z.licence));
     expect(spatne.map((z) => `${z.img} → ${z.licence}`)).toEqual([]);
   });
 });

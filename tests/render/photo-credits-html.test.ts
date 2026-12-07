@@ -88,6 +88,13 @@ describe('atribuce ve vyrenderovaném HTML', () => {
     for (const item of pool) {
       const lic = licenses[item.lc];
       expect(lic?.n, `karta ${item.i} bez názvu licence`).toBeTruthy();
+      // Svolení výrobce (Bednar) žádný text licence nemá — místo něj nese přesné
+      // znění kreditu a odkaz na web výrobce.
+      if (lic.n === 'Se svolením výrobce') {
+        expect(item.a, `karta ${item.i} bez znění kreditu`).toBe('Využito se svolením společnosti Bednar fmt');
+        expect(item.z, `karta ${item.i} bez odkazu na web výrobce`).toMatch(/^https:\/\/www\.bednar\.com\//);
+        continue;
+      }
       // Volné dílo autora ani odkaz na text licence nemá — a mít nemusí.
       if (!requiresAuthor(lic.n)) continue;
       expect(item.a, `karta ${item.i} bez autora`).toBeTruthy();

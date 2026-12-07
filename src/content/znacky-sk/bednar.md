@@ -30,7 +30,7 @@ Bednar stavia techniku okolo troch oblastí:
 
 ## Portfólio
 
-Katalóg Bednar na agro-svět.cz zahŕňa 17 modelových radov pre spracovanie pôdy a sejbu.
+Katalóg Bednar na agro-svět.cz zahŕňa 11 modelových radov pre spracovanie pôdy a sejbu.
 
 ## Zastúpenie v ČR
 

@@ -212,10 +212,12 @@ if (model.specs) {
 
 const totalSpecCount = performanceSpecs.length + drivetrainSpecs.length + dimensionSpecs.length + otherSpecs.length;
 
-const heroPhoto = series.image_url || categoryHero[category] || '/images/traktor.webp';
-const heroCreditUrl: string | null = series.image_url ? (series.image_credit_url || null) : null;
-const heroCreditAuthor: string | null = series.image_url ? (series.image_credit || null) : null;
-const heroCreditLicense: string | null = series.image_url ? (series.image_license || null) : null;
+// Vlastní fotka modelu (`model.image_url`) má přednost před fotkou řady; kredit jde vždy s ní.
+const heroSource = model.image_url ? model : series.image_url ? series : null;
+const heroPhoto = heroSource?.image_url || categoryHero[category] || '/images/traktor.webp';
+const heroCreditUrl: string | null = heroSource ? (heroSource.image_credit_url || null) : null;
+const heroCreditAuthor: string | null = heroSource ? (heroSource.image_credit || null) : null;
+const heroCreditLicense: string | null = heroSource ? (heroSource.image_license || null) : null;
 const wholeSeriesText = '\n' + tf(locale, 'cat.s.d.wholeSeries', { series: seriesNameClean }) + ' ';
 const compareLinkText = '\n' + tr('cat.s.d.compareLink') + '\n';
 const ebProcessedText = '\n' + tr('cat.s.d.ebProcessed') + ' ';
