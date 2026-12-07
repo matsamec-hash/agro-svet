@@ -53,6 +53,7 @@ import {
   type BazarListingRow,
 } from '../../../mcp/src/tools/bazar.js';
 import { createServerClient } from '../../lib/supabase';
+import { BAZAR_OTEVRENO } from '../../lib/config';
 import { checkMcpRateLimit, clientIpFrom } from '../../lib/mcp-ratelimit';
 
 export const prerender = false;
@@ -117,6 +118,8 @@ const datasets = buildDatasets();
  *   whole table.
  */
 const fetchBazar: BazarFetcher = async (args): Promise<BazarListingRow[]> => {
+  // Pozastavený bazar (lib/config.ts): nástroj search_bazar vrací prázdný výsledek.
+  if (!BAZAR_OTEVRENO) return [];
   const supabase = createServerClient();
   let q = supabase
     .from('bazar_listings')

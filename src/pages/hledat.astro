@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { createAnonClient } from '../lib/supabase';
 import { getAllModels } from '../lib/stroje';
 import { getAllPlemena } from '../lib/plemena';
-import { AGRO_SVET_SITE_ID as SITE_ID } from '../lib/config';
+import { AGRO_SVET_SITE_ID as SITE_ID, BAZAR_OTEVRENO } from '../lib/config';
 import {
   useTranslations,
   tf,
@@ -157,7 +157,7 @@ if (query.length >= 2) {
   }
 
   // Bazar (cs-only — viz SEARCH_GROUP_SECTIONS)
-  if (has('bazar')) {
+  if (has('bazar') && BAZAR_OTEVRENO) {
     const { data: listings } = await supabase
       .from('bazar_listings')
       .select('id, title, price, location, category, brand, year_of_manufacture, power_hp, created_at')

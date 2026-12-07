@@ -1,0 +1,58 @@
+---
+// Zástupná stránka pozastaveného bazaru (BAZAR_OTEVRENO = false, viz lib/config.ts).
+// Middleware na ni přepíše každou zavřenou /bazar cestu; je i přímo na /bazar/brzy/.
+export const prerender = false;
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout
+  title="Agro bazar — otvíráme brzy | agro-svět.cz"
+  description="Agro bazar zemědělské techniky právě připravujeme. Otvíráme brzy."
+  noindex={true}
+>
+  <section class="brzy">
+    <p class="brzy-kicker">Agro bazar</p>
+    <h1>Otvíráme brzy</h1>
+    <p class="brzy-lead">
+      Bazar zemědělské techniky právě dolaďujeme. Jakmile bude hotový, najdete tu traktory, stroje,
+      náhradní díly, pozemky i zvířata — inzerci zdarma.
+    </p>
+    <p class="brzy-links">
+      Zatím se podívejte na <a href="/stroje/">katalog zemědělské techniky</a>
+      nebo na <a href="/novinky/">aktuální novinky</a>.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .brzy {
+    max-width: 38rem;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 5rem;
+    text-align: center;
+  }
+  .brzy-kicker {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #4a4a52;
+  }
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+  }
+  .brzy-lead {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .brzy-links {
+    margin: 0;
+    color: #4a4a52;
+  }
+  .brzy-links a {
+    font-weight: 700;
+  }
+</style>

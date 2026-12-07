@@ -10,7 +10,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { getAllBrands, getAllModels, FUNCTIONAL_GROUPS } from '../lib/stroje';
 import { TIER_LISTS } from '../lib/tier-lists';
-import { SITE_URL } from '../lib/config';
+import { SITE_URL, BAZAR_OTEVRENO } from '../lib/config';
 
 export const prerender = true;
 
@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
   // Header
   lines.push('# agro-svět.cz');
   lines.push('');
-  lines.push('> Český zemědělský portál — encyklopedie strojů, bazar techniky, dotace SZP 2023–2027, statistiky komodit a praktické návody.');
+  lines.push(`> Český zemědělský portál — encyklopedie strojů, ${BAZAR_OTEVRENO ? 'bazar techniky, ' : ''}dotace SZP 2023–2027, statistiky komodit a praktické návody.`);
   lines.push('');
   lines.push('Provozovatel: Samec Digital s.r.o. (IČO 29547539), Katovice. Kontakt: info@samecdigital.com.');
   lines.push('Obsah v češtině pro CZ zemědělce, dealery, agronomy a hobby farmáře.');
@@ -125,13 +125,15 @@ export const GET: APIRoute = async () => {
     lines.push('');
   }
 
-  // Bazar
-  lines.push('## Bazar techniky');
-  lines.push('');
-  lines.push(`- [Inzeráty](${SITE_URL}/bazar/) — aktuální nabídka B2C i B2B`);
-  lines.push(`- [Mapa inzerátů](${SITE_URL}/bazar/mapa/) — geocoded listings`);
-  lines.push(`- [Topování inzerátů](${SITE_URL}/bazar/topovani/) — placené zvýraznění od 99 Kč`);
-  lines.push('');
+  // Bazar (pozastavený — BAZAR_OTEVRENO v lib/config.ts)
+  if (BAZAR_OTEVRENO) {
+    lines.push('## Bazar techniky');
+    lines.push('');
+    lines.push(`- [Inzeráty](${SITE_URL}/bazar/) — aktuální nabídka B2C i B2B`);
+    lines.push(`- [Mapa inzerátů](${SITE_URL}/bazar/mapa/) — geocoded listings`);
+    lines.push(`- [Topování inzerátů](${SITE_URL}/bazar/topovani/) — placené zvýraznění od 99 Kč`);
+    lines.push('');
+  }
 
   // Comparator
   lines.push('## Srovnání modelů');
@@ -154,7 +156,7 @@ export const GET: APIRoute = async () => {
   lines.push('## Strojová rozhraní (pro AI a vývojáře)');
   lines.push('');
   lines.push(`- [MCP server](${SITE_URL}/mcp/) — Model Context Protocol, \`POST ${SITE_URL}/api/mcp/\`, bez klíče, jen pro čtení.`);
-  lines.push('  Nástroje: `list_datasets`, `get_commodity_prices`, `compare_countries`, `search_crop_varieties`, `search_machinery`, `search_bazar`.');
+  lines.push(`  Nástroje: \`list_datasets\`, \`get_commodity_prices\`, \`compare_countries\`, \`search_crop_varieties\`, \`search_machinery\`${BAZAR_OTEVRENO ? ', \`search_bazar\`' : ''}.`);
   lines.push(`- [CSV — ceny komodit](${SITE_URL}/statistiky/komodity.csv) — všechny řady, měsíčně od 2010 (oddělovač středník, UTF-8).`);
   lines.push(`- [JSON — ceny komodit](${SITE_URL}/statistiky/commodity-data.json) — řady + pětileté sezónní průměry.`);
   lines.push(`- [RSS novinek](${SITE_URL}/rss.xml)`);

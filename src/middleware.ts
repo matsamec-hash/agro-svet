@@ -4,6 +4,7 @@ import { stripLocale, localizePath } from './i18n/utils';
 import { legacyRedirectTarget } from './lib/legacy-redirects';
 import { isRetiredLocale, isWithdrawnPath } from './i18n/config';
 import { isLockedSectionPath } from './i18n/nav';
+import { isBazarClosedPage, isBazarClosedApi, BAZAR_BRZY_PATH } from './lib/bazar-brzy';
 import { isPrerenderedRewriteError } from './lib/prerendered-rewrite';
 import { applySecurityHeaders } from './lib/security-headers';
 import {
@@ -266,6 +267,32 @@ const handleRequest = defineMiddleware(async (context, next) => {
         return applyGateHeaders(redirect(`/unlock/?next=${encodeURIComponent(nextPath)}`), { redirect: true });
       }
     }
+  }
+  // ---------------------------------------------------------------------------
+
+  // ---- Pozastavený bazar (BAZAR_OTEVRENO = false, lib/config.ts) --------------
+  // Veřejná část bazaru se nahradí stránkou „Otvíráme brzy". Rewrite, ne redirect:
+  // URL navenek zůstává a bot dostane noindex. Zapisující požadavky (POST na
+  // formuláře) a API dostanou 503 — nic se při zavřeném bazaru neukládá.
+  // Admin (/admin/bazar), cron joby a přihlášení tu vyjmuté jsou (viz bazar-brzy.ts).
+  if (isBazarClosedPage(strippedPath)) {
+    if (context.request.method !== 'GET' && context.request.method !== 'HEAD') {
+      return new Response('Bazar je dočasně pozastaven.', {
+        status: 503,
+        headers: { 'Retry-After': '86400', 'Cache-Control': 'no-store' },
+      });
+    }
+    locals.user = null;
+    const closed = await next(BAZAR_BRZY_PATH);
+    closed.headers.set('X-Robots-Tag', 'noindex, follow');
+    closed.headers.set('Cache-Control', 'public, max-age=300, s-maxage=300');
+    return closed;
+  }
+  if (isBazarClosedApi(strippedPath)) {
+    return new Response(JSON.stringify({ error: 'bazar_paused' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json', 'Retry-After': '86400', 'Cache-Control': 'no-store' },
+    });
   }
   // ---------------------------------------------------------------------------
 

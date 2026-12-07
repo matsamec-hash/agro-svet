@@ -3,6 +3,7 @@
 // Dřív to byla jedna routa s ~40 tisíci URL v jednom 8MB souboru — Google to
 // sice zvládne, ale v Search Consoli pak nejde poznat, KTERÁ sekce se
 // neindexuje. Dělení podle sekcí dělá pokrytí čitelným.
+import { isBazarClosedPage } from './bazar-brzy';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { sitemapSection, type SitemapSection } from './sitemap-sections';
@@ -693,8 +694,12 @@ export async function buildSitemapEntries(): Promise<UrlEntry[]> {
   // Ty čtyři pushe se schválně nemažou — jazyk se vrací smazáním řádku
   // z RETIRED_LOCALES, ne dohledáváním, co se kde odmazalo.
   return urls.filter((u) => {
-    const seg = new URL(u.loc).pathname.split('/')[1] ?? '';
-    return !isRetiredLocale(seg);
+    const { pathname } = new URL(u.loc);
+    const seg = pathname.split('/')[1] ?? '';
+    if (isRetiredLocale(seg)) return false;
+    // Pozastavený bazar (BAZAR_OTEVRENO = false): do sitemapy nepatří nic z /bazar.
+    // Index pak sekci `bazar` sám vynechá (count 0) a /sitemap/bazar.xml dá 404.
+    return !(isBazarClosedPage(pathname) && seg === 'bazar');
   });
 }
 

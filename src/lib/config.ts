@@ -4,6 +4,17 @@
 export const AGRO_SVET_SITE_ID = 'cadc73fd-6bd9-4dc5-a0da-ea33725762e1';
 export const SITE_URL = 'https://agro-svet.cz';
 
+// Bazar je POZASTAVENÝ — veřejně se ukazuje stránka „Otvíráme brzy" (/bazar/brzy/).
+// Dřív (2026-06-09) se bazar „schoval" jen z nav + footeru + homepage, ale všechny
+// /bazar stránky zůstaly dostupné přímou URL, v sitemapě i v Googlu. Tahle vlajka
+// zavírá celou veřejnou část: middleware (lib/bazar-brzy.ts) ukáže „Otvíráme brzy"
+// místo výpisu, detailu, kategorií, mapy, registrace i formuláře, sitemapa bazar
+// vynechá, vyhledávání, MCP search_bazar a llms.txt o něm mlčí. Zůstává otevřené jen
+// přihlášení (admin + fotosoutěž přes něj chodí), pravidla a hlášení závadného obsahu
+// (DSA). Admin /admin/bazar a cron joby jedou dál. Data v DB se nemažou.
+// Otevření = přepnout na `true`.
+export const BAZAR_OTEVRENO = false;
+
 // Topování (placené zvýraznění inzerátu) je dočasně vypnuté — čeká na spuštění
 // online platby (Stripe). Zpět zapneš přepnutím na `true`; vstupní CTA, stránka
 // /bazar/moje/[id]/topovat i API /api/bazar/featured/request se řídí touto vlajkou.
