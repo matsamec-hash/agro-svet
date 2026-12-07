@@ -400,6 +400,16 @@ export const EXTRA_CREDITS: Record<string, PhotoCredit> = {
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Tractor_New_Holland_T6.165_plowing_(Zadobrova,_Ljubljana).jpg',
   },
+  // Dlaždice „Stroje" v ImageAccordionu od 7. 12. 2026 (dřív traktor.webp).
+  // Originál stažený ručně z unsplash.com (soubor darla-hueske-fqoq39Jj5us-
+  // unsplash.jpg, ID shodné se zdrojem); popis na stránce fotky: dvě zelené
+  // žací mlátičky John Deere na poli pšenice, Richardton, Severní Dakota.
+  '/images/stroje-kombajny.webp': {
+    author: 'Darla Hueske',
+    license: 'Unsplash License',
+    licenseUrl: 'https://unsplash.com/license',
+    source: 'https://unsplash.com/photos/two-green-combines-in-a-large-wheat-field-fqoq39Jj5us',
+  },
   '/images/kombajn.webp': {
     author: 'Graham Robson',
     license: 'CC BY-SA 2.0',
