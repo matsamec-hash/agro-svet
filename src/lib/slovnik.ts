@@ -2252,7 +2252,6 @@ ROI: zvýšení pH o 0,5 jednotky obvykle vede k +5–15 % výnosu cereálií dl
 **Top značky**:
 - **Joskin** (BE) — Trans-Cap, KTP. Prémium.
 - **Strom** (CZ) — Vario, Master. Tuzemská kvalita.
-- **Bednar** (CZ) — Atlas. Cenově atraktivní.
 - **Conow** (DE) — TMH série.
 - **Krampe** (DE) — Bandit, BIG body.
 
@@ -4163,7 +4162,7 @@ Traktorista 2024 musí umět:
 - Většina traktoristů 50+ let (= „stará škola", manuální cit)
 - **Mladí se hlásí málo** — image „špinavé" práce, sezónní intenzita, venkovský život
 - Farmy řeší **přílivem ze Slovenska, Polska, Ukrajiny, Rumunska**
-- **Robotizace** (autonomní traktor Bednar, Fendt Xaver) je úsměvná, ale do 2030 by mohla nahradit 30–50 % manuálních úkonů
+- **Robotizace** (např. Fendt Xaver) je úsměvná, ale do 2030 by mohla nahradit 30–50 % manuálních úkonů
 
 **Žargon:**
 - **„Šlapat"** — orat (od šlapání na pedál)

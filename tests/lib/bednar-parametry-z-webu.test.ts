@@ -8,6 +8,8 @@ import { getAllBrands } from '../../src/lib/stroje';
 // (zásobníky a secí jednotka nemají záběr ani příkon).
 // Typ závěsu: jen oko/K80/koule = tazeny; pravítko kat. + oko = poloneseny; jen tříbodový = neseny;
 // bez tabulky podle nadpisu stránky (Mounted / Semi-Mounted / Trailed); bez opory na webu = null.
+// Výjimka: řady, jejichž popis uvádí „tažené“ (OMEGA OO, SWIFTER SO, ATLAS AO), drží typ sourozence
+// i při pravítku kat. + oku (SO_PROFI, OO_FL GEN II).
 const OVERENO: Record<string, [number | null, number | null, number | null, number | null, string | null]> = {
   'omega-oo': [3, 9, 120, 500, 'tazeny'],
   'omega-oo-fl': [4, 9, 180, 500, 'tazeny'],
@@ -60,6 +62,17 @@ const OVERENO: Record<string, [number | null, number | null, number | null, numb
   'alfa-drill': [null, null, null, null, null],
   'mulcher-mz': [4.5, 5.8, 120, 200, 'poloneseny'],
   'mulcher-mm': [null, 7, 200, 230, 'poloneseny'],
+  // varianty stávajících řad (7. 12. 2026 noc); RN_PROFI: web neuvádí typ závěsu ani tříbodový závěs → null
+  'terraland-tn-profi': [3, 4, 230, 360, 'neseny'],
+  'swifter-so-profi': [5, 6, 140, 230, 'tazeny'],
+  'swifter-se': [8, 12, 220, 380, 'tazeny'],
+  'versatill-vn-l': [4.1, 5.85, 100, 200, 'neseny'],
+  'versatill-vo-profi': [6, 7.5, 200, 400, 'poloneseny'],
+  'row-master-rn-s': [6, 12.4, 80, 250, 'neseny'],
+  'row-master-rn-profi': [4.8, 9.6, 100, 250, null],
+  'omega-oo-fl-gen-ii': [6, 6, 250, 400, 'tazeny'],
+  'atlas-ae-l': [12.4, 12.4, 500, 650, 'tazeny'],
+  'ferti-box-fb-f': [null, null, null, null, 'neseny'],
 };
 
 const bednar = getAllBrands('cs').find((b) => b.slug === 'bednar')!;

@@ -7,6 +7,7 @@
 
 import { getAllModels, type StrojFlatModel, type StrojKategorie } from './stroje';
 import { findCompetitors, findImplementCompetitors } from './competitor-finder';
+import { formatZaber } from './zaber-format';
 import { t } from '../i18n/utils';
 import type { Locale } from '../i18n/config';
 
@@ -191,6 +192,8 @@ export interface ComparisonRow {
   unit?: string;
   format?: (v: number | string | null | undefined) => string;
   get: (m: StrojFlatModel) => number | string | null | undefined;
+  /** Text buňky, když se liší od `get` (např. rozsah „8–12 m“). `get` dál rozhoduje o vítězi. */
+  text?: (m: StrojFlatModel) => string | null;
 }
 
 export function buildComparisonRows(category: StrojKategorie, locale: Locale = 'cs'): ComparisonRow[] {
@@ -213,6 +216,11 @@ export function buildComparisonRows(category: StrojKategorie, locale: Locale = '
         better: 'higher',
         unit: 'm',
         get: (m) => m.pracovni_zaber_m ?? null,
+        // Výrobce dává rozsah (Bednar SWIFTER SE 8–12 m); vítěz se dál určuje podle horní meze.
+        text: (m) => {
+          const z = formatZaber(m);
+          return z ? `${z} m` : null;
+        },
       },
       {
         label: t(locale, 'cmp.tractorPower'),

@@ -235,10 +235,10 @@ function modelLink(m: typeof a): string {
             <div class="st-row">
               <div class="st-label">{row.label}</div>
               <div class:list={['st-cell', aWin && 'is-winner', aMissing && 'is-missing']}>
-                {formatCell(aVal, row.unit)}
+                {row.text?.(a) ?? formatCell(aVal, row.unit)}
               </div>
               <div class:list={['st-cell', bWin && 'is-winner', bMissing && 'is-missing']}>
-                {formatCell(bVal, row.unit)}
+                {row.text?.(b) ?? formatCell(bVal, row.unit)}
               </div>
             </div>
           );

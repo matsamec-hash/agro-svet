@@ -58,6 +58,17 @@ categories:
             prikon_traktor_hp_min: 180
             prikon_traktor_hp_max: 500
             typ_zavesu: tazeny
+          - slug: omega-oo-fl-gen-ii
+            name: OMEGA OO_FL GEN II
+            image_url: /images/stroje/bednar/bednar-omega-oo-fl-gen-ii.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/omega-oo_fl-gen-2/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/omega-oo_fl-gen-2/
+            pracovni_zaber_m: 6
+            prikon_traktor_hp_min: 250
+            prikon_traktor_hp_max: 400
+            typ_zavesu: tazeny
       - slug: corsa
         name: CORSA
         image_url: /images/stroje/bednar/bednar-corsa-cn.webp
@@ -106,6 +117,14 @@ categories:
             image_credit_url: https://www.bednar.com/en/ferti-box-fb/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/ferti-box-fb/
+            typ_zavesu: neseny
+          - slug: ferti-box-fb-f
+            name: FERTI-BOX FB_F
+            image_url: /images/stroje/bednar/bednar-ferti-box-fb-f.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/ferti-box-fb_f/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/ferti-box-fb_f/
             typ_zavesu: neseny
       - slug: matador
         name: MATADOR
@@ -429,6 +448,18 @@ categories:
             prikon_traktor_hp_min: 380
             prikon_traktor_hp_max: 620
             typ_zavesu: tazeny
+          - slug: terraland-tn-profi
+            name: TERRALAND TN_PROFI
+            image_url: /images/stroje/bednar/bednar-terraland-tn-profi.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/terraland-tn_profi/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/terraland-tn_profi/
+            pracovni_zaber_min_m: 3
+            pracovni_zaber_m: 4
+            prikon_traktor_hp_min: 230
+            prikon_traktor_hp_max: 360
+            typ_zavesu: neseny
       - slug: swifter
         image_url: /images/stroje/bednar/bednar-swifter-so.webp
         image_credit_url: https://www.bednar.com/en/
@@ -479,6 +510,30 @@ categories:
             prikon_traktor_hp_min: 100
             prikon_traktor_hp_max: 200
             typ_zavesu: neseny
+          - slug: swifter-so-profi
+            name: SWIFTER SO_PROFI
+            image_url: /images/stroje/bednar/bednar-swifter-so-profi.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/swifter-so_profi/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/swifter-so_profi/
+            pracovni_zaber_min_m: 5
+            pracovni_zaber_m: 6
+            prikon_traktor_hp_min: 140
+            prikon_traktor_hp_max: 230
+            typ_zavesu: tazeny
+          - slug: swifter-se
+            name: SWIFTER SE
+            image_url: /images/stroje/bednar/bednar-swifter-se.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/swifter-se/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/swifter-se/
+            pracovni_zaber_min_m: 8
+            pracovni_zaber_m: 12
+            prikon_traktor_hp_min: 220
+            prikon_traktor_hp_max: 380
+            typ_zavesu: tazeny
       - slug: atlas
         name: ATLAS
         image_url: /images/stroje/bednar/bednar-atlas-ao.webp
@@ -528,6 +583,17 @@ categories:
             pracovni_zaber_min_m: 10.4
             pracovni_zaber_m: 12.4
             prikon_traktor_hp_min: 450
+            prikon_traktor_hp_max: 650
+            typ_zavesu: tazeny
+          - slug: atlas-ae-l
+            name: ATLAS AE_L
+            image_url: /images/stroje/bednar/bednar-atlas-ae-l.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/atlas-ae_l/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/atlas-ae_l/
+            pracovni_zaber_m: 12.4
+            prikon_traktor_hp_min: 500
             prikon_traktor_hp_max: 650
             typ_zavesu: tazeny
       - slug: fenix
@@ -594,6 +660,30 @@ categories:
             prikon_traktor_hp_min: 200
             prikon_traktor_hp_max: 400
             typ_zavesu: poloneseny
+          - slug: versatill-vn-l
+            name: VERSATILL VN_L
+            image_url: /images/stroje/bednar/bednar-versatill-vn-l.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/versatill-vn-l/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/versatill-vn-l/
+            pracovni_zaber_min_m: 4.1
+            pracovni_zaber_m: 5.85
+            prikon_traktor_hp_min: 100
+            prikon_traktor_hp_max: 200
+            typ_zavesu: neseny
+          - slug: versatill-vo-profi
+            name: VERSATILL VO_PROFI
+            image_url: /images/stroje/bednar/bednar-versatill-vo-profi.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/versatill-vo_profi/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/versatill-vo_profi/
+            pracovni_zaber_min_m: 6
+            pracovni_zaber_m: 7.5
+            prikon_traktor_hp_min: 200
+            prikon_traktor_hp_max: 400
+            typ_zavesu: poloneseny
       - slug: strip-master
         name: STRIP-MASTER
         image_url: /images/stroje/bednar/bednar-strip-master-sm.webp
@@ -648,6 +738,29 @@ categories:
             prikon_traktor_hp_min: 60
             prikon_traktor_hp_max: 150
             typ_zavesu: neseny
+          - slug: row-master-rn-s
+            name: ROW-MASTER RN_S
+            image_url: /images/stroje/bednar/bednar-row-master-rn-s.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/row-master-rn_s/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/row-master-rn_s/
+            pracovni_zaber_min_m: 6
+            pracovni_zaber_m: 12.4
+            prikon_traktor_hp_min: 80
+            prikon_traktor_hp_max: 250
+            typ_zavesu: neseny
+          - slug: row-master-rn-profi
+            name: ROW-MASTER RN_PROFI
+            image_url: /images/stroje/bednar/bednar-row-master-rn-profi.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/row-master-rn-profi/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/row-master-rn-profi/
+            pracovni_zaber_min_m: 4.8
+            pracovni_zaber_m: 9.6
+            prikon_traktor_hp_min: 100
+            prikon_traktor_hp_max: 250
       - slug: v-presspack
         name: V-PRESSPACK
         image_url: /images/stroje/bednar/bednar-presspack-pp.webp

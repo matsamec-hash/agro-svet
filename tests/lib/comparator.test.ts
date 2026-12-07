@@ -87,4 +87,16 @@ describe('buildComparisonRows — nářadí', () => {
     expect(prikon.get(m)).toBe('180–240 k');
     expect(zaves.get(m)).toBe('tažený');
   });
+
+  it('řádek záběru ukáže rozsah výrobce, ale vítěz se určuje podle horní meze', () => {
+    const zaber = buildComparisonRows('podmitace-diskove' as any).find((r) => r.label === 'Pracovní záběr')!;
+    const rozsah = { pracovni_zaber_min_m: 8, pracovni_zaber_m: 12 } as Partial<StrojFlatModel> as StrojFlatModel;
+    const jedna = { pracovni_zaber_m: 6 } as Partial<StrojFlatModel> as StrojFlatModel;
+    const desetinna = { pracovni_zaber_min_m: 4.1, pracovni_zaber_m: 5.85 } as Partial<StrojFlatModel> as StrojFlatModel;
+    expect(zaber.text!(rozsah)).toBe('8–12 m');
+    expect(zaber.get(rozsah)).toBe(12);
+    expect(zaber.text!(jedna)).toBe('6 m');
+    expect(zaber.text!(desetinna)).toBe('4,1–5,85 m');
+    expect(zaber.text!({} as StrojFlatModel)).toBeNull();
+  });
 });
