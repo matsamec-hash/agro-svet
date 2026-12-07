@@ -1,6 +1,9 @@
 ---
 import { safeJsonLd } from '../../../lib/json-ld';
-export const prerender = true;
+// SSR, dokud je bazar pozastavený (BAZAR_OTEVRENO = false v lib/config.ts): prerenderované
+// stránky Node adapter servíruje jako statické HTML MIMO middleware, takže by zavřený bazar
+// prosvítal. Při otevření bazaru vrátit na `true` (hlídá to src/lib/bazar-brzy.test.ts).
+export const prerender = false;
 import Layout from '../../../layouts/Layout.astro';
 import { KRAJE } from '../../../lib/cap-dotace';
 import { breadcrumbSchema, itemListSchema } from '../../../lib/structured-data';

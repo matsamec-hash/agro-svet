@@ -48,3 +48,27 @@ describe('pozastavený bazar', () => {
     expect(isBazarClosedApi('/api/bazar/upload', true)).toBe(false);
   });
 });
+
+describe('pozastavený bazar: žádná zavřená stránka nesmí být prerenderovaná', () => {
+  // Prerenderované stránky Node adapter servíruje jako statické HTML mimo middleware,
+  // takže by je zavření bazaru (middleware) nezachytilo a zůstaly by veřejně dostupné.
+  it('žádná /bazar stránka se zavřenou cestou nemá `prerender = true`', async () => {
+    const { readdirSync, readFileSync, statSync } = await import('node:fs');
+    const { join, relative } = await import('node:path');
+    const root = join(process.cwd(), 'src/pages/bazar');
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const full = join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (name.endsWith('.astro') || name.endsWith('.ts')) files.push(full);
+      }
+    };
+    walk(root);
+    const offenders = files
+      .filter((f) => /export const prerender\s*=\s*true/.test(readFileSync(f, 'utf-8')))
+      .map((f) => '/bazar/' + relative(root, f).replace(/(\/)?index\.(astro|ts)$/, '').replace(/\.(astro|ts)$/, '') + '/')
+      .filter((route) => isBazarClosedPage(route.replace(/\/+/g, '/')));
+    expect(offenders).toEqual([]);
+  });
+});
