@@ -1090,6 +1090,7 @@ const pl: Record<string, string> = {
   'cat.s.d.reviewBtn': 'Przeczytaj recenzję →',
   'cat.s.d.galleryHeading': 'Galeria zdjęć — {model}',
   'cat.s.d.gallerySource': 'Źródło',
+  'cat.s.d.officialPage': 'Oficjalna strona producenta',
   'cat.s.d.videoHeading': 'Wideo — {model}',
   'cat.s.d.videoPlay': 'Wczytaj wideo z YouTube',
   'cat.s.d.videoPreview': 'Podgląd wideo',

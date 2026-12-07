@@ -59,6 +59,8 @@ export interface StrojModel {
   image_credit_url?: string | null;
   image_credit?: string | null;
   image_license?: string | null;
+  /** Stránka modelu na webu výrobce. Šablona detailu ji ukazuje jen u značek z OFFICIAL_LINK_BRANDS. */
+  url?: string | null;
   specs?: Record<string, string | number | boolean | null>;
   // NEW optional fields
   pracovni_zaber_m?: number | null;

@@ -1119,6 +1119,7 @@ const uk: Record<string, string> = {
   'cat.s.d.reviewBtn': 'Читати огляд →',
   'cat.s.d.galleryHeading': 'Фотогалерея — {model}',
   'cat.s.d.gallerySource': 'Джерело',
+  'cat.s.d.officialPage': 'Офіційна сторінка виробника',
   'cat.s.d.videoHeading': 'Відео — {model}',
   'cat.s.d.videoPlay': 'Завантажити відео з YouTube',
   'cat.s.d.videoPreview': 'Перегляд відео',

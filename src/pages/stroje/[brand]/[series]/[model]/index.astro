@@ -218,6 +218,20 @@ const heroPhoto = heroSource?.image_url || categoryHero[category] || '/images/tr
 const heroCreditUrl: string | null = heroSource ? (heroSource.image_credit_url || null) : null;
 const heroCreditAuthor: string | null = heroSource ? (heroSource.image_credit || null) : null;
 const heroCreditLicense: string | null = heroSource ? (heroSource.image_license || null) : null;
+
+// Viditelný odkaz na stránku modelu u výrobce (dofollow, redakční). Zatím jen Bednar:
+// má svolení k fotkám a katalog tam odpovídá jeho webu; ostatní značky se nemění.
+// Odkaz smí mířit jen na host značky (brand.website), jinak se neukáže.
+const OFFICIAL_LINK_BRANDS = new Set(['bednar']);
+const officialUrl: string | null = (() => {
+  if (!OFFICIAL_LINK_BRANDS.has(brand.slug) || !model.url || !brand.website) return null;
+  try {
+    const u = new URL(model.url);
+    return u.protocol === 'https:' && u.host === new URL(brand.website).host ? u.href : null;
+  } catch {
+    return null;
+  }
+})();
 const wholeSeriesText = '\n' + tf(locale, 'cat.s.d.wholeSeries', { series: seriesNameClean }) + ' ';
 const compareLinkText = '\n' + tr('cat.s.d.compareLink') + '\n';
 const ebProcessedText = '\n' + tr('cat.s.d.ebProcessed') + ' ';
@@ -433,6 +447,12 @@ function competitorUrlPart(competitor: { slug: string; brand_slug: string }): st
       </a>
       <a class="cta-secondary" href={localizePath(locale, `/stroje/${brand.slug}/${series.slug}/`)}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>{wholeSeriesText}</a>
+      {officialUrl && (
+        <a class="cta-secondary cta-official" href={officialUrl} target="_blank" rel="noopener">
+          {tr('cat.s.d.officialPage')}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      )}
     </div>
 
     <div class="content-grid">

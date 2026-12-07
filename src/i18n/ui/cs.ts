@@ -1089,6 +1089,7 @@ const cs: Record<string, string> = {
   'cat.s.d.reviewBtn': 'Přečíst recenzi →',
   'cat.s.d.galleryHeading': 'Fotogalerie — {model}',
   'cat.s.d.gallerySource': 'Zdroj',
+  'cat.s.d.officialPage': 'Oficiální stránka výrobce',
   'cat.s.d.videoHeading': 'Video — {model}',
   'cat.s.d.videoPlay': 'Načíst video z YouTube',
   'cat.s.d.videoPreview': 'Náhled videa',

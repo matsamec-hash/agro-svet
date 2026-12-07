@@ -1492,6 +1492,7 @@ const de: Record<string, string> = {
   'cat.s.d.reviewBtn': 'Test lesen →',
   'cat.s.d.galleryHeading': 'Fotogalerie — {model}',
   'cat.s.d.gallerySource': 'Quelle',
+  'cat.s.d.officialPage': 'Offizielle Herstellerseite',
   'cat.s.d.videoHeading': 'Video — {model}',
   'cat.s.d.videoPlay': 'Video von YouTube laden',
   'cat.s.d.videoPreview': 'Videovorschau',

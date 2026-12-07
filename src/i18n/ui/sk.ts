@@ -1088,6 +1088,7 @@ const sk: Record<string, string> = {
   'cat.s.d.reviewBtn': 'Prečítať recenziu →',
   'cat.s.d.galleryHeading': 'Fotogaléria — {model}',
   'cat.s.d.gallerySource': 'Zdroj',
+  'cat.s.d.officialPage': 'Oficiálna stránka výrobcu',
   'cat.s.d.videoHeading': 'Video — {model}',
   'cat.s.d.videoPlay': 'Načítať video z YouTube',
   'cat.s.d.videoPreview': 'Náhľad videa',
