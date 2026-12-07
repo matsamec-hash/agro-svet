@@ -91,6 +91,13 @@ const catalogModels = getAllModels(locale)
   .filter((m) => m.brand_slug === znacka.id)
   .sort((a, b) => (b.power_hp ?? 0) - (a.power_hp ?? 0));
 const catalogTop = catalogModels.slice(0, 12);
+// Fotky v kartách modelů jen tehdy, když je má KAŽDÝ zobrazený model (dnes Bednar):
+// jinak by mřížka střídala karty s fotkou a bez a vypadala rozbitě. Zmenšeniny
+// `__v-w400/w800` existují jen v /images/stroje/bednar/ (hlídá je test), u jiných
+// složek by srcset vedl na 404, proto tam fotka v kartě zůstane vypnutá.
+const MODEL_THUMB_DIR = '/images/stroje/bednar/';
+const catalogPhotos = catalogTop.length > 0 && catalogTop.every((m) => !!m.image_url && m.image_url.startsWith(MODEL_THUMB_DIR) && m.image_url.endsWith('.webp'));
+const thumb = (src: string, w: 400 | 800) => src.replace(/\.webp$/, `__v-w${w}.webp`);
 const catalogTraktoryCount = catalogModels.filter((m) => m.category === 'traktory').length;
 const catalogKombajnyCount = catalogModels.filter((m) => m.category === 'kombajny').length;
 const catalogStrojeCount = catalogModels.length - catalogTraktoryCount - catalogKombajnyCount;
@@ -292,7 +299,10 @@ const modelListJsonLd = brandModels.length > 0
         </header>
         <div class="model-grid">
           {catalogTop.map((m) => (
-            <a href={modelUrl(m)} class="model-card">
+            <a href={modelUrl(m)} class={catalogPhotos ? 'model-card has-photo' : 'model-card'}>
+              {catalogPhotos && m.image_url && (
+                <img class="model-card-photo" src={thumb(m.image_url, 400)} srcset={`${thumb(m.image_url, 400)} 400w, ${thumb(m.image_url, 800)} 800w`} sizes="(max-width: 640px) 100vw, 260px" alt={`${znacka.data.name} ${m.name}`} width="400" height="198" loading="lazy" decoding="async" />
+              )}
               <div class="model-card-top">
                 <span class="model-cat">{m.category === 'traktory' ? tr('cat.zn.d.catTagTraktor') : m.category === 'kombajny' ? tr('cat.zn.d.catTagKombajn') : tr('cat.zn.d.catTagStroj')}</span>
                 {m.power_hp && <span class="model-power">{m.power_hp} k</span>}
@@ -407,7 +417,7 @@ const modelListJsonLd = brandModels.length > 0
 
     {/* Logo je z Commons; u licencí s povinnou atribucí (Bednar, Joskin) se
         autor musí uvést, jinak ho tu držet nesmíme. */}
-    <PhotoCredits images={ZNACKA_LOGO_LICENCE[znacka.id] ? [ZNACKA_LOGO[znacka.id]] : []} locale={locale} />
+    <PhotoCredits images={[...(ZNACKA_LOGO_LICENCE[znacka.id] ? [ZNACKA_LOGO[znacka.id]] : []), ...(catalogPhotos ? catalogTop.map((m) => m.image_url) : [])]} locale={locale} />
   </div>
 </Layout>
 
@@ -573,6 +583,11 @@ const modelListJsonLd = brandModels.length > 0
     transition: border-color .15s, transform .15s;
   }
   .model-card:hover { border-color: #FFEA00; transform: translateY(-2px); }
+  .model-card.has-photo { padding: 0; overflow: hidden; }
+  .model-card.has-photo > :not(.model-card-photo) { margin-left: 16px; margin-right: 16px; }
+  .model-card.has-photo .model-card-top { margin-top: 12px; }
+  .model-card.has-photo .model-meta { margin-bottom: 14px; }
+  .model-card-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #f2f2f4; }
   .model-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
   .model-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B6B72; }
   .model-power { font-size: 14px; font-weight: 800; color: #0B7A3B; font-family: 'Chakra Petch', sans-serif; }

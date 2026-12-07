@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { getAllBrands } from '../../src/lib/stroje';
+import { readFileSync, existsSync } from 'node:fs';
+import { getAllBrands, getAllModels } from '../../src/lib/stroje';
+import { creditFor } from '../../src/lib/photo-credit';
 
 const MODEL_PAGE = readFileSync('src/pages/stroje/[brand]/[series]/[model]/index.astro', 'utf8');
 const LOCALES = ['cs', 'sk', 'pl', 'de', 'uk'];
@@ -27,6 +28,30 @@ describe('odkaz na stránku modelu u výrobce (Bednar)', () => {
     expect(a).not.toMatch(/nofollow|sponsored/);
     expect(MODEL_PAGE).toContain("new Set(['bednar'])");
     expect(MODEL_PAGE).toContain('u.host === new URL(brand.website).host');
+  });
+
+  it('fotky v kartách modelů na /znacky/bednar/: zmenšeniny existují, kredit se dohledá a top 12 fotky má všechny', () => {
+    const bednar = getAllModels('cs')
+      .filter((m) => m.brand_slug === 'bednar')
+      .sort((a, b) => (b.power_hp ?? 0) - (a.power_hp ?? 0))
+      .slice(0, 12);
+    expect(bednar).toHaveLength(12);
+    for (const m of bednar) {
+      expect(m.image_url, m.slug).toMatch(/^\/images\/stroje\/bednar\/.+\.webp$/);
+      const base = `public${m.image_url}`;
+      for (const w of [400, 800]) {
+        expect(existsSync(base.replace(/\.webp$/, `__v-w${w}.webp`)), `${m.slug} w${w}`).toBe(true);
+      }
+      const c = creditFor(m.image_url);
+      expect(c?.author, m.slug).toBe('Využito se svolením společnosti Bednar fmt');
+      expect(c?.license, m.slug).toBe('Se svolením výrobce');
+    }
+  });
+
+  it('šablona značky: fotky v kartách jen když je mají všechny zobrazené modely, kredit jde do bloku Fotografie', () => {
+    const src = readFileSync('src/pages/znacky/[slug].astro', 'utf8');
+    expect(src).toContain('catalogTop.every((m) => !!m.image_url');
+    expect(src).toMatch(/<PhotoCredits images=\{\[[^\n]*catalogPhotos \? catalogTop\.map/);
   });
 
   it('text tlačítka existuje ve všech jazycích', async () => {
