@@ -3,6 +3,7 @@ import { safeJsonLd } from '../../../../../lib/json-ld';
 export const prerender = false;
 import Layout from '../../../../../layouts/Layout.astro';
 import { getAllBrands, getAllModels, getSeries, seriesFamily, familyLabel, categoryLabel, type StrojKategorie, type StrojModel } from '../../../../../lib/stroje';
+import { formatZaber } from '../../../../../lib/zaber-format';
 import { createServerClient } from '../../../../../lib/supabase';
 import { BAZAR_OTEVRENO } from '../../../../../lib/config';
 import { breadcrumbSchema, machineProductSchema, machineAggregateOfferSchema, faqPageSchema, videoObjectSchema } from '../../../../../lib/structured-data';
@@ -146,7 +147,7 @@ if (model.weight_kg) dimensionSpecs.push({ label: tr('cat.s.d.specWeight'), valu
 if (model.cutting_width_m) dimensionSpecs.push({ label: tr('cat.s.d.specCuttingWidth'), value: `${model.cutting_width_m} m` });
 if (model.grain_tank_l) dimensionSpecs.push({ label: tr('cat.s.d.specGrainTank'), value: `${model.grain_tank_l.toLocaleString(numLocale)} l` });
 // Implement-specific typed fieldy (pluhy/nářadí) — dřív jen ve FAQ, teď i ve spec tabulce.
-if (model.pracovni_zaber_m) dimensionSpecs.push({ label: tr('cat.s.d.specZaber'), value: `${model.pracovni_zaber_m} m` });
+if (model.pracovni_zaber_m) dimensionSpecs.push({ label: tr('cat.s.d.specZaber'), value: `${formatZaber(model, numLocale)} m` });
 if (model.prikon_traktor_hp_min || model.prikon_traktor_hp_max) {
   const pMin = model.prikon_traktor_hp_min, pMax = model.prikon_traktor_hp_max;
   const pRange = pMin && pMax ? `${pMin}–${pMax}` : String(pMin ?? pMax);
@@ -257,13 +258,13 @@ const posterCells = ([
     : null,
   model.grain_tank_l ? { k: tr('cat.s.d.specGrainTank'), v: nf.format(model.grain_tank_l), u: 'l' } : null,
   model.cutting_width_m ? { k: tr('cat.s.d.specCuttingWidth'), v: nfM.format(model.cutting_width_m), u: 'm' } : null,
-  model.pracovni_zaber_m && !giantIsZaber ? { k: tr('cat.s.d.specZaber'), v: nfM.format(model.pracovni_zaber_m), u: 'm' } : null,
+  model.pracovni_zaber_m && !giantIsZaber ? { k: tr('cat.s.d.specZaber'), v: formatZaber(model, numLocale)!, u: 'm' } : null,
   prikonRange ? { k: tr('cat.s.d.specPrikonTraktor'), v: prikonRange, u: tr('cmp.unitHp') } : null,
   yr ? { k: tr('cat.s.d.specYears'), v: yr, u: '' } : null,
 ] as (PosterCell | null)[]).filter((c): c is PosterCell => Boolean(c)).slice(0, 4);
 const posterGiant = model.power_hp
   ? { v: nf.format(model.power_hp), u: tr('enc.alt.koni') }
-  : giantIsZaber ? { v: nfM.format(model.pracovni_zaber_m!), u: `m · ${tr('cat.s.d.specZaber').toLowerCase()}` } : null;
+  : giantIsZaber ? { v: formatZaber(model, numLocale)!, u: `m · ${tr('cat.s.d.specZaber').toLowerCase()}` } : null;
 // Bez roku výroby nevíme, jestli se ještě prodává — radši nic než „Historie".
 const posterStatus = isCurrent
   ? { label: tr('cat.s.d.tagCurrent'), current: true }

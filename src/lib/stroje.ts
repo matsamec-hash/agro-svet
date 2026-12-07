@@ -63,6 +63,8 @@ export interface StrojModel {
   url?: string | null;
   specs?: Record<string, string | number | boolean | null>;
   // NEW optional fields
+  /** Dolní mez rozsahu záběru (m). `pracovni_zaber_m` je pak horní mez. Bez ní je záběr jedna hodnota. */
+  pracovni_zaber_min_m?: number | null;
   pracovni_zaber_m?: number | null;
   prikon_traktor_hp_min?: number | null;
   prikon_traktor_hp_max?: number | null;

@@ -8,6 +8,7 @@
 import type { FaqItem } from './structured-data';
 import type { StrojBrand, StrojModel, StrojKategorie } from './stroje';
 import type { Locale } from '../i18n/config';
+import { formatZaber } from './zaber-format';
 
 interface ModelFaqInput {
   brand: Pick<StrojBrand, 'name'>;
@@ -149,13 +150,14 @@ export function generateModelFaq({
 
   // Implement-specific: working width.
   if (model.pracovni_zaber_m) {
+    const zaberText = formatZaber(model, isSk ? 'sk-SK' : isUk ? 'uk-UA' : isPl ? 'pl-PL' : isDe ? 'de-DE' : 'cs-CZ');
     items.push({
       q: L(`Jaký pracovní záběr má ${fullName}?`, `Aký pracovný záber má ${fullName}?`, `Яку робочу ширину захвату має ${fullName}?`, `Jaką szerokość roboczą ma ${fullName}?`, `Welche Arbeitsbreite hat ${fullName}?`),
       a: L(
-        `Pracovní záběr ${fullName} je ${model.pracovni_zaber_m} m. Záběr ovlivňuje rychlost zpracování plochy a požadavky na výkon agregovaného traktoru.`,
-        `Pracovný záber ${fullName} je ${model.pracovni_zaber_m} m. Záber ovplyvňuje rýchlosť spracovania plochy a požiadavky na výkon agregovaného traktora.`,
-        `Робоча ширина захвату ${fullName} становить ${model.pracovni_zaber_m} м. Ширина захвату впливає на швидкість обробітку площі та вимоги до потужності агрегованого трактора.`,
-        `Szerokość robocza ${fullName} wynosi ${model.pracovni_zaber_m} m. Szerokość robocza wpływa na szybkość uprawy powierzchni i wymagania co do mocy agregowanego ciągnika.`, `Die Arbeitsbreite von ${fullName} beträgt ${model.pracovni_zaber_m} m. Sie bestimmt die Flächenleistung und die Anforderungen an die Leistung des Zugtraktors.`,
+        `Pracovní záběr ${fullName} je ${zaberText} m. Záběr ovlivňuje rychlost zpracování plochy a požadavky na výkon agregovaného traktoru.`,
+        `Pracovný záber ${fullName} je ${zaberText} m. Záber ovplyvňuje rýchlosť spracovania plochy a požiadavky na výkon agregovaného traktora.`,
+        `Робоча ширина захвату ${fullName} становить ${zaberText} м. Ширина захвату впливає на швидкість обробітку площі та вимоги до потужності агрегованого трактора.`,
+        `Szerokość robocza ${fullName} wynosi ${zaberText} m. Szerokość robocza wpływa na szybkość uprawy powierzchni i wymagania co do mocy agregowanego ciągnika.`, `Die Arbeitsbreite von ${fullName} beträgt ${zaberText} m. Sie bestimmt die Flächenleistung und die Anforderungen an die Leistung des Zugtraktors.`,
       ),
     });
   }

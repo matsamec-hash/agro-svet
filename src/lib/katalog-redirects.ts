@@ -79,6 +79,13 @@ export const REMOVED_MODEL_PAGES: Record<string, string> = {
   '/stroje/valtra/n-gen3/n195': '/stroje/valtra/n-gen3/n175/',
   '/stroje/valtra/g-series/g145': '/stroje/valtra/g-series/g135/',
   '/stroje/valtra/direct-legacy': '/stroje/valtra/t-gen1/',
+  // 2026-12-07 Bednar: označení modelů podle bednar.com (WP REST API /wp-json/wp/v2/produkt a stránky modelů).
+  // OMEGA OF → OO_FL, STRIP-MASTER SM → EN, PRESSPACK PP → V-PRESSPACK VT; ATLAS AM neexistuje (jsou AE, AN, AO).
+  '/stroje/bednar/omega/omega-of': '/stroje/bednar/omega/omega-oo-fl/',
+  '/stroje/bednar/strip-master/strip-master-sm': '/stroje/bednar/strip-master/strip-master-en/',
+  '/stroje/bednar/presspack/presspack-pp': '/stroje/bednar/v-presspack/v-presspack-vt/',
+  '/stroje/bednar/presspack': '/stroje/bednar/v-presspack/',
+  '/stroje/bednar/atlas/atlas-am': '/stroje/bednar/atlas/',
 };
 
 /** Přejmenované slugy modelů → nový slug. Přesměruje i srovnání /srovnani/<a>-vs-<b>/. */
@@ -131,6 +138,10 @@ export const RENAMED_MODEL_SLUGS: Record<string, string> = {
   'valtra-n195': 'valtra-n175',
   'valtra-g145': 'valtra-g135',
   'valtra-6400': 'valtra-valmet-6400',
+  // 2026-12-07 Bednar: viz výše
+  'omega-of': 'omega-oo-fl',
+  'strip-master-sm': 'strip-master-en',
+  'presspack-pp': 'v-presspack-vt',
 };
 
 const PAIR_DELIMITER = '-vs-';

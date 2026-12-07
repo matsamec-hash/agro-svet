@@ -28,32 +28,35 @@ categories:
         family: omega
         subcategory: seci-stroje-pneumaticke
         description: |
-          OMEGA je vlajkový univerzální pneumatický secí stroj BEDNAR pro min-till, mulch-till
-          i konvenční technologie. Pracovní záběr 3–9 m, dvojkotoučové secí botky CrossBoard Heavy
-          a centrální zásobník 3 000–5 000 l. Modely OO (tažený) a OF (s předradličkami) umožňují
-          setí do mulče, slámy i kompaktního strniska. Stroj je oblíbený mezi velkými farmami
-          v České republice i východní Evropě.
+          OMEGA je řada univerzálních pneumatických secích strojů BEDNAR pro konvenční i minimalizační
+          technologie, setí do mulče a strniska i přísev do trávy. Dvoudisková secí botka je uložena na
+          paralelogramu, řádková vzdálenost je volitelně 12,5 nebo 16,7 cm. Model OO_L má zásobník 2 800–4
+          000 l, model OO_FL dvoukomorový tlakový zásobník 4 000–5 000 l (komory 60:40 nebo 50:50) pro
+          setí s podpovrchovým hnojením nebo dvou plodin najednou. Záběr 3–9 m, tažené provedení.
         models:
           - slug: omega-oo
-            name: OMEGA OO
+            name: OMEGA OO_L
             image_url: /images/stroje/bednar/bednar-omega-oo.webp
             image_credit: Využito se svolením společnosti Bednar fmt
             image_credit_url: https://www.bednar.com/en/omega-oo_l/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/omega-oo_l/
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 200
-            prikon_traktor_hp_max: 350
+            pracovni_zaber_min_m: 3
+            pracovni_zaber_m: 9
+            prikon_traktor_hp_min: 120
+            prikon_traktor_hp_max: 500
             typ_zavesu: tazeny
-          - slug: omega-of
-            name: OMEGA OF
+          - slug: omega-oo-fl
+            name: OMEGA OO_FL
             image_url: /images/stroje/bednar/bednar-omega-of.webp
             image_credit: Využito se svolením společnosti Bednar fmt
             image_credit_url: https://www.bednar.com/en/omega-oo_fl/
             image_license: Se svolením výrobce
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 220
-            prikon_traktor_hp_max: 400
+            url: https://www.bednar.com/en/omega-oo_fl/
+            pracovni_zaber_min_m: 4
+            pracovni_zaber_m: 9
+            prikon_traktor_hp_min: 180
+            prikon_traktor_hp_max: 500
             typ_zavesu: tazeny
       - slug: corsa
         name: CORSA
@@ -62,12 +65,13 @@ categories:
         image_credit_url: https://www.bednar.com/en/
         image_license: Se svolením výrobce
         family: corsa
-        subcategory: seci-stroje-presne
+        subcategory: seci-stroje-pneumaticke
         description: |
-          CORSA je přesný secí stroj BEDNAR pro setí kukuřice, slunečnice, řepy a sóji. Pneumatická
-          singulace, elektrický pohon výsevních jednotek a sekce s individuální kontrolou přítlaku.
-          Záběr od 4,5 m při meziřádkové vzdálenosti 70 cm, určený pro precizní zemědělství
-          s ISOBUS terminálem.
+          CORSA CN je nesená secí lišta BEDNAR pro setí obilnin, olejnin, trav nebo meziplodin do alespoň
+          částečně připravené půdy. Připojuje se na tříbodový závěs traktoru, nejlépe s předním zásobníkem
+          FERTI-BOX FB_F nebo SEED BOX SB, případně na tříbodový závěs tažených zásobníků FERTI-CART FC a
+          COMBO SYSTEM CS. Dvoudisková secí botka na paralelogramu rozřízne posklizňové zbytky, zadní
+          prutovou bránu lze seřídit podle půdy a vlhkosti. Záběr 6–9 m.
         models:
           - slug: corsa-cn
             name: CORSA CN
@@ -76,10 +80,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/corsa-cn/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/corsa-cn/
-            pracovni_zaber_m: 6
+            pracovni_zaber_min_m: 6
+            pracovni_zaber_m: 9
             prikon_traktor_hp_min: 150
             prikon_traktor_hp_max: 250
-            typ_zavesu: tazeny
+            typ_zavesu: neseny
       - slug: ferti-box
         name: FERTI-BOX
         image_url: /images/stroje/bednar/bednar-ferti-box-fb.webp
@@ -89,10 +94,10 @@ categories:
         family: ferti-box
         subcategory: seci-kombinace
         description: |
-          FERTI-BOX FB je čelně nesený zásobník hnojiv BEDNAR pro doplnění secích strojů
-          o aplikaci minerálních hnojiv při setí. Objem 1 700–3 000 l, pneumatický transport
-          hnojiva potrubím k secí jednotce vzadu. Umožňuje strip-till hnojení a startovací
-          dávky pro kukuřici a řepku.
+          FERTI-BOX FB je nesený dvoukomorový zásobník hnojiv BEDNAR o objemu 3 000 l (komory v poměru
+          60:40) na zadní tříbodový závěs traktoru. Ukládá hnojivo do půdního profilu při mělkém nebo
+          hlubokém zpracování půdy v kombinaci s kypřičem FENIX FO a hloubkovými kypřiči TERRALAND TO a DO
+          a umí aplikovat dvě hnojiva v jedné jízdě. Čelní provedení FB_F má objem 1 900–2 200 l.
         models:
           - slug: ferti-box-fb
             name: FERTI-BOX FB
@@ -101,8 +106,6 @@ categories:
             image_credit_url: https://www.bednar.com/en/ferti-box-fb/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/ferti-box-fb/
-            prikon_traktor_hp_min: 150
-            prikon_traktor_hp_max: 400
             typ_zavesu: neseny
   zpracovani-pudy:
     name: Zpracování půdy
@@ -116,10 +119,12 @@ categories:
         family: terraland
         subcategory: kyprice
         description: |
-          TERRALAND je vlajková řada hloubkových kypřičů BEDNAR pro hluboké kypření až do 65 cm
-          bez obracení půdy. Robustní rám, slzičkovité dláto Active-Mix a zadní pěch CrossBoard
-          zajišťují promíchání rostlinných zbytků a strukturu půdy. Modely TN (nesený), TO (tažený)
-          a DO (tažený s diskovou sekcí) pokrývají záběry 3–7 m a vyžadují traktor 200–500 HP.
+          TERRALAND je řada hloubkových kypřičů BEDNAR, které mohou nahradit orbu: pracují hlouběji,
+          rychleji a s nižšími nároky na výkon traktoru. Nesený TN kypří do 65 cm (řada TN_M do 55 cm) při
+          záběru 3 a 4 m. Polonesený TO je určený pro nejvýkonnější traktory, pracuje do 55 cm při záběru
+          4–6,4 m a má hydraulickou automatickou ochranu kůlů. Kombinovaný DO spojuje dvě řady zubatých
+          disků 690 × 6 mm (zapravení posklizňových zbytků do 18 cm) s kůly pracujícími do 45 cm, záběr
+          4,1–6,4 m.
         models:
           - slug: terraland-tn
             name: TERRALAND TN
@@ -128,8 +133,9 @@ categories:
             image_credit_url: https://www.bednar.com/en/terraland-tn/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland-tn/
-            pracovni_zaber_m: 3
-            prikon_traktor_hp_min: 200
+            pracovni_zaber_min_m: 3
+            pracovni_zaber_m: 4
+            prikon_traktor_hp_min: 70
             prikon_traktor_hp_max: 350
             typ_zavesu: neseny
           - slug: terraland-to
@@ -139,10 +145,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/terraland-to/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland-to/
-            pracovni_zaber_m: 5
-            prikon_traktor_hp_min: 300
-            prikon_traktor_hp_max: 450
-            typ_zavesu: tazeny
+            pracovni_zaber_min_m: 4
+            pracovni_zaber_m: 6.4
+            prikon_traktor_hp_min: 320
+            prikon_traktor_hp_max: 600
+            typ_zavesu: poloneseny
           - slug: terraland-do
             name: TERRALAND DO
             image_url: /images/stroje/bednar/bednar-terraland-do.webp
@@ -150,9 +157,10 @@ categories:
             image_credit_url: https://www.bednar.com/en/terraland_do/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/terraland_do/
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 350
-            prikon_traktor_hp_max: 500
+            pracovni_zaber_min_m: 4.1
+            pracovni_zaber_m: 6.4
+            prikon_traktor_hp_min: 380
+            prikon_traktor_hp_max: 620
             typ_zavesu: tazeny
       - slug: swifter
         image_url: /images/stroje/bednar/bednar-swifter-so.webp
@@ -163,10 +171,10 @@ categories:
         family: swifter
         subcategory: kompaktomaty
         description: |
-          SWIFTER je vlajkový kompaktomat BEDNAR pro přípravu seťového lůžka v jedné jízdě.
-          Kombinace přední smyk, kompaktomatové sekce, prutové brány a zadní pěch zajišťují
-          rovinný a strukturovaný profil pro setí. Záběry 6–18 m podle modelu (SO nesený,
-          SM střední, SN tažený) patří mezi nejširší v kategorii.
+          SWIFTER je řada kultivátorů BEDNAR pro přípravu seťového lůžka v jedné jízdě: přední vyrovnávací
+          lišta, přední drtící válec, radličková sekce a zadní válce s dalším nářadím. Nesený SN (záběr
+          3–5 m, 100–200 HP) je určen menším farmám, tažený SO (4–8 m, 120–230 HP) a největší na trhu SM
+          se záběrem 14–18 m (400–600 HP), který podle výrobce zvládne přes 230 ha denně.
         models:
           - slug: swifter-so
             name: SWIFTER SO
@@ -175,10 +183,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/swifter-so_f/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-so_f/
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 150
-            prikon_traktor_hp_max: 250
-            typ_zavesu: neseny
+            pracovni_zaber_min_m: 4
+            pracovni_zaber_m: 8
+            prikon_traktor_hp_min: 120
+            prikon_traktor_hp_max: 230
+            typ_zavesu: tazeny
           - slug: swifter-sm
             name: SWIFTER SM
             image_url: /images/stroje/bednar/bednar-swifter-sm.webp
@@ -186,9 +195,10 @@ categories:
             image_credit_url: https://www.bednar.com/en/swifter-sm/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-sm/
-            pracovni_zaber_m: 10
-            prikon_traktor_hp_min: 250
-            prikon_traktor_hp_max: 400
+            pracovni_zaber_min_m: 14
+            pracovni_zaber_m: 18
+            prikon_traktor_hp_min: 400
+            prikon_traktor_hp_max: 600
             typ_zavesu: tazeny
           - slug: swifter-sn
             name: SWIFTER SN
@@ -197,10 +207,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/swifter-sn/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/swifter-sn/
-            pracovni_zaber_m: 15
-            prikon_traktor_hp_min: 350
-            prikon_traktor_hp_max: 500
-            typ_zavesu: tazeny
+            pracovni_zaber_min_m: 3
+            pracovni_zaber_m: 5
+            prikon_traktor_hp_min: 100
+            prikon_traktor_hp_max: 200
+            typ_zavesu: neseny
       - slug: atlas
         name: ATLAS
         image_url: /images/stroje/bednar/bednar-atlas-ao.webp
@@ -210,10 +221,11 @@ categories:
         family: atlas
         subcategory: podmitace-diskove
         description: |
-          ATLAS je řada krátkých diskových podmítačů BEDNAR pro mělkou kultivaci 5–15 cm
-          a podmítku po sklizni. Velké disky 620–660 mm s individuálním uložením v pryžových
-          silentblocích zvládají i tvrdé strniska. Záběry 3–15 m podle modelu: AO (nesený),
-          AN (tažený střední) a AM (tažený velký) pokrývají farmy od 200 do 5 000 ha.
+          ATLAS je řada krátkých kompaktních diskových podmítačů BEDNAR pro zapravení velkého množství
+          posklizňových zbytků do půdy při pracovní hloubce až 16 cm. Modely AO a AE mají diskové sekce
+          uspořádané do X, které potlačuje boční sunutí stroje. Nesený AN (záběr 3–3,5 m, 150–260 HP) je
+          určen menším farmám, těžký tažený AO (5–7 m, 250–400 HP) a širokozáběrový AE (10,4–12,4 m,
+          450–650 HP).
         models:
           - slug: atlas-ao
             name: ATLAS AO
@@ -222,10 +234,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/atlas-ao_profi/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/atlas-ao_profi/
-            pracovni_zaber_m: 4
-            prikon_traktor_hp_min: 150
-            prikon_traktor_hp_max: 250
-            typ_zavesu: neseny
+            pracovni_zaber_min_m: 5
+            pracovni_zaber_m: 7
+            prikon_traktor_hp_min: 250
+            prikon_traktor_hp_max: 400
+            typ_zavesu: tazeny
           - slug: atlas-an
             name: ATLAS AN
             image_url: /images/stroje/bednar/bednar-atlas-an.webp
@@ -233,15 +246,22 @@ categories:
             image_credit_url: https://www.bednar.com/en/atlas-an_profi/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/atlas-an_profi/
-            pracovni_zaber_m: 8
-            prikon_traktor_hp_min: 250
-            prikon_traktor_hp_max: 400
-            typ_zavesu: tazeny
-          - slug: atlas-am
-            name: ATLAS AM
-            pracovni_zaber_m: 12
-            prikon_traktor_hp_min: 400
-            prikon_traktor_hp_max: 600
+            pracovni_zaber_min_m: 3
+            pracovni_zaber_m: 3.5
+            prikon_traktor_hp_min: 150
+            prikon_traktor_hp_max: 260
+            typ_zavesu: neseny
+          - slug: atlas-ae
+            name: ATLAS AE
+            image_url: /images/stroje/bednar/bednar-atlas-ae.webp
+            image_credit: Využito se svolením společnosti Bednar fmt
+            image_credit_url: https://www.bednar.com/en/atlas-ae_profi/
+            image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/atlas-ae_profi/
+            pracovni_zaber_min_m: 10.4
+            pracovni_zaber_m: 12.4
+            prikon_traktor_hp_min: 450
+            prikon_traktor_hp_max: 650
             typ_zavesu: tazeny
       - slug: fenix
         image_url: /images/stroje/bednar/bednar-fenix-fn.webp
@@ -252,10 +272,10 @@ categories:
         family: fenix
         subcategory: podmitace-radlickove
         description: |
-          FENIX je radličkový podmítač BEDNAR pro mělkou až střední kultivaci 8–25 cm. Šípovité
-          radlice se širokým přesahem zajišťují celoplošné podříznutí a promíchání rostlinných
-          zbytků. Model FN je nesený do 4 m záběru, FO tažený 4–7 m. Vhodný pro podmítku, jarní
-          kypření i přípravu před setím.
+          FENIX je řada radličkových kypřičů BEDNAR pro celoroční využití: mělkou podmítku i hluboké
+          kypření do 35 cm před založením porostu. Nesený třířadý FN (záběr 3–4 m, 150–255 HP) má tuhý rám
+          a dvoupružinovou pojistku radlic. Polonesený čtyřřadý FO (4–7,9 m, 200–620 HP) má radlice
+          uspořádané do šípu, které snižují tahový odpor a nároky na výkon traktoru.
         models:
           - slug: fenix-fn
             name: FENIX FN
@@ -264,9 +284,10 @@ categories:
             image_credit_url: https://www.bednar.com/en/fenix-fn/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/fenix-fn/
+            pracovni_zaber_min_m: 3
             pracovni_zaber_m: 4
             prikon_traktor_hp_min: 150
-            prikon_traktor_hp_max: 250
+            prikon_traktor_hp_max: 255
             typ_zavesu: neseny
           - slug: fenix-fo
             name: FENIX FO
@@ -275,10 +296,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/fenix-fo-profi/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/fenix-fo-profi/
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 250
-            prikon_traktor_hp_max: 400
-            typ_zavesu: tazeny
+            pracovni_zaber_min_m: 4
+            pracovni_zaber_m: 7.9
+            prikon_traktor_hp_min: 200
+            prikon_traktor_hp_max: 620
+            typ_zavesu: poloneseny
       - slug: versatill
         name: VERSATILL
         image_url: /images/stroje/bednar/bednar-versatill-vo.webp
@@ -288,9 +310,10 @@ categories:
         family: versatill
         subcategory: podmitace-radlickove
         description: |
-          VERSATILL je univerzální radličkový kypřič BEDNAR pro střední hloubku 10–35 cm
-          s rychlovýměnným systémem dlát. Díky modulární konstrukci zvládá podmítku, prokypření
-          i přípravu seťového lůžka. Záběr 3–6 m, model VO v neseném i taženém provedení.
+          VERSATILL je řada radličkových kypřičů BEDNAR. Polonesený VO (záběr 5,8–7,5 m, 200–400 HP) je
+          určen pro přípravu seťového lůžka i za přítomnosti posklizňových zbytků na povrchu, první
+          podmítku na lehčích půdách a mechanické odplevelení. Radlice jsou v pěti řadách s roztečí 17 cm
+          a stoprocentním překrytím, nízká hmotnost se hodí pro časně jarní přípravu.
         models:
           - slug: versatill-vo
             name: VERSATILL VO
@@ -299,10 +322,11 @@ categories:
             image_credit_url: https://www.bednar.com/en/versatill-vo_l/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/versatill-vo_l/
-            pracovni_zaber_m: 5
+            pracovni_zaber_min_m: 5.8
+            pracovni_zaber_m: 7.5
             prikon_traktor_hp_min: 200
-            prikon_traktor_hp_max: 350
-            typ_zavesu: tazeny
+            prikon_traktor_hp_max: 400
+            typ_zavesu: poloneseny
       - slug: strip-master
         name: STRIP-MASTER
         image_url: /images/stroje/bednar/bednar-strip-master-sm.webp
@@ -312,21 +336,24 @@ categories:
         family: strip-master
         subcategory: kyprice
         description: |
-          STRIP-MASTER je strip-till stroj BEDNAR pro pásové zpracování půdy s aplikací hnojiva.
-          Kypří pouze pás 20 cm široký v rozteči 45–80 cm, mezi pásy zachovává mulč. Umožňuje
-          úsporu paliva, ochranu půdy proti erozi a přesnou výživu. Model SM v záběru 3–6 m
-          s integrovaným zásobníkem nebo napojením na FERTI-BOX.
+          STRIP-MASTER EN je kypřič pro pásové zpracování půdy (strip-till), určený hlavně pro zakládání
+          řádkových plodin. Kypří pásy v roztečích 80, 75, 70, 50 a 45 cm do hloubky až 35 cm, rozteč se
+          nastavuje na univerzálním rámu. Lze ho spojit se zásobníkem FERTI-BOX FB_F, FERTI-CART FC nebo
+          COMBO SYSTEM CS pro cílenou aplikaci hnojiva do pásu. Záběr 4,8–6 m, 180–400 HP, tříbodový
+          závěs.
         models:
-          - slug: strip-master-sm
-            name: STRIP-MASTER SM
+          - slug: strip-master-en
+            name: STRIP-MASTER EN
             image_url: /images/stroje/bednar/bednar-strip-master-sm.webp
             image_credit: Využito se svolením společnosti Bednar fmt
             image_credit_url: https://www.bednar.com/en/strip-master/
             image_license: Se svolením výrobce
+            url: https://www.bednar.com/en/strip-master/
+            pracovni_zaber_min_m: 4.8
             pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 250
+            prikon_traktor_hp_min: 180
             prikon_traktor_hp_max: 400
-            typ_zavesu: tazeny
+            typ_zavesu: neseny
       - slug: row-master
         name: ROW-MASTER
         image_url: /images/stroje/bednar/bednar-row-master-rn.webp
@@ -336,10 +363,11 @@ categories:
         family: row-master
         subcategory: kyprice
         description: |
-          ROW-MASTER RN je meziřádková plečka BEDNAR pro mechanické ošetření kukuřice, slunečnice,
-          řepy a sóji. Sekce s nožovými radličkami a kotouči pro přesné vedení v meziřádku
-          45–80 cm. Možnost doplnění o aplikaci kapalných hnojiv nebo páskového dohnojení.
-          Záběr 6–12 m.
+          ROW-MASTER RN je meziřádková plečka BEDNAR s robustním rámem o světlé výšce 80 cm pro
+          plečkování, rozrušování půdní krusty a hubení plevelů v řádkových plodinách (kukuřice,
+          slunečnice, řepa, řepka). Rozteč řádků 45–80 cm se nastavuje posunem sekcí po rámu, sekce na
+          paralelogramu mají přítlak až 80 kg a plečku lze vybavit samonaváděcím systémem CultiCam. Záběr
+          4,8–9,6 m, 60–150 HP, tříbodový závěs.
         models:
           - slug: row-master-rn
             name: ROW-MASTER RN
@@ -348,31 +376,34 @@ categories:
             image_credit_url: https://www.bednar.com/en/row-master-rn/
             image_license: Se svolením výrobce
             url: https://www.bednar.com/en/row-master-rn/
-            pracovni_zaber_m: 6
-            prikon_traktor_hp_min: 100
-            prikon_traktor_hp_max: 200
+            pracovni_zaber_min_m: 4.8
+            pracovni_zaber_m: 9.6
+            prikon_traktor_hp_min: 60
+            prikon_traktor_hp_max: 150
             typ_zavesu: neseny
-      - slug: presspack
-        name: PRESSPACK
+      - slug: v-presspack
+        name: V-PRESSPACK
         image_url: /images/stroje/bednar/bednar-presspack-pp.webp
         image_credit: Využito se svolením společnosti Bednar fmt
         image_credit_url: https://www.bednar.com/en/
         image_license: Se svolením výrobce
-        family: presspack
+        family: v-presspack
+        family_label: V-PRESSPACK
         subcategory: valce
         description: |
-          PRESSPACK je nesený pres-válec BEDNAR za pluhem nebo kypřičem pro okamžitou
-          reconsolidaci a uzavření profilu. Pryžové nebo ocelové prstence o průměru 700–900 mm
-          s vysokou hmotností pro hluboké působení. Model PP v záběrech 3–6 m, montáž na zadní
-          tříbodový závěs nebo přímo na nářadí.
+          V-PRESSPACK VT je těžký tažený válec BEDNAR s pěchy z celých prstenců ve tvaru obráceného V o
+          průměru 790 mm. Slouží k reconsolidaci půdy po hluboké kultivaci, drcení hrud a urovnání pole,
+          aby se zachovala vlhkost a pozemek byl připraven k setí. Válec lze naplnit vodou a tím výrazně
+          zvýšit jeho hmotnost (5,5 t prázdný, 9,15 t s vodou). Záběr 7 m, příkon 200–650 HP.
         models:
-          - slug: presspack-pp
-            name: PRESSPACK PP
+          - slug: v-presspack-vt
+            name: V-PRESSPACK VT
             image_url: /images/stroje/bednar/bednar-presspack-pp.webp
             image_credit: Využito se svolením společnosti Bednar fmt
             image_credit_url: https://www.bednar.com/en/v-presspack-vt-profi/
             image_license: Se svolením výrobce
-            pracovni_zaber_m: 4
-            prikon_traktor_hp_min: 100
-            prikon_traktor_hp_max: 250
-            typ_zavesu: neseny
+            url: https://www.bednar.com/en/v-presspack-vt-profi/
+            pracovni_zaber_m: 7
+            prikon_traktor_hp_min: 200
+            prikon_traktor_hp_max: 650
+            typ_zavesu: tazeny
