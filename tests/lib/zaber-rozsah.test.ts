@@ -8,6 +8,10 @@ describe('formatZaber — rozsah pracovního záběru', () => {
     expect(formatZaber({ pracovni_zaber_min_m: 4.1, pracovni_zaber_m: 6.4 }, 'cs-CZ')).toBe('4,1–6,4');
     expect(formatZaber({ pracovni_zaber_min_m: 4.1, pracovni_zaber_m: 6.4 }, 'de-DE')).toBe('4,1–6,4');
   });
+  it('čtvrtmetry se nezaokrouhlují (SWIFTERDISC XN 1,75 m, XO_PROFI 6,25–7,25 m)', () => {
+    expect(formatZaber({ pracovni_zaber_min_m: 1.75, pracovni_zaber_m: 6 })).toBe('1,75–6');
+    expect(formatZaber({ pracovni_zaber_min_m: 6.25, pracovni_zaber_m: 7.25 }, 'de-DE')).toBe('6,25–7,25');
+  });
   it('bez dolní meze nebo se stejnou mezí je to jedna hodnota', () => {
     expect(formatZaber({ pracovni_zaber_m: 7 })).toBe('7');
     expect(formatZaber({ pracovni_zaber_min_m: 7, pracovni_zaber_m: 7 })).toBe('7');

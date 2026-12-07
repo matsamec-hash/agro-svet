@@ -10,27 +10,27 @@ wikidata: "https://www.wikidata.org/wiki/Q36877873"
 kategorie: ["Maschine"]
 ---
 
-BEDNAR FMT ist ein tschechischer Landtechnikhersteller, der sich in knapp drei Jahrzehnten vom kleinen Betrieb zum Exporteur in Dutzende Länder entwickelt hat. Die Maschinen sind für Großbetriebe ausgelegt — robust, leistungsstark und vielseitig.
+BEDNAR FMT ist ein tschechischer Landtechnikhersteller, der sich in knapp drei Jahrzehnten von einem Exportunternehmen zum Maschinenhersteller mit Kunden in mehr als 39 Ländern entwickelt hat. Die Maschinen sind für Großbetriebe ausgelegt — robust, leistungsstark und vielseitig.
 
 ## Geschichte
 
-- **1997** — Gründung des Unternehmens in Rychnov nad Kněžnou
-- **2010** — Erweiterung um das Segment der Sämaschinen
-- **2015** — Expansion in westeuropäische und überseeische Märkte
-- **2020** — moderne Tiefenlockerer und Packer für Mulchsaatverfahren
+- **1997** — Gründung der STROM Export s.r.o. zum Export tschechischer Landmaschinen ins Ausland
+- **1998** — erste eigene Maschine, die Scheibenegge DISK PROFI
+- **2006** — eigenes Produktionswerk in Rychnov nad Kněžnou
+- **2010** — der Meißelpflug TERRALAND TN kommt auf den Markt, die Entwicklung von Scheibeneggen mit großer Arbeitsbreite beginnt
+- **2013** — Umbenennung des Unternehmens in BEDNAR FMT s.r.o.
+- **2020** — Erweiterung des Werks um 12 268 m² und Start der Linienfertigung
+- **2021** — Sämaschine mit großer Arbeitsbreite EFECTA CE 12000
 
 ## Schwerpunkte
 
-Bednar baut seine Technik um drei Bereiche herum:
+Bednar baut seine Technik um vier Bereiche herum:
 
-- **Bodenbearbeitung** — Packer Swifter, Tiefenlockerer Terraland, Scheibeneggen Atlas
-- **Aussaat** — Sämaschinen Omega und Corso für konventionelle und Mulchsaatverfahren
-- **Düngerausbringung** — Kombinationen für gleichzeitiges Säen und Düngen
+- **Bodenbearbeitung** — Saatbettkombinationen Swifter, Kurzscheibeneggen Swifterdisc und Atlas, Tiefenlockerer Terraland, Zinkengrubber Fenix und Versatill, Kreiseleggen Kator, Walzen
+- **Aussaat** — Sämaschinen Omega, Directo, Matador und Efecta, Säbalken Corsa und Girona, Sämaschinenkombinationen Katara und Soniq
+- **Tanks für Dünger und Saatgut** — Ferti-Box, Ferti-Cart, Combo System, Seed Box sowie die Saateinheit Alfa Drill für Unterfußdüngung und Aussaat in einer Überfahrt
+- **Mulchen** — Kreiselmulcher Mulcher
 
 ## Portfolio
 
-Der Bednar-Katalog auf agro-svět.cz umfasst 17 Baureihen für Bodenbearbeitung und Aussaat.
-
-## Vertretung in Tschechien
-
-Als tschechischer Hersteller hat Bednar eine direkte Vertretung und ein dichtes Händlernetz im ganzen Land — von Vorteil sind die Verfügbarkeit von Ersatzteilen und der Service.
+Der Bednar-Katalog auf agro-svět.cz umfasst 32 Baureihen für Bodenbearbeitung, Aussaat und Mulchen.

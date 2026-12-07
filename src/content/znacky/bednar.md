@@ -10,27 +10,27 @@ wikidata: "https://www.wikidata.org/wiki/Q36877873"
 kategorie: ["stroj"]
 ---
 
-BEDNAR FMT je český výrobce zemědělské techniky, který se za necelé tři dekády vypracoval z malé firmy na exportéra do desítek zemí. Stroje navrhuje pro velké provozy — robustní, výkonné a univerzální.
+BEDNAR FMT je český výrobce zemědělské techniky, který se za necelé tři dekády vypracoval z exportní firmy na výrobce strojů s odběrateli ve více než 39 zemích světa. Stroje navrhuje pro velké provozy — robustní, výkonné a univerzální.
 
 ## Historie
 
-- **1997** — založení firmy v Rychnově nad Kněžnou
-- **2010** — rozšíření do segmentu secích strojů
-- **2015** — expanze na západoevropské a zámořské trhy
-- **2020** — moderní hloubkové kypřiče a kompaktory pro minimalizační technologie
+- **1997** — vznik společnosti STROM Export s.r.o. za účelem exportu českých zemědělských strojů do zahraničí
+- **1998** — první vlastní stroj, diskový podmítač DISK PROFI
+- **2006** — vlastní výrobní závod v Rychnově nad Kněžnou
+- **2010** — na trh přichází dlátový pluh TERRALAND TN, začíná vývoj širokozáběrových podmítačů
+- **2013** — změna názvu společnosti na BEDNAR FMT s.r.o.
+- **2020** — rozšíření závodu o 12 268 m² a spuštění linkové výroby strojů
+- **2021** — širokozáběrový secí stroj EFECTA CE 12000
 
 ## Specializace
 
-Bednar staví techniku okolo tří oblastí:
+Bednar staví techniku okolo čtyř oblastí:
 
-- **Zpracování půdy** — kompaktory Swifter, hloubkové kypřiče Terraland, diskové podmítače Atlas
-- **Setí** — secí stroje Omega a Corso pro klasické i minimalizační postupy
-- **Aplikace hnojiv** — kombinace pro současné setí a hnojení
+- **Zpracování půdy** — kultivátory Swifter, kompaktní diskové podmítače Swifterdisc a Atlas, hloubkové kypřiče Terraland, radličkové kypřiče Fenix a Versatill, rotační brány Kator, válce
+- **Setí** — secí stroje Omega, Directo, Matador a Efecta, secí lišty Corsa a Girona, secí kombinace Katara a Soniq
+- **Zásobníky na hnojivo a osivo** — Ferti-Box, Ferti-Cart, Combo System, Seed Box a secí jednotka Alfa Drill pro zakládající hnojení a setí v jednom přejezdu
+- **Mulčování** — rotační mulčovače Mulcher
 
 ## Portfolio
 
-Katalog Bednar na agro-svět.cz zahrnuje 11 modelových řad pro zpracování půdy a setí.
-
-## Zastoupení v ČR
-
-Jako český výrobce má Bednar přímé zastoupení i hustou síť dealerů po celé republice — výhodou je dostupnost náhradních dílů a servisu.
+Katalog Bednar na agro-svět.cz zahrnuje 32 modelových řad pro zpracování půdy, setí a mulčování.

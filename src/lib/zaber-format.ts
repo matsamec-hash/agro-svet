@@ -6,7 +6,8 @@ export function formatZaber(
 ): string | null {
   const max = model.pracovni_zaber_m;
   if (max == null) return null;
-  const nf = new Intl.NumberFormat(numLocale, { maximumFractionDigits: 1 });
+  // 2 desetinná místa: výrobce uvádí i čtvrtmetry (SWIFTERDISC XN 1,75 m, XO_PROFI 6,25–7,25 m).
+  const nf = new Intl.NumberFormat(numLocale, { maximumFractionDigits: 2 });
   const min = model.pracovni_zaber_min_m;
   return min != null && min < max ? `${nf.format(min)}–${nf.format(max)}` : nf.format(max);
 }
