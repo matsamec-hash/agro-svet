@@ -13,6 +13,7 @@ import HeroPhotoCredit from '../../components/HeroPhotoCredit.astro';
 import ArticleHero from '../../components/ArticleHero.astro';
 import PhotoCredits from '../../components/PhotoCredits.astro';
 import { creditFromArticle } from '../../lib/photo-credit';
+import { articleDates } from '../../lib/article-dates';
 import { photoCreditLine, seznamImageSource, seznamImageUrl } from '../../lib/seznam-feed';
 import { ORG_ID, WEBSITE_ID } from '../../lib/structured-data';
 import { fetchArticleTranslations, fetchArticleLocaleRows, translatedLocales, overlayArticle, buildTranslationMap, hasTranslatedTitle } from '../../lib/articles-i18n';
@@ -27,11 +28,11 @@ const supabase = createAnonClient();
 // Run the article fetch and the related-pool fetch in parallel. The pool can be
 // filtered by article.id post-hoc; that saves one full RTT to Supabase Frankfurt.
 // Columns we actually use in the template. NOTE: articles table has
-// `created_at` but no plain `updated_at` — what looks like an editorial
-// "last modified" lives in `last_updated_at` (added by aktualizovano in
-// migration 024) and isn't populated for agro-svet articles. Falling
-// back to `published_at` for dateModified is correct here.
-const ARTICLE_COLUMNS = 'id, title, slug, perex, content, featured_image_url, featured_image_credit, focal_point, category, tags, published_at, seo_title, seo_description';
+// `created_at` but no plain `updated_at` — editorial "last modified" lives in
+// `last_updated_at` (migration 024). Vyplňuje se jen u ručně aktualizovaných
+// článků (NULL = nikdy neaktualizováno → dateModified = published_at). Anon ho
+// smí číst (migrace 029, ověřeno na produkci 13. 12. 2026).
+const ARTICLE_COLUMNS = 'id, title, slug, perex, content, featured_image_url, featured_image_credit, focal_point, category, tags, published_at, last_updated_at, seo_title, seo_description';
 const POOL_COLUMNS = 'id, title, slug, perex, featured_image_url, featured_image_credit, category, tags, published_at';
 
 const [articleRes, poolRes] = await Promise.all([
@@ -184,7 +185,7 @@ const author = {
   url: 'https://agro-svet.cz/redakce/',
 };
 const articleSectionLabel = article.category ? localizedCategory(locale, article.category) : undefined;
-const dateModified = article.updated_at || article.published_at;
+const { dateModified, lastUpdated, updatedLabel, showUpdated } = articleDates(article.published_at, article.last_updated_at, dateLocale);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -280,8 +281,8 @@ const jsonLd = {
     <!-- Datum aktualizace pod titulkem. Štítek „Vytvořeno s pomocí AI · vydává redakce“ je až
          na konci článku (.article-ai-note) — na přání; AI štítek webu je navíc v patičce. -->
     <div class="byline" style="display:flex; gap:10px; align-items:center; font-size:13.5px; color:#5a5a62; margin-bottom:28px;">
-      {article.updated_at && article.updated_at !== article.published_at && (
-        <span>{t(locale, 'nov.updated')} <time datetime={article.updated_at}>{new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(article.updated_at))}</time></span>
+      {showUpdated && (
+        <span>{t(locale, 'nov.updated')} <time datetime={lastUpdated!}>{updatedLabel}</time></span>
       )}
     </div>
 
