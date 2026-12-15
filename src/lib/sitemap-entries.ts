@@ -30,6 +30,7 @@ import { dsDate, FALLBACK_LASTMOD } from './content-dates';
 import svetIndex from '../data/svet/index.json';
 import { AKCIE } from '../data/akcie-agro';
 import { NEWS_CATEGORIES } from './news-category';
+import { articleDates } from './article-dates';
 
 const NOVINKY_CATEGORIES = NEWS_CATEGORIES;
 
@@ -121,7 +122,7 @@ export async function buildSitemapEntries(): Promise<UrlEntry[]> {
     .from('articles')
     // `id` + `category` navíc kvůli gatingu non-cs mirrorů: bez nich se do
     // /sk|/pl|/uk sitemapy dostávaly i články, které v daném jazyce 404-ují.
-    .select('id, slug, category, published_at')
+    .select('id, slug, category, published_at, last_updated_at')
     .eq('site_id', NOVINKY_SITE_ID)
     .eq('status', 'published')
     .order('published_at', { ascending: false })
@@ -499,7 +500,8 @@ export async function buildSitemapEntries(): Promise<UrlEntry[]> {
   for (const a of articlesDyn) {
     urls.push({
       loc: `${SITE_URL}/novinky/${a.slug}/`,
-      lastmod: a.published_at || undefined,
+      // Pozdější z published_at / last_updated_at (ručně aktualizované články).
+      lastmod: a.published_at ? articleDates(a.published_at, a.last_updated_at, 'cs-CZ').dateModified : undefined,
       changefreq: 'weekly',
     });
   }
