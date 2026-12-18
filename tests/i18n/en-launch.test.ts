@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import en from '../../src/i18n/ui/en';
 import cs from '../../src/i18n/ui/cs';
-import { LAUNCHED_PREFIXES, isLaunchedPath, localizeInternalHref } from '../../src/i18n/utils';
+import { LAUNCHED_PREFIXES, isLaunchedPath, localizeInternalHref, isNoindexPath } from '../../src/i18n/utils';
 import { getNav, getFooterColumns } from '../../src/i18n/nav';
 import { siteSchemaGraph } from '../../src/lib/structured-data';
 
@@ -83,5 +83,16 @@ describe('ui/en.ts — klíče F1 (značky + encyklopedie)', () => {
     // {tokeny} se do délky nepočítají (např. 'Model: {autor}{licence}' je v cs i en stejné)
     const same = required.filter((k) => k in en && cs[k] === en[k] && cs[k].replace(/\{[^}]+\}/g, '').trim().length > 12);
     expect(same).toEqual([]);
+  });
+});
+
+describe('EN: srovnání značek je noindex', () => {
+  it('hub i dvojice /znacky/srovnani/** jsou noindex, profily značek ne', () => {
+    expect(isNoindexPath('en', '/znacky/srovnani/')).toBe(true);
+    expect(isNoindexPath('en', '/znacky/srovnani/fendt-vs-zetor/')).toBe(true);
+    expect(isNoindexPath('en', '/znacky/fendt/')).toBe(false);
+    expect(isNoindexPath('en', '/znacky/')).toBe(false);
+    // DE se nemění (její pravidlo je /srovnani/<x>, ne /znacky/srovnani)
+    expect(isNoindexPath('de', '/znacky/srovnani/fendt-vs-zetor/')).toBe(false);
   });
 });

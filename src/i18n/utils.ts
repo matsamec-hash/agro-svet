@@ -286,6 +286,9 @@ export function canLinkToSection(locale: Locale, csRootPath: string): boolean {
  *  /srovnani/ zůstává indexovaný. */
 const NOINDEX_PATHS: Partial<Record<Locale, RegExp[]>> = {
   de: [/^\/srovnani\/[^/]+\/?$/],
+  // EN F1: srovnání značek (hub + dvojice) odkazuje do /stroje, /srovnani a bazaru, které
+  // v EN nejsou, a stovky dvojic by byly tenký obsah. Zveřejní se s F2.
+  en: [/^\/znacky\/srovnani(\/.*)?$/],
 };
 
 export function isNoindexPath(locale: Locale, csRootPath: string): boolean {
