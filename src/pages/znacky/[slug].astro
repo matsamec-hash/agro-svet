@@ -171,10 +171,11 @@ const jsonLd = {
 const modelListJsonLd = brandModels.length > 0
   ? itemListSchema(
       brandModels.map((e) => ({
-        url: `/encyklopedie/${e.id}/`,
+        // EN: anglická heslo-URL (/en/encyklopedie/…). Ostatní jazyky beze změny (HTML se nesmí měnit).
+        url: locale === 'en' ? localizePath(locale, `/encyklopedie/${e.id}/`) : `/encyklopedie/${e.id}/`,
         name: e.data.name,
       })),
-      `Modely v encyklopedii — ${znacka.data.name}`,
+      locale === 'en' ? `Models in the encyclopaedia — ${znacka.data.name}` : `Modely v encyklopedii — ${znacka.data.name}`,
     )
   : null;
 ---

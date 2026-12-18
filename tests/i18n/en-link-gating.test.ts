@@ -39,7 +39,7 @@ const GUARDS: [string, string[]][] = [
   ]],
   ['src/lib/auto-linker.ts', ['canLinkToSection(locale, e.url)']],
   ['src/pages/znacky/[slug].astro', ["canLinkToSection(locale, '/stroje/')", "canLinkToSection(locale, '/bazar/')"]],
-  ['src/pages/encyklopedie/[slug].astro', ["canLinkToSection(locale, '/stroje/')"]],
+  ['src/pages/encyklopedie/[slug].astro', ["canLinkToSection(locale, '/stroje/')", "canLinkToSection(locale, '/redakce/')"]],
   ['src/pages/encyklopedie/index.astro', ["canLinkToSection(locale, '/slovnik/')", "canLinkToSection(locale, '/stroje/')", "enc.list.introPlain"]],
 ];
 describe('šablony hlídají odkazy do nelaunchnutých sekcí', () => {
