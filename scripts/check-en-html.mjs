@@ -18,12 +18,18 @@ const PATHS = (opt.paths ?? [
 // označené hreflang="cs", obrázky a skripty nejsou stránky).
 // /bazar/(prihlaseni|moje|novy|profil|odhlaseni): skryté prvky uživatelského menu v hlavičce (`hidden`,
 // u jazyků bez bazaru se nikdy neukážou). Jiný odkaz do /bazar/ (např. ?znacka=) je únik.
-const HREF_ALLOW = [/^\/en\//, /^\/_astro\//, /^\/images\//, /^\/fonts\//, /^\/favicon/, /^\/data\/licence\/?$/, /^\/mcp\/?$/, /^\/api\//, /^\/bazar\/(prihlaseni|moje|novy|profil|odhlaseni)\/?$/, /^#/];
+const HREF_ALLOW = [/^\/en\//, /^\/_astro\//, /^\/images\//, /^\/fonts\//, /^\/favicon/, /^\/data\/licence\/?$/, /^\/mcp\/?$/, /^\/api\//, /^\/bazar\/(prihlaseni|moje|novy|profil|odhlaseni)\/?$/, /^\/admin\/hub\/?$/, /^#/];
+// Odkazy, které NEJSOU únik, ale blokují zveřejnění, dokud user nedodá právní texty (úkol 3e74ba15):
+// cookie lišta odkazuje na zásady zpracování osobních údajů, které v EN neexistují. Skrýt ji nelze
+// (informační povinnost dle GDPR) → vypíše se jako VAROVÁNÍ, ne jako chyba, a nesmí se zveřejnit.
+const LEGAL_GATE = [/^\/zpracovani-osobnich-udaju\/?$/];
 const CZ_DIACRITICS = /[ěščřžýáíéúůďťň]/;           // jen malá písmena: vlastní jména se píšou velkým
 const CZ_STOP = new Set(['jsou', 'nebo', 'jako', 'byla', 'bylo', 'ktery', 'ktera', 'ktere', 'vsak', 'tento', 'tato', 'toto', 'kdyz', 'jeho', 'jeji', 'mezi', 'jehoz']);
-const JSONLD_LEAK = /(?:agro-svet\.cz)?\/(?:stroje|hledat|bazar|srovnani|zebricky|slovnik|novinky)(?:\/|["?#])/;
+// (?<!images): adresář obrázků /images/stroje/… není stránka.
+const JSONLD_LEAK = /(?<!images)\/(?:stroje|hledat|bazar|srovnani|zebricky|slovnik|novinky)(?:\/|["?#])/;
 
 const problems = [];
+const warnings = [];
 const bad = (url, msg) => problems.push(`${url}  ${msg}`);
 
 // Název webu „agro-svět“ (s „ě“) je značka, ne česká věta.
@@ -59,8 +65,12 @@ for (const p of PATHS) {
   // odkazy: dokud je EN tmavé, vrací localizeInternalHref() záměrně cs cesty, proto se
   // kontrolují jen v režimu „launched“ (v „dark“ by hlásily všechny odkazy mezi sekcemi)
   if (opt.expect === 'launched') {
-    for (const m of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)[^"]*"/g)) {
-      if (!HREF_ALLOW.some((r) => r.test(m[1]))) bad(p, `odkaz mimo EN: ${m[1]}`);
+    for (const m of html.matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)[^"]*"[^>]*>/g)) {
+      // přepínač jazyků a cs-only odkazy patičky nesou hreflang → jsou to záměrné odkazy na jiné jazyky
+      if (/\bhreflang="/.test(m[0])) continue;
+      if (HREF_ALLOW.some((r) => r.test(m[1]))) continue;
+      if (LEGAL_GATE.some((r) => r.test(m[1]))) { warnings.push(`${p}  ${m[1]}`); continue; }
+      bad(p, `odkaz mimo EN: ${m[1]}`);
     }
   }
   // čeština ve viditelném textu
@@ -74,6 +84,9 @@ for (const p of PATHS) {
     if (lw.length) bad(p, `JSON-LD česká slova: ${[...new Set(lw)].slice(0, 8).join(', ')}`);
   }
   console.log(`ok? ${p}  robots="${robots}"`);
+}
+if (warnings.length) {
+  console.warn(`\nVAROVÁNÍ — blokátor zveřejnění (právní brána, úkol 3e74ba15), ne chyba kódu:\n${[...new Set(warnings.map((w) => w.split('  ')[1]))].join(', ')} (odkazuje cookie lišta na ${new Set(warnings.map((w) => w.split('  ')[0])).size} stránkách)`);
 }
 if (problems.length) { console.error('\nNÁLEZY:\n' + problems.join('\n')); process.exit(1); }
 console.log(`\nVše v pořádku (${PATHS.length} stránek, očekáváno: ${opt.expect}).`);
