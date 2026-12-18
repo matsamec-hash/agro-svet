@@ -20,13 +20,19 @@ describe('znacky-srovnani — jazykový balík', () => {
   });
 
   it('non-cs texty nejsou jen zkopírovaná čeština', () => {
-    for (const loc of ['sk', 'pl', 'uk'] as const) {
+    for (const loc of ['sk', 'pl', 'uk', 'en'] as const) {
       const same = Object.keys(znackySrovnani.cs).filter(
         (k) => (znackySrovnani[loc] as Record<string, string>)[k] === (znackySrovnani.cs as Record<string, string>)[k],
       );
       // Pár klíčů se legitimně shoduje (např. sk „Značky"), ale ne většina.
       expect(same.length, `${loc} má ${same.length} identických klíčů s cs`).toBeLessThan(6);
     }
+  });
+
+  it('en texty neobsahují českou ani německou diakritiku (uniklý jazyk)', () => {
+    const FORBIDDEN = /[ěřůčšžďťňáíéóúýĚŘŮąęłńśźżľĺŕôäöüß]/;
+    const bad = Object.entries(znackySrovnani.en).filter(([, v]) => FORBIDDEN.test(v)).map(([k, v]) => `${k} = ${v}`);
+    expect(bad, bad.join('\n')).toEqual([]);
   });
 
   it('fill dosadí placeholdery a neznámé nechá být', () => {
