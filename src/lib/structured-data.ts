@@ -1,7 +1,8 @@
 // JSON-LD structured data helpers — schema.org markup pro Google rich results.
 // Konzistentní formát napříč pages, jeden zdroj pravdy.
 import { SITE_URL } from './config';
-import { BCP47 } from '../i18n/utils';
+import { BCP47, LAUNCHED_PREFIXES } from '../i18n/utils';
+import { defaultLocale, type Locale } from '../i18n/config';
 import { attrDef } from './bazar-attributes';
 import { casZnamy } from './akce-recurrence';
 
@@ -87,7 +88,11 @@ export function siteSchemaGraph(locale: string = 'cs') {
         // ‼️ Komentář i hodnota tvrdily „dvojjazyčný, cs + sk" dávno poté, co
         // přibyly pl, uk a de — Googlu jsme tedy o třech mutacích neřekli.
         // Per-page jazyk řeší <html lang> + page-level inLanguage.
-        inLanguage: Object.values(BCP47),
+        // ‼️ Jen jazyky, které mají aspoň jednu launchnutou sekci (EN je do fáze F1
+        // tmavé → nesmí se ohlašovat). Pořadí klíčů BCP47 zachovává byte-identitu cs.
+        inLanguage: (Object.keys(BCP47) as Locale[])
+          .filter((l) => l === defaultLocale || LAUNCHED_PREFIXES[l].length > 0)
+          .map((l) => BCP47[l]),
         description: ORG_DESCRIPTION,
         publisher: { '@id': ORG_ID },
         potentialAction: {

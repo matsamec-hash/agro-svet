@@ -684,7 +684,11 @@ describe('JSON-LD jazyk — třída „lokální BCP47 mapa"', () => {
   it('sitewide WebSite deklaruje všechny jazyky portálu', () => {
     const src = fs.readFileSync(path.join(ROOT, 'src/lib/structured-data.ts'), 'utf8');
     // Bylo natvrdo ['cs-CZ','sk-SK'] i dlouho poté, co přibyly pl, uk a de.
-    expect(src, 'inLanguage musí vycházet ze sdílené mapy').toContain('inLanguage: Object.values(BCP47)');
+    // Od EN (2026-12) se z mapy berou jen jazyky s launchnutou sekcí, takže tvar je
+    // `(Object.keys(BCP47) …).filter(…).map((l) => BCP47[l])`. Invariant zůstává:
+    // hodnoty jdou ze sdílené mapy BCP47, ne z ručního seznamu.
+    expect(src, 'inLanguage musí vycházet ze sdílené mapy').toMatch(/inLanguage: \(Object\.keys\(BCP47\) as Locale\[\]\)[\s\S]{0,200}\.map\(\(l\) => BCP47\[l\]\)/);
+    expect(src, 'inLanguage nesmí být ruční seznam').not.toMatch(/inLanguage: \['cs-CZ'/);
   });
 
   it('schémata na launchnutých de stránkách přijímají jazyk', () => {

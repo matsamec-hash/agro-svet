@@ -6,6 +6,7 @@ import en from '../../src/i18n/ui/en';
 import cs from '../../src/i18n/ui/cs';
 import { LAUNCHED_PREFIXES, isLaunchedPath, localizeInternalHref } from '../../src/i18n/utils';
 import { getNav, getFooterColumns } from '../../src/i18n/nav';
+import { siteSchemaGraph } from '../../src/lib/structured-data';
 
 /** Sekce, které smí být v LAUNCHED_PREFIXES.en. Rozšiřuje se po jedné s každou fází
  *  (F1: '/', '/znacky', '/encyklopedie'; F2: '/stroje', '/srovnani'; F3: '/statistiky', '/data').
@@ -55,5 +56,11 @@ describe('EN je tmavé', () => {
     const navLinks = getNav('en').flatMap((i) => [i.href, ...(i.children ?? []).map((c) => c.href)]);
     const footLinks = getFooterColumns('en').flatMap((c) => c.links.map((l) => l.href));
     expect([...navLinks, ...footLinks].filter((h) => h.startsWith('/en/'))).toEqual([]);
+  });
+  it('sitewide JSON-LD (jede na každé stránce vč. cs) neinzeruje en-GB, dokud je EN tmavé', () => {
+    const graph = siteSchemaGraph('cs')['@graph'] as { '@type': string; inLanguage?: string[] }[];
+    const web = graph.find((n) => n['@type'] === 'WebSite');
+    // Přesně tohle stálo v cs HTML před přidáním EN (pořadí je součást byte-identity cs).
+    expect(web?.inLanguage).toEqual(['cs-CZ', 'sk-SK', 'pl-PL', 'uk-UA', 'de-DE']);
   });
 });
