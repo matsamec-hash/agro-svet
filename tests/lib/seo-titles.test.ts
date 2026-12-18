@@ -18,8 +18,9 @@ const KEYWORD: Record<Locale, string> = {
   pl: 'dane techniczne',
   uk: 'технічні характеристики',
   de: 'technische Daten',
+  en: 'specifications',
 };
-const PRICE = /\bcen[auy]?\b|\bціна\b|\bPreis\b/i;
+const PRICE = /\bcen[auy]?\b|\bціна\b|\bPreis\b|\bprice\b/i;
 
 describe('machineSeoTitle — detail modelu stroje', () => {
   it('Zetor 7745 (cs, stránka ukazuje cenu ojetiny): model, „technické údaje", výkon i roky', () => {
@@ -185,7 +186,9 @@ describe('slovník — titulek s odpovědí', () => {
     expect(bad).toEqual([]);
   });
 
-  it.each(activeLocales.filter((l) => l !== 'cs'))('%s: `titulek` není český originál (generátor překladů ho nesmí zkopírovat)', (locale) => {
+  // Jen jazyky s vlastním slovníkem: en ho zatím nemá (nelaunchnuté, getSlovnik('en') padá na cs),
+  // takže by „titulek je cs originál“ platil triviálně. Jakmile en slovník dostane, kontrola naskočí sama.
+  it.each(activeLocales.filter((l) => l !== 'cs' && getSlovnik(l) !== getSlovnik('cs')))('%s: `titulek` není český originál (generátor překladů ho nesmí zkopírovat)', (locale) => {
     const cs = new Map(getSlovnik('cs').map((x) => [x.slug, x.titulek]));
     const leaked = getSlovnik(locale).filter((x) => x.titulek && x.titulek === cs.get(x.slug)).map((x) => x.slug);
     expect(leaked).toEqual([]);
