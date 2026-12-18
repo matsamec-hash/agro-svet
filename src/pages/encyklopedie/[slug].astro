@@ -212,11 +212,17 @@ const articleJsonLd = {
   headline: item.data.name,
   description: item.data.popis,
   ...(heroImageAbs && { image: heroImageAbs }),
-  author: {
-    '@type': 'Organization',
-    name: 'Redakce agro-svět.cz',
-    url: 'https://agro-svet.cz/redakce/',
-  },
+  // EN (F1): /redakce není v EN → anglický název a bez URL; ostatní jazyky beze změny.
+  author: canLinkToSection(locale, '/redakce/')
+    ? {
+        '@type': 'Organization',
+        name: 'Redakce agro-svět.cz',
+        url: 'https://agro-svet.cz/redakce/',
+      }
+    : {
+        '@type': 'Organization',
+        name: 'agro-svět.cz editorial team',
+      },
   publisher: {
     '@type': 'Organization',
     name: 'agro-svět.cz',

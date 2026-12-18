@@ -68,7 +68,8 @@ const columns = getFooterColumns(locale);
         {/* Adresář farem je jen česky (/farmy/ nemá sk/pl/uk/de variantu) → odkaz jen v cs. */}
         {locale === 'cs' && (<><a href="/farmy/#pridat-farmu">Přidat farmu</a>
         <span aria-hidden="true">·</span></>)}
-        <a href={navHref(locale, '/kontakt/')}>{tr('footer.contact')}</a>
+        {/* EN (F1): /kontakt (formulář) v EN není → odkaz se nevykreslí; e-mail se do patičky nedává (tests/kontakt.test.ts). */}
+        {canLinkToSection(locale, '/kontakt/') && (<a href={navHref(locale, '/kontakt/')}>{tr('footer.contact')}</a>)}
       </div>
     </div>
     {/* Označení textu generovaného AI — čl. 50 odst. 4 nařízení (EU) 2024/1689, platí od
@@ -77,7 +78,7 @@ const columns = getFooterColumns(locale);
     <p class="footer-ai">
       <span aria-hidden="true">✦</span>
       {tr('ai.notice')}
-      <a href={navHref(locale, '/redakce/')}>{tr('ai.noticeLink')}</a>
+      {canLinkToSection(locale, '/redakce/') && (<a href={navHref(locale, '/redakce/')}>{tr('ai.noticeLink')}</a>)}
     </p>
   </div>
 </footer>

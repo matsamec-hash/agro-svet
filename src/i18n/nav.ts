@@ -305,5 +305,8 @@ export function getFooterColumns(locale: Locale): FooterColumn[] {
         .filter((l) => !(hideLocked && isLockedSectionPath(norm(l.href))))
         .filter((l) => !filterLaunchedFooter || isLaunchedPath(locale, norm(l.href)))
         .map((l) => ({ label: t(locale, l.labelKey), href: l.href })),
-    }));
+    }))
+    // Strict jazyky (EN ve F1 nemá v patičce žádnou launchnutou sekci): sloupec bez odkazů by byl
+    // osamělý nadpis → zahodit. Ostatní jazyky mají vždy aspoň jeden odkaz → HTML beze změny.
+    .filter((col) => !filterLaunchedFooter || col.links.length > 0);
 }

@@ -1,7 +1,7 @@
 // JSON-LD structured data helpers — schema.org markup pro Google rich results.
 // Konzistentní formát napříč pages, jeden zdroj pravdy.
 import { SITE_URL } from './config';
-import { BCP47, LAUNCHED_PREFIXES } from '../i18n/utils';
+import { BCP47, LAUNCHED_PREFIXES, canLinkToSection } from '../i18n/utils';
 import { defaultLocale, type Locale } from '../i18n/config';
 import { attrDef } from './bazar-attributes';
 import { casZnamy } from './akce-recurrence';
@@ -95,14 +95,19 @@ export function siteSchemaGraph(locale: string = 'cs') {
           .map((l) => BCP47[l]),
         description: ORG_DESCRIPTION,
         publisher: { '@id': ORG_ID },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: `${SITE_URL}/hledat/?q={search_term_string}`,
-          },
-          'query-input': 'required name=search_term_string',
-        },
+        // EN (F1) nemá /hledat → hledací akce by mířila na českou stránku. Ostatní jazyky beze změny.
+        ...(canLinkToSection(locale as Locale, '/hledat/')
+          ? {
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: {
+                  '@type': 'EntryPoint',
+                  urlTemplate: `${SITE_URL}/hledat/?q={search_term_string}`,
+                },
+                'query-input': 'required name=search_term_string',
+              },
+            }
+          : {}),
       },
     ],
   };
@@ -346,7 +351,11 @@ const VEHICLE_CATEGORIES = new Set([
 export function machineProductSchema(m: MachineModelForSchema) {
   const isVehicle = VEHICLE_CATEGORIES.has(m.category);
   const url = m.url.startsWith('http') ? m.url : `${SITE_URL}${m.url}`;
-  const categoryLabel = m.category === 'traktory' ? 'Traktor' : m.category === 'kombajny' ? 'Kombajn' : m.category;
+  // EN: žádný odkaz do tmavé sekce /stroje a anglické štítky (ostatní jazyky beze změny).
+  const isEn = (m.lang ?? '').slice(0, 2) === 'en';
+  const categoryLabel = isEn
+    ? (m.category === 'traktory' ? 'Tractor' : m.category === 'kombajny' ? 'Combine harvester' : m.category)
+    : (m.category === 'traktory' ? 'Traktor' : m.category === 'kombajny' ? 'Kombajn' : m.category);
 
   // Non-transactional catalog: avoid the entire Product hierarchy (Vehicle is a Product
   // subtype, so Google's Product Snippets validator triggers on it and demands
@@ -363,7 +372,7 @@ export function machineProductSchema(m: MachineModelForSchema) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Thing',
-    additionalType: isVehicle ? 'https://schema.org/Vehicle' : `https://agro-svet.cz/stroje/${m.category}/`,
+    additionalType: isVehicle ? 'https://schema.org/Vehicle' : (isEn ? undefined : `https://agro-svet.cz/stroje/${m.category}/`),
     name: fullName,
     url,
     category: categoryLabel,
@@ -382,7 +391,7 @@ export function machineProductSchema(m: MachineModelForSchema) {
   schema.subjectOf = {
     '@type': 'Brand',
     name: m.brandName,
-    url: `${SITE_URL}/stroje/${m.brandSlug}/`,
+    url: isEn ? `${SITE_URL}/en/znacky/${m.brandSlug}/` : `${SITE_URL}/stroje/${m.brandSlug}/`,
   };
   if (m.seriesName) {
     schema.isPartOf = { '@type': 'Thing', name: m.seriesName };
@@ -398,6 +407,7 @@ export function machineProductSchema(m: MachineModelForSchema) {
       case 'sk': return { power: 'Výkon', powerKw: 'Výkon (kW)', weight: 'Hmotnosť', engine: 'Motor', transmission: 'Prevodovka', years: 'Roky výroby', hp: 'k', present: 'súčasnosť' };
       case 'uk': return { power: 'Потужність', powerKw: 'Потужність (кВт)', weight: 'Маса', engine: 'Двигун', transmission: 'Трансмісія', years: 'Роки випуску', hp: 'к.с.', present: 'дотепер' };
       case 'pl': return { power: 'Moc', powerKw: 'Moc (kW)', weight: 'Masa', engine: 'Silnik', transmission: 'Przekładnia', years: 'Lata produkcji', hp: 'KM', present: 'obecnie' };
+      case 'en': return { power: 'Power', powerKw: 'Power (kW)', weight: 'Weight', engine: 'Engine', transmission: 'Transmission', years: 'Years of production', hp: 'hp', present: 'present' };
       case 'de': return { power: 'Leistung', powerKw: 'Leistung (kW)', weight: 'Gewicht', engine: 'Motor', transmission: 'Getriebe', years: 'Baujahre', hp: 'PS', present: 'heute' };
       default: return { power: 'Výkon', powerKw: 'Výkon (kW)', weight: 'Hmotnost', engine: 'Motor', transmission: 'Převodovka', years: 'Roky výroby', hp: 'k', present: 'dosud' };
     }

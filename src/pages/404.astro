@@ -1,9 +1,12 @@
 ---
 export const prerender = false;
 import Layout from '../layouts/Layout.astro';
-import { getLocaleFromUrl, useTranslations } from '../i18n/utils';
+import { getLocaleFromUrl, useTranslations, canLinkToSection } from '../i18n/utils';
 
-const locale = getLocaleFromUrl(Astro.url);
+// Layout bere jazyk z locals.localizedPathname (originální URL), ale Astro.url je v 404 trase /404 → locale cs.
+// EN (F1): anglická 404 pod /en/…; ostatní jazyky zůstávají na dosavadním chování (česká 404).
+const originalLocale = getLocaleFromUrl(new URL(Astro.locals.localizedPathname ?? Astro.url.pathname, Astro.url));
+const locale = originalLocale === 'en' ? 'en' : getLocaleFromUrl(Astro.url);
 const tr = useTranslations(locale);
 Astro.response.status = 404;
 ---
@@ -25,12 +28,15 @@ Astro.response.status = 404;
     </p>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:48px;">
-      <a href="/" class="kat-btn kat-btn-primary">{tr('nf.home')}</a>
-      <a href="/novinky/" class="kat-btn">{tr('nf.news')}</a>
-      <a href="/stroje/" class="kat-btn">{tr('nf.techCatalog')}</a>
-      <a href="/bazar/" class="kat-btn">{tr('nf.bazar')}</a>
-      <a href="/plemena/" class="kat-btn">{tr('nf.breeds')}</a>
-      <a href="/hledat/" class="kat-btn">{tr('nf.search')}</a>
+      <a href={locale === 'en' ? '/en/' : '/'} class="kat-btn kat-btn-primary">{tr('nf.home')}</a>
+      {/* EN (F1): jen sekce, které v EN existují (canLinkToSection); ostatní jazyky beze změny. */}
+      {locale === 'en' && (<a href="/en/znacky/" class="kat-btn">{tr('cat.zn.label')}</a>)}
+      {locale === 'en' && (<a href="/en/encyklopedie/" class="kat-btn">{tr('enc.list.label')}</a>)}
+      {canLinkToSection(locale, '/novinky/') && (<a href="/novinky/" class="kat-btn">{tr('nf.news')}</a>)}
+      {canLinkToSection(locale, '/stroje/') && (<a href="/stroje/" class="kat-btn">{tr('nf.techCatalog')}</a>)}
+      {canLinkToSection(locale, '/bazar/') && (<a href="/bazar/" class="kat-btn">{tr('nf.bazar')}</a>)}
+      {canLinkToSection(locale, '/plemena/') && (<a href="/plemena/" class="kat-btn">{tr('nf.breeds')}</a>)}
+      {canLinkToSection(locale, '/hledat/') && (<a href="/hledat/" class="kat-btn">{tr('nf.search')}</a>)}
     </div>
 
     <div style="border-top:1px solid #EAEAEC; padding-top:24px; margin-top:24px;">
