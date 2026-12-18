@@ -126,6 +126,12 @@ const encyklopedieDe = defineCollection({
   schema: encyklopedieSchema(),
 });
 
+// EN-localized encyclopedia entries (overlay collection). Trh: zahraniční kupci techniky.
+const encyklopedieEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/encyklopedie-en' }),
+  schema: encyklopedieSchema(),
+});
+
 const znackySchema = () =>
   z.object({
     name: z.string(),
@@ -201,6 +207,12 @@ const znackyPl = defineCollection({
 // DE-localized brand profiles (overlay collection). Trh Německo + Rakousko.
 const znackyDe = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/znacky-de' }),
+  schema: znackySchema(),
+});
+
+// EN-localized brand profiles (overlay collection).
+const znackyEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/znacky-en' }),
   schema: znackySchema(),
 });
 
@@ -344,4 +356,4 @@ const poradnikiPl = defineCollection({
   schema: howtoSchema(),
 });
 
-export const collections = { encyklopedie, encyklopedieSk, encyklopedieUk, encyklopediePl, encyklopedieDe, znacky, znackySk, znackyUk, znackyPl, znackyDe, puda, pudaSk, pudaUk, pudaPl, dotace, dotaceSk, howto, howtoSk, howtoUk, howtoDe, poradnikiPl };
+export const collections = { encyklopedie, encyklopedieSk, encyklopedieUk, encyklopediePl, encyklopedieDe, encyklopedieEn, znacky, znackySk, znackyUk, znackyPl, znackyDe, znackyEn, puda, pudaSk, pudaUk, pudaPl, dotace, dotaceSk, howto, howtoSk, howtoUk, howtoDe, poradnikiPl };

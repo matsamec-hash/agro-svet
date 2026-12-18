@@ -8,7 +8,7 @@
 import { getCollection } from 'astro:content';
 import { getModelBySlug } from './stroje';
 
-const ENC_COLLECTIONS = { cs: 'encyklopedie', sk: 'encyklopedieSk', uk: 'encyklopedieUk', pl: 'encyklopediePl' } as const;
+const ENC_COLLECTIONS = { cs: 'encyklopedie', sk: 'encyklopedieSk', uk: 'encyklopedieUk', pl: 'encyklopediePl', en: 'encyklopedieEn' } as const;
 
 // Encyklopedie URL slug → stroje model slug pro hrstku záznamů, jejichž enc slug
 // se liší od katalogového (varianty pojmenování). Zbytek (39/42) mapuje 1:1 dle slug.

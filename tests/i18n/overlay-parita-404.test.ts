@@ -22,7 +22,12 @@ const SECTIONS: { section: string; cs: string; overlays: Partial<Record<Locale, 
   {
     section: '/znacky',
     cs: 'src/content/znacky',
-    overlays: { sk: 'src/content/znacky-sk', uk: 'src/content/znacky-uk', pl: 'src/content/znacky-pl', de: 'src/content/znacky-de' },
+    overlays: { sk: 'src/content/znacky-sk', uk: 'src/content/znacky-uk', pl: 'src/content/znacky-pl', de: 'src/content/znacky-de', en: 'src/content/znacky-en' },
+  },
+  {
+    section: '/encyklopedie',
+    cs: 'src/content/encyklopedie',
+    overlays: { sk: 'src/content/encyklopedie-sk', uk: 'src/content/encyklopedie-uk', pl: 'src/content/encyklopedie-pl', de: 'src/content/encyklopedie-de', en: 'src/content/encyklopedie-en' },
   },
   {
     section: '/puda',

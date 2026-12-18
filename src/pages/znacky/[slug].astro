@@ -26,7 +26,7 @@ const { slug } = Astro.params;
 // stejně jako /jak-na-to a /encyklopedie. Hub (/znacky/) čte stejnou kolekci,
 // takže na nepřeloženou značku pod prefixem nikdy neodkazuje. Locale bez
 // kolekce → 404 místo getEntry(undefined) → 500.
-const ZN_COLLECTION = { cs: 'znacky', sk: 'znackySk', uk: 'znackyUk', pl: 'znackyPl', de: 'znackyDe' } as const;
+const ZN_COLLECTION = { cs: 'znacky', sk: 'znackySk', uk: 'znackyUk', pl: 'znackyPl', de: 'znackyDe', en: 'znackyEn' } as const;
 const znColl = (ZN_COLLECTION as Record<string, (typeof ZN_COLLECTION)[keyof typeof ZN_COLLECTION] | undefined>)[locale];
 const znacka = znColl ? await getEntry(znColl, slug!) : undefined;
 if (!znacka) return ceskaVerzeNebo404(Astro);
@@ -65,7 +65,7 @@ if (znacka.data.website) sameAsList.push(znacka.data.website);
 // ‼️ Bralo se natvrdo cs → /pl/znacky/<slug>/ vypisovalo české popisy modelů
 // („Vlajkový kolový traktor řady 8R…"), přestože encyklopediePl existuje
 // v plné paritě. Stejná mapa jako v encyklopedie/[slug].astro.
-const ENC_COLLECTION = { cs: 'encyklopedie', sk: 'encyklopedieSk', uk: 'encyklopedieUk', pl: 'encyklopediePl', de: 'encyklopedieDe' } as const;
+const ENC_COLLECTION = { cs: 'encyklopedie', sk: 'encyklopedieSk', uk: 'encyklopedieUk', pl: 'encyklopediePl', de: 'encyklopedieDe', en: 'encyklopedieEn' } as const;
 // ‼️ ŽÁDNÝ fallback na cs. Locale bez vlastní encyklopedie (de) by jinak pod
 // německým nadpisem vypsalo české perexy a linkovalo do nelaunchnuté sekce.
 // Podmínka je vázaná na LAUNCHED_PREFIXES, ne na existenci kolekce — sekci,
