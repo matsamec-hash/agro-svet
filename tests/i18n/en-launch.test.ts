@@ -64,3 +64,24 @@ describe('EN je tmavé', () => {
     expect(web?.inLanguage).toEqual(['cs-CZ', 'sk-SK', 'pl-PL', 'uk-UA', 'de-DE']);
   });
 });
+
+describe('ui/en.ts — klíče F1 (značky + encyklopedie)', () => {
+  const F1_PREFIXES = ['cat.zn.', 'cat.bc.', 'enc.', 'foto.'];
+  const F1_KEYS = ['cat.rada.dosud'];
+  const required = Object.keys(cs).filter((k) => F1_PREFIXES.some((p) => k.startsWith(p)) || F1_KEYS.includes(k));
+  const tokens = (s: string) => [...s.matchAll(/\{[a-zA-Z0-9_]+\}/g)].map((m) => m[0]).sort();
+
+  it('má všechny klíče F1', () => {
+    expect(required.length).toBeGreaterThan(100);
+    expect(required.filter((k) => !(k in en))).toEqual([]);
+  });
+  it('zachovává {tokeny} z cs', () => {
+    const bad = required.filter((k) => k in en && tokens(en[k]).join() !== tokens(cs[k]).join());
+    expect(bad).toEqual([]);
+  });
+  it('žádný klíč F1 není zkopírovaná čeština (kratší hodnoty se smí shodovat jen u jmen a zkratek)', () => {
+    // {tokeny} se do délky nepočítají (např. 'Model: {autor}{licence}' je v cs i en stejné)
+    const same = required.filter((k) => k in en && cs[k] === en[k] && cs[k].replace(/\{[^}]+\}/g, '').trim().length > 12);
+    expect(same).toEqual([]);
+  });
+});
