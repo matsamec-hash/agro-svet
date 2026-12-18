@@ -362,7 +362,8 @@ const de: AkcieCopy = {
   linkSales: 'Verkäufe von Landmaschinen in Europa',
 };
 
-export const content: Record<Locale, AkcieCopy> = { cs, pl, sk, uk, de };
+// EN: nelaunchnuté, zástupně cs — NEPUBLIKOVAT dřív, než vznikne EN překlad
+export const content: Record<Locale, AkcieCopy> = { cs, pl, sk, uk, de, en: cs };
 
 export function akcieCopy(locale: string): AkcieCopy {
   return content[locale as Locale] ?? cs;

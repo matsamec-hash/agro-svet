@@ -6,7 +6,10 @@ import { content as usporaNafty } from './uspora-nafty';
 import { content as naklady } from './naklady-na-hektar';
 import { kombajn, postrikovac, lis, secacka, rozmetadlo, telehandler } from './navratnost';
 
-export const calcRegistry: Record<string, Record<Locale, unknown>> = {
+// ‼️ Obsahy kalkulaček jsou ZÁMĚRNĚ `Partial<Record<Locale, …>>` (locale bez překladu
+// klíč nemá, viz leasing-traktoru.ts) — registr proto drží taky Partial. EN nemá žádný
+// překlad kalkulaček mimo common.ts a prevodniky.ts, takže `en` tu klíč nemá.
+export const calcRegistry: Record<string, Partial<Record<Locale, unknown>>> = {
   'prevody-jednotek': prevodyJednotek,
   'prevody-hmotnost': prevodyHmotnost,
   'leasing-traktoru': leasingTraktoru,

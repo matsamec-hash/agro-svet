@@ -317,4 +317,7 @@ const sk: DotaceCopy = {
     },
 };
 
-export const content: Record<Locale, DotaceCopy> = { cs, sk, uk: cs };
+// pl, de, en: nelaunchnuté, zástupně cs. Všichni čtenáři dělají `content[locale] ?? content.cs`,
+// takže explicitní `cs` je chování shodné s dřívějším pádem na češtinu.
+// EN: nelaunchnuté, zástupně cs — NEPUBLIKOVAT dřív, než vznikne EN překlad
+export const content: Record<Locale, DotaceCopy> = { cs, sk, uk: cs, pl: cs, de: cs, en: cs };

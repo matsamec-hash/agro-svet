@@ -84,10 +84,13 @@ const medDeModules = import.meta.glob('/src/data/vcelarstvi/de/med*.yaml', { eag
 
 // Modul per (dataset, locale). Mapa místo tří if-řetězců na tři gettery — přesně
 // tam se při přidávání locale zapomíná jedna větev a sekce tiše servíruje češtinu.
+// EN: včelařství se v EN nelaunchuje (LAUNCHED_PREFIXES.en je prázdné), proto `en`
+// zatím ukazuje na česká data — stejně jako dnešní pád neznámého locale na cs.
+// EN: nelaunchnuté, zástupně cs — NEPUBLIKOVAT dřív, než vznikne EN překlad.
 const MODULES = {
-  vcely: { cs: vcelyModules, sk: vcelySkModules, pl: vcelyPlModules, uk: vcelyUkModules, de: vcelyDeModules },
-  vybaveni: { cs: vybaveniModules, sk: vybaveniSkModules, pl: vybaveniPlModules, uk: vybaveniUkModules, de: vybaveniDeModules },
-  med: { cs: medModules, sk: medSkModules, pl: medPlModules, uk: medUkModules, de: medDeModules },
+  vcely: { cs: vcelyModules, sk: vcelySkModules, pl: vcelyPlModules, uk: vcelyUkModules, de: vcelyDeModules, en: vcelyModules },
+  vybaveni: { cs: vybaveniModules, sk: vybaveniSkModules, pl: vybaveniPlModules, uk: vybaveniUkModules, de: vybaveniDeModules, en: vybaveniModules },
+  med: { cs: medModules, sk: medSkModules, pl: medPlModules, uk: medUkModules, de: medDeModules, en: medModules },
 } satisfies Record<string, Record<Locale, Record<string, unknown>>>;
 
 function collectArrays<T>(modules: Record<string, unknown>): T[] {

@@ -81,4 +81,7 @@ const sk: DotaceCapContent = {
     ],
 };
 
-export const content: Record<Locale, DotaceCapContent> = { cs, sk, uk: cs };
+// pl, de, en: nelaunchnuté, zástupně cs. Čtenář dělá `content[locale] ?? content.cs`,
+// takže explicitní `cs` je chování shodné s dřívějším pádem na češtinu.
+// EN: nelaunchnuté, zástupně cs — NEPUBLIKOVAT dřív, než vznikne EN překlad
+export const content: Record<Locale, DotaceCapContent> = { cs, sk, uk: cs, pl: cs, de: cs, en: cs };
