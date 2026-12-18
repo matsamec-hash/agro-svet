@@ -29,3 +29,13 @@ describe('auto-linker používá termíny cílového jazyka', () => {
     expect(cs).not.toContain('/slovnik/');
   });
 });
+
+describe('auto-linker v EN (F1: bez /stroje, /slovnik, /zebricky)', () => {
+  it('vložený odkaz v EN nikdy nevede mimo /en/ (žádná čeština, žádné tmavé sekce)', () => {
+    const text = 'The Fendt 942 Vario and the John Deere 8R 410 are compared with a Zetor Proxima in the encyclopedia.';
+    const html = injectLinksInText(text, '/nekde/', 'en');
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    for (const h of hrefs) expect(h.startsWith('/en/') || h.startsWith('http'), h).toBe(true);
+    expect(html).not.toMatch(/href="\/(stroje|slovnik|zebricky|srovnani)/);
+  });
+});

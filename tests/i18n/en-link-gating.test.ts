@@ -37,6 +37,7 @@ const GUARDS: [string, string[]][] = [
     "canLinkToSection(locale, '/zpracovani-osobnich-udaju/')",
     "canLinkToSection(locale, '/dsa-kontakt/')",
   ]],
+  ['src/lib/auto-linker.ts', ['canLinkToSection(locale, e.url)']],
 ];
 describe('šablony hlídají odkazy do nelaunchnutých sekcí', () => {
   for (const [file, needles] of GUARDS) {

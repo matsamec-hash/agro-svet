@@ -9,7 +9,7 @@ import { getAllDruhy, getAllPlemena } from './plemena';
 import { getSlovnik } from './slovnik';
 import { tierLists } from './tier-lists';
 import remoteCatalog from '../data/remote-catalog.json';
-import { localizeInternalHref, stripLocale } from '../i18n/utils';
+import { localizeInternalHref, stripLocale, canLinkToSection } from '../i18n/utils';
 import { defaultLocale, type Locale } from '../i18n/config';
 
 interface GlossaryEntry {
@@ -184,7 +184,9 @@ function buildGlossary(locale: Locale): GlossaryEntry[] {
 function getGlossary(locale: Locale): GlossaryEntry[] {
   const hit = cachedGlossary.get(locale);
   if (hit) return hit;
-  const built = buildGlossary(locale);
+  // Starší jazyky: canLinkToSection() je vždy true → glosář beze změny.
+  // EN: žádné odkazy do sekcí, které v EN nejsou (jinak by anglický text vedl na češtinu).
+  const built = buildGlossary(locale).filter((e) => e.external || canLinkToSection(locale, e.url));
   cachedGlossary.set(locale, built);
   return built;
 }
