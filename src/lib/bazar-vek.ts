@@ -12,6 +12,7 @@ export const BAZAR_VEK_VETA: Record<Locale, string> = {
   pl: 'Rejestrując się, potwierdzasz, że masz co najmniej 15 lat.',
   uk: 'Реєструючись, ви підтверджуєте, що вам щонайменше 15 років.',
   de: 'Mit der Registrierung bestätigen Sie, dass Sie mindestens 15 Jahre alt sind.',
+  en: 'By registering, you confirm that you are at least 15 years old.',
 };
 
 export function bazarVekVeta(locale: Locale | undefined): string {

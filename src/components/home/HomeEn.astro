@@ -1,0 +1,30 @@
+---
+// Anglická homepage. F0 = tmavě: jen nadpis a věta o rozsahu. Karty sekcí přibývají
+// s fázemi (F1 značky + encyklopedie, F2 stroje + srovnání, F3 statistiky a data) —
+// zapisují se jako literály `href: '/en/…'`, protože tests/i18n/launched-reachable.test.ts
+// parsuje právě tenhle tvar a každou kartu porovnává s LAUNCHED_PREFIXES.en.
+//
+// ‼️ Žádná databáze ani články: EN nemá překlady článků a české články se do /en
+// nesmí dostat (stejná past jako dřív u /de a /uk).
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/home.css';
+---
+
+<Layout
+  title="Agricultural machinery catalogue, brands and encyclopedia"
+  description="agro-svět.cz in English: a catalogue of agricultural machinery with technical data, manufacturer profiles and an encyclopedia of tractors and combine harvesters."
+>
+  <section class="home-sections">
+    <div class="home-head">
+      <h1>Agricultural machinery: catalogue, brands and encyclopedia</h1>
+    </div>
+    <p class="hen-lede">
+      Technical data, manufacturer profiles and model portraits from the Czech agricultural
+      portal agro-svět.cz. The English edition is being built section by section.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .hen-lede { max-width: 68ch; font-size: 1rem; line-height: 1.6; color: #555; margin: 0 0 28px; }
+</style>

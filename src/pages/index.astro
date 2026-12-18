@@ -15,6 +15,7 @@ import HomeUk from '../components/home/HomeUk.astro';
 import HomePl from '../components/home/HomePl.astro';
 import HomeSk from '../components/home/HomeSk.astro';
 import HomeDe from '../components/home/HomeDe.astro';
+import HomeEn from '../components/home/HomeEn.astro';
 import { createAnonClient } from '../lib/supabase';
 import { COMMODITY_NAMES } from '../lib/commodity-names';
 import { AGRO_SVET_SITE_ID as SITE_ID, SITE_URL } from '../lib/config';
@@ -42,6 +43,9 @@ const isSk = locale === 'sk';
 // ta past, kvůli které vznikl HomeUk. České články nemají DE překlad, feed tedy
 // přeskočíme úplně.
 const isDe = locale === 'de';
+// EN homepage = holý rozcestník (HomeEn) bez feedu: EN nemá překlady článků.
+// F0 je tmavé (LAUNCHED_PREFIXES.en = []) → /en/ je noindex; feed se přeskakuje.
+const isEn = locale === 'en';
 
 // Edge cache: 5min s-maxage + 30min SWR. Většina requestů HIT na CF edge,
 // nový článek se objeví do ~5min (akceptovatelný trade-off vs 0 Worker
@@ -53,7 +57,7 @@ Astro.response.headers.set('cache-control', 'public, s-maxage=300, stale-while-r
 // UA hub feed nepotřebuje → dotaz přeskočíme.
 let featured: any;
 let heroRight: any[] = [];
-if (!isUk && !isPl && !isSk && !isDe) {
+if (!isUk && !isPl && !isSk && !isDe && !isEn) {
   const supabase = createAnonClient();
   // Non-cs (sk): feed JEN z reálně přeložených článků + bez jurisdikčně skrytých
   // kategorií (dotace/legislativa). Jinak hero ukazoval české titulky a odkazoval
@@ -139,7 +143,7 @@ const itemListJsonLd = homepageItems.length > 0 ? {
 } : null;
 ---
 
-{isSk ? <HomeSk /> : isPl ? <HomePl /> : isUk ? <HomeUk /> : isDe ? <HomeDe /> : (
+{isSk ? <HomeSk /> : isPl ? <HomePl /> : isUk ? <HomeUk /> : isDe ? <HomeDe /> : isEn ? <HomeEn /> : (
 <Layout
   title="agro-svět.cz — zemědělská technika, bazar a novinky"
   description={homeDescription}

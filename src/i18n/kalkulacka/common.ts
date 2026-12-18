@@ -20,6 +20,7 @@ export const faqTitle: Record<Locale, string> = {
   uk: 'Часті запитання',
   pl: 'Często zadawane pytania',
   de: 'Häufige Fragen',
+  en: 'Frequently asked questions',
 };
 
 export const crumbs: Record<Locale, CalcCrumbs> = {
@@ -28,4 +29,5 @@ export const crumbs: Record<Locale, CalcCrumbs> = {
   uk: { home: 'Домів', hub: 'Калькулятори', nav: 'Навігація', calcWord: 'Калькулятор' },
   pl: { home: 'Strona główna', hub: 'Kalkulatory', nav: 'Ścieżka', calcWord: 'Kalkulator' },
   de: { home: 'Startseite', hub: 'Rechner', nav: 'Pfad', calcWord: 'Rechner' },
+  en: { home: 'Home', hub: 'Calculators', nav: 'Breadcrumb', calcWord: 'Calculator' },
 };
