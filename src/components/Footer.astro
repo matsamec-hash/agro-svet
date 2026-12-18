@@ -1,5 +1,5 @@
 ---
-import { getLocaleFromUrl, useTranslations, navHref } from '../i18n/utils';
+import { getLocaleFromUrl, useTranslations, navHref, canLinkToSection } from '../i18n/utils';
 import { getFooterColumns, HIDDEN_SECTIONS } from '../i18n/nav';
 
 const year = new Date().getFullYear();
@@ -41,20 +41,20 @@ const columns = getFooterColumns(locale);
     <div class="footer-bottom">
       <p>&copy; {year} agro-svět.cz · {tr('footer.operatedBy')} <a href="https://samecdigital.com" target="_blank" rel="noopener" class="footer-operator-link">Samec Digital s.r.o.</a>, IČO 29547539</p>
       <div class="footer-bottom-links">
-        <a href={navHref(locale, '/hledat/')}>{tr('footer.search')}</a>
-        <span aria-hidden="true">·</span>
-        <a href={navHref(locale, '/redakce/')}>{tr('footer.editorial')}</a>
-        <span aria-hidden="true">·</span>
+        {canLinkToSection(locale, '/hledat/') && (<><a href={navHref(locale, '/hledat/')}>{tr('footer.search')}</a>
+        <span aria-hidden="true">·</span></>)}
+        {canLinkToSection(locale, '/redakce/') && (<><a href={navHref(locale, '/redakce/')}>{tr('footer.editorial')}</a>
+        <span aria-hidden="true">·</span></>)}
         {locale === 'de' && (<><a href="/de/impressum/">Impressum</a>
         <span aria-hidden="true">·</span></>)}
-        <a href={navHref(locale, '/podminky-pouziti/')}>{tr('footer.terms')}</a>
-        <span aria-hidden="true">·</span>
-        <a href={navHref(locale, '/zpracovani-osobnich-udaju/')}>{tr('footer.privacy')}</a>
-        <span aria-hidden="true">·</span>
+        {canLinkToSection(locale, '/podminky-pouziti/') && (<><a href={navHref(locale, '/podminky-pouziti/')}>{tr('footer.terms')}</a>
+        <span aria-hidden="true">·</span></>)}
+        {canLinkToSection(locale, '/zpracovani-osobnich-udaju/') && (<><a href={navHref(locale, '/zpracovani-osobnich-udaju/')}>{tr('footer.privacy')}</a>
+        <span aria-hidden="true">·</span></>)}
         {showPhotoGdpr && (<><a href="/fotosoutez/gdpr/">{tr('footer.gdpr')}</a>
         <span aria-hidden="true">·</span></>)}
-        <a href={navHref(locale, '/dsa-kontakt/')}>{tr('footer.dsa')}</a>
-        <span aria-hidden="true">·</span>
+        {canLinkToSection(locale, '/dsa-kontakt/') && (<><a href={navHref(locale, '/dsa-kontakt/')}>{tr('footer.dsa')}</a>
+        <span aria-hidden="true">·</span></>)}
         {/* Datové rozhraní a licence — cs-only stránky, proto BEZ navHref
             (pod /sk /uk /pl neexistují a odkaz by vedl na 404). */}
         <a href="/data/licence/" hreflang={locale === 'cs' ? undefined : 'cs'}>{tr('footer.dataLicense')}</a>

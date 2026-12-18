@@ -263,6 +263,21 @@ export function isLaunchedPath(locale: Locale, csRootPath: string): boolean {
   return (LAUNCHED_PREFIXES[locale] ?? []).some((p) => csRootPath === p || csRootPath.startsWith(`${p}/`));
 }
 
+/** Jazyky, jejichž stránky smějí odkazovat JEN do sekcí, které v nich existují.
+ *  EN je první jazyk, který launchuje /znacky a /encyklopedie bez /stroje, /hledat,
+ *  /bazar a právních stránek: localizeInternalHref() by u nich vrátil ČESKOU cestu,
+ *  localizePath() tmavou noindex /en/ stránku. Starší jazyky (cs, sk, uk, pl, de)
+ *  si ponechávají dosavadní chování, aby jejich HTML zůstalo beze změny. */
+export const STRICT_LINK_LOCALES: readonly Locale[] = ['en'];
+
+/** True, pokud smí stránka v `locale` vykreslit odkaz do sekce `csRootPath`
+ *  (cs cesta, s lomítkem na konci nebo bez). Pro jazyky mimo STRICT_LINK_LOCALES
+ *  je vždy true. */
+export function canLinkToSection(locale: Locale, csRootPath: string): boolean {
+  if (!STRICT_LINK_LOCALES.includes(locale)) return true;
+  return isLaunchedPath(locale, csRootPath.replace(/\/+$/, '') || '/');
+}
+
 /** Cesty, které v dané mutaci fungují, ale nemají se indexovat: noindex, mimo
  *  sitemapu a bez hreflang alternate (Layout, lib/sitemap-mirror).
  *  2026-10-16 (rozhodnutí vlastníka): jednotlivá srovnání pod de. Obsahový audit
