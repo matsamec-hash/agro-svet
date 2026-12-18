@@ -75,11 +75,12 @@ function leakedWords(text: string): string[] {
 }
 // Dekády: cs „30. letech“ ↔ en „1930s“. Jen tak se číslice liší, proto se zápis dekády sjednotí na „30“.
 // (Století nehlídá — to je věcná kontrola vzorku, viz plán Task 6 Step 4.)
+// Data: cs „16. 7. 2024“ ↔ en „16 July 2024“ (číslo měsíce se nehlídá, den a rok ano). Zápis „15. srpna 2014“ ↔ „15 August 2014“ nemá co sjednocovat.
 // cs „v 20. letech 20. století“ = en „in the 1920s“ (století je v en obsaženo v „19“).
 const digitRuns = (s: string, en = false) =>
   ((en
-    ? s.replace(/\b1[89](\d0)s\b/g, '$1')
-    : s.replace(/\b(\d0)\. (?:letech|léta|let|letý) \d+\. století/g, '$1')
+    ? s.replace(/\b1[89](\d0)s\b/g, '$1').replace(/\b(\d{1,2}) (?:January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b/g, '$1 $2')
+    : s.replace(/\b(\d0)\. (?:letech|léta|let|letý) \d+\. století/g, '$1').replace(/\b(\d{1,2})\. \d{1,2}\. (\d{4})\b/g, '$1 $2')
   ).match(/\d+/g) ?? []).sort().join(',');
 
 for (const c of COLLECTIONS) {
