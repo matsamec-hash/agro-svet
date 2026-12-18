@@ -42,7 +42,8 @@ const options = [
   { code: 'pl', href: plHref, hreflang: 'pl' },
   { code: 'de', href: deHref, hreflang: 'de' },
   { code: 'en', href: enHref, hreflang: 'en' },
-].filter((o) => !isRetiredLocale(o.code) && isLive(o.code as Locale));
+].filter((o) => !isRetiredLocale(o.code))
+  .filter((o) => isLive(o.code as Locale));
 const currentLabel = t(locale, `lang.${locale}`);
 ---
 <details class="lang-dd" aria-label={t(locale, 'lang.switch')}>

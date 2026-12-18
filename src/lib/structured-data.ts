@@ -28,6 +28,7 @@ const ORG_DESCRIPTION_BY_LOCALE: Record<string, string> = {
   pl: 'Portal rolniczy — encyklopedia ciągników i kombajnów, rasy zwierząt gospodarskich, darmowy bazar rolniczy i aktualne wiadomości.',
   uk: 'Аграрний портал — енциклопедія тракторів і комбайнів, породи сільськогосподарських тварин, безкоштовний агро базар та актуальні новини.',
   de: 'Agrarportal — Enzyklopädie der Traktoren und Mähdrescher, Nutztierrassen, Landmaschinenkatalog und die Beträge der Agrarförderung je Hektar.',
+  en: 'Agricultural portal — a catalogue of agricultural machinery with technical data, manufacturer profiles and an encyclopedia of tractors and combine harvesters.',
 };
 
 // Sitewide @graph emitovaný v Layout.astro na KAŽDÉ stránce. Definuje kanonickou
