@@ -13,6 +13,7 @@ const LABEL: Record<string, string> = {
   pl: 'Dane pogodowe',
   uk: 'Дані про погоду',
   de: 'Wetterdaten',
+  en: 'Weather data',
 };
 
 async function render(locale: string, mode: 'strip' | 'puda' | 'commodity'): Promise<string> {
