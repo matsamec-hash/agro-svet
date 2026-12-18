@@ -8,6 +8,7 @@ import sk from '../../src/i18n/ui/sk';
 import pl from '../../src/i18n/ui/pl';
 import uk from '../../src/i18n/ui/uk';
 import de from '../../src/i18n/ui/de';
+import en from '../../src/i18n/ui/en';
 
 // PROČ: /hledat bylo launchnuté pro sk/pl/uk a přitom mělo 18 řetězců natvrdo
 // česky („Novinky", „Technika", „Všechny články", „Nalezeno celkem…"), odkazy
@@ -16,7 +17,7 @@ import de from '../../src/i18n/ui/de';
 // vstupní bod z lupy v hlavičce.
 
 const ROOT = join(process.cwd(), 'src');
-const MAPS: Record<string, Record<string, string>> = { cs, sk, pl, uk, de };
+const MAPS: Record<string, Record<string, string>> = { cs, sk, pl, uk, de, en };
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const e of readdirSync(dir)) {
@@ -102,12 +103,12 @@ describe('/hledat — žádná čeština natvrdo', () => {
     expect(missing, `chybějící klíč → tichý fallback do češtiny:\n${missing.join('\n')}`).toEqual([]);
   });
 
-  it('de a uk se u search.* neshodují s češtinou ani v jednom klíči', () => {
+  it('de, uk a en se u search.* neshodují s češtinou ani v jednom klíči', () => {
     // Vzdálené jazyky: shoda s cs znamená zapomenutý překlad, ne náhodu.
     // (U sk/pl by tenhle test dával falešné poplachy — „Technika" je shodná.)
     const keys = Object.keys(cs).filter((k) => k.startsWith('search.'));
     const same: string[] = [];
-    for (const locale of ['de', 'uk'] as const) {
+    for (const locale of ['de', 'uk', 'en'] as const) {
       for (const k of keys) if (MAPS[locale][k] === cs[k]) same.push(`${locale}: ${k} = „${cs[k]}"`);
     }
     expect(same, `nepřeložené klíče:\n${same.join('\n')}`).toEqual([]);
