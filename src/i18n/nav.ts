@@ -70,6 +70,11 @@ export const HIDDEN_SECTIONS: Record<Locale, string[]> = {
   // 2026-10-17 se vrátil i /svet (geometrie z Natural Earth) — děti profily,
   // srovnání a mapa projdou přes isLaunchedPath samy.
   de: ['bazar', 'photo', 'farms'],
+  // EN: F0 nic nelaunchuje, takže se skrývají VŠECHNY sekce (i `tech`): sekce bez
+  // jediného launchnutého dítěte by v menu vedla na českou stránku. F1 odemkne
+  // `tech` (značky, encyklopedie; děti filtruje isLaunchedPath), F3 `data`.
+  // `tema`/`animals` nemají v EN plán; `bazar`/`photo`/`farms` jsou jen české.
+  en: ['bazar', 'photo', 'farms', 'tema', 'animals', 'data', 'tech'],
 };
 
 /** Novinkové KATEGORIE skryté v non-cs locale: jurisdikčně uzamčené (české
@@ -82,6 +87,7 @@ export const HIDDEN_NEWS_CATEGORIES: Record<Locale, string[]> = {
   uk: ['dotace', 'legislativa'],
   pl: ['dotace', 'legislativa'],
   de: ['dotace', 'legislativa'],
+  en: ['dotace', 'legislativa'],
 };
 
 /** cs-root prefixy CZ-jurisdikčních nástrojů/dat. Po Fázi 2b balíku C jsou
@@ -102,7 +108,7 @@ export function isNewsCategoryHidden(locale: Locale, category: string | null | u
 /** Locale, které v nav/footer ukazují VÝHRADNĚ launchnuté odkazy (žádný
  *  cs-fallback dead-link). sk zůstává mimo — historicky si cs-fallback děti
  *  ponechává a jeho výstup se nesmí změnit. */
-const STRICT_LAUNCHED_NAV_LOCALES: readonly Locale[] = ['uk', 'pl', 'de'];
+const STRICT_LAUNCHED_NAV_LOCALES: readonly Locale[] = ['uk', 'pl', 'de', 'en'];
 
 /** Strom s překladovými klíči (labelKey) + hrefs. Jediný zdroj pravdy o menu. */
 const NAV: { section: string; labelKey: string; href: string; children?: { labelKey: string; href: string }[] }[] = [

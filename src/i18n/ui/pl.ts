@@ -769,6 +769,7 @@ const pl: Record<string, string> = {
   'lang.uk': 'UA',
   'lang.pl': 'PL',
   'lang.de': 'DE',
+  'lang.en': 'EN',
   'puda.pl.crumbHome': 'Strona główna',
   'puda.pl.crumbSelf': 'Ziemia rolna',
   'puda.pl.h.reforma': 'Regulacja rynku ziemi',

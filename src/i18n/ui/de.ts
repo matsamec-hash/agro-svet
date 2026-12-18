@@ -542,6 +542,7 @@ const de: Record<string, string> = {
   'lang.uk': 'UA',
   'lang.pl': 'PL',
   'lang.de': 'DE',
+  'lang.en': 'EN',
   'puda.pl.crumbHome': 'Startseite',
   'puda.pl.crumbSelf': 'Landwirtschaftliche Flächen',
   'puda.pl.h.reforma': 'Regulierung des Bodenmarktes',

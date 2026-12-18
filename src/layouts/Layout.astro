@@ -73,7 +73,7 @@ const SITE_ORIGIN = 'https://agro-svet.cz';
 // i původní (locale-prefixovaná) cesta se čtou z locals (fallback pro jistotu).
 const locale = Astro.locals.locale ?? getLocaleFromUrl(Astro.url);
 const localizedPathname = Astro.locals.localizedPathname ?? Astro.url.pathname;
-const ogLocale = { cs: 'cs_CZ', sk: 'sk_SK', uk: 'uk_UA', pl: 'pl_PL', de: 'de_DE' }[locale];
+const ogLocale = { cs: 'cs_CZ', sk: 'sk_SK', uk: 'uk_UA', pl: 'pl_PL', de: 'de_DE', en: 'en_GB' }[locale];
 const canonicalPath = localizedPathname.endsWith('/') ? localizedPathname : `${localizedPathname}/`;
 // canonical z props může přijít relativní (/historie/…) — normalizujeme na
 // absolutní, protože stejná hodnota jde i do og:url.
@@ -103,12 +103,13 @@ const availableLocales = Astro.locals.availableLocales;
 // cs kvízy…) pod locale prefixem vrací 302 na cs nebo 404 — alternate na ně
 // by Google hlásil jako nefunkční odkaz.
 const csOnlyPath = isPrerenderedOnlyPath(csRootPath);
-const hasContentIn = (l: 'sk' | 'uk' | 'pl' | 'de') => !csOnlyPath && !isNoindexPath(l, csRootPath) && (!availableLocales || availableLocales.includes(l));
+const hasContentIn = (l: 'sk' | 'uk' | 'pl' | 'de' | 'en') => !csOnlyPath && !isNoindexPath(l, csRootPath) && (!availableLocales || availableLocales.includes(l));
 const skLaunchedPath = isLaunchedPath('sk', csRootPath) && !locked && hasContentIn('sk');
 const ukLaunchedPath = isLaunchedPath('uk', csRootPath) && !locked && hasContentIn('uk');
 const plLaunchedPath = isLaunchedPath('pl', csRootPath) && !locked && hasContentIn('pl');
 const deLaunchedPath = isLaunchedPath('de', csRootPath) && !locked && hasContentIn('de');
-const anyAlt = skLaunchedPath || ukLaunchedPath || plLaunchedPath || deLaunchedPath;
+const enLaunchedPath = isLaunchedPath('en', csRootPath) && !locked && hasContentIn('en');
+const anyAlt = skLaunchedPath || ukLaunchedPath || plLaunchedPath || deLaunchedPath || enLaunchedPath;
 // Obsah, který česky neexistuje (sk-only dotační výzvy PPA SR), nemá kam
 // hreflang vést — cs alternate i x-default by mířily na 404.
 const csHasContent = !availableLocales || availableLocales.includes('cs');
@@ -118,6 +119,7 @@ const hreflangSkUrl = new URL(`/sk${csRootCanonical}`, SITE_ORIGIN).toString();
 const hreflangUkUrl = new URL(`/uk${csRootCanonical}`, SITE_ORIGIN).toString();
 const hreflangPlUrl = new URL(`/pl${csRootCanonical}`, SITE_ORIGIN).toString();
 const hreflangDeUrl = new URL(`/de${csRootCanonical}`, SITE_ORIGIN).toString();
+const hreflangEnUrl = new URL(`/en${csRootCanonical}`, SITE_ORIGIN).toString();
 
 // Route-based OG fallback: páry top-level cest k landing PNGs vygenerovaným
 // v scripts/build-og-images.mjs. Pokud konkrétní stránka nepředala ogImage,
@@ -166,6 +168,7 @@ const resolvedOgImage = ogImage ? new URL(ogImage, SITE_ORIGIN).toString() : res
       {ukLaunchedPath && <link rel="alternate" hreflang="uk" href={hreflangUkUrl} />}
       {plLaunchedPath && <link rel="alternate" hreflang="pl" href={hreflangPlUrl} />}
       {deLaunchedPath && <link rel="alternate" hreflang="de" href={hreflangDeUrl} />}
+      {enLaunchedPath && <link rel="alternate" hreflang="en" href={hreflangEnUrl} />}
       <link rel="alternate" hreflang="x-default" href={hreflangCsUrl} />
     </>
   ) : (

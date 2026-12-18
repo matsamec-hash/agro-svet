@@ -51,6 +51,18 @@ describe('plural — uk (východoslovanská pravidla: one / few / many s mod-100
   });
 });
 
+describe('plural — en (dvojtvarost: 1 = singulár, vše ostatní vč. 0 = plurál)', () => {
+  // `few` je schválně jiný text: 2–4 se v en NESMÍ chovat jako v cs.
+  const f = { one: 'machine', few: 'FEW-NESMI-PROJIT', many: 'machines' };
+  it('1 = singulár, ostatní plurál', () => {
+    expect(plural('en', 1, f)).toBe('machine');
+    expect(plural('en', 0, f)).toBe('machines');
+    expect(plural('en', 2, f)).toBe('machines');
+    expect(plural('en', 5, f)).toBe('machines');
+    expect(plural('en', 21, f)).toBe('machines');
+  });
+});
+
 describe('plural — pl (polská pravidla = stejná jako uk: one / few / many)', () => {
   const f = { one: 'model', few: 'modele', many: 'modeli' };
   it('one: n%10==1 & n%100!=11', () => {

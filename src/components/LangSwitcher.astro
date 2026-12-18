@@ -4,8 +4,8 @@
 // the current cs-root path via stripLocale + localizePath. uk added in Fáze 3,
 // pl ve fázi 1 PL. Native <details> = funguje i bez JS; drobný skript přidá
 // zavření kliknutím mimo / Esc (progressive enhancement).
-import { stripLocale, langSwitchHref, t } from '../i18n/utils';
-import { isRetiredLocale } from '../i18n/config';
+import { stripLocale, langSwitchHref, t, LAUNCHED_PREFIXES } from '../i18n/utils';
+import { isRetiredLocale, defaultLocale, type Locale } from '../i18n/config';
 import { HIDDEN_NEWS_CATEGORIES } from '../i18n/nav';
 
 const localizedPathname = Astro.locals.localizedPathname ?? Astro.url.pathname;
@@ -27,6 +27,12 @@ const plHref = langSwitchHref('pl', path, HIDDEN_NEWS_CATEGORIES.pl, available);
 // DE cíl: nelaunchnuté sekce padají na /de/ (DE homepage, noindex) — nikdy 404.
 // (2026-09-14 až 2026-10-14 bylo de v RETIRED_LOCALES a filtr níž ho skrýval.)
 const deHref = langSwitchHref('de', path, HIDDEN_NEWS_CATEGORIES.de, available);
+// EN cíl: nelaunchnuté sekce padají na /en/ (EN homepage).
+const enHref = langSwitchHref('en', path, HIDDEN_NEWS_CATEGORIES.en, available);
+
+// Jazyk bez jediné launchnuté sekce (EN do fáze F1) se v přepínači nenabízí:
+// odkaz by vedl na noindex stránku.
+const isLive = (code: Locale) => code === defaultLocale || LAUNCHED_PREFIXES[code].length > 0;
 
 // Stažené mutace se v přepínači nenabízejí — odkaz do 410 je horší než žádný.
 const options = [
@@ -35,7 +41,8 @@ const options = [
   { code: 'uk', href: ukHref, hreflang: 'uk' },
   { code: 'pl', href: plHref, hreflang: 'pl' },
   { code: 'de', href: deHref, hreflang: 'de' },
-].filter((o) => !isRetiredLocale(o.code));
+  { code: 'en', href: enHref, hreflang: 'en' },
+].filter((o) => !isRetiredLocale(o.code) && isLive(o.code as Locale));
 const currentLabel = t(locale, `lang.${locale}`);
 ---
 <details class="lang-dd" aria-label={t(locale, 'lang.switch')}>

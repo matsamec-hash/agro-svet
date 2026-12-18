@@ -243,6 +243,12 @@ export const LAUNCHED_PREFIXES: Record<Locale, string[]> = {
     // Biene Österreich, metodika SVS → Bieneninstitute a AGES, prodej medu
     // podle Honigverordnung. Ceny v Kč vypuštěné — německé si nevymýšlím.
     '/jak-na-to'],
+  // en: ‼️ ZÁMĚRNĚ PRÁZDNÉ do fáze F1. Prázdné pole = nic není launchnuté:
+  // každá /en/* stránka je noindex a /en/ není v hreflang, sitemapě, přepínači
+  // jazyků, navigaci ani patičce. Zveřejnění = naplnit pole (viz spec
+  // docs/superpowers/specs/2026-12-18-agro-svet-en-locale-design.md).
+  // Smí obsahovat jen sekce z ALLOWED_EN_SECTIONS v tests/i18n/en-launch.test.ts.
+  en: [],
 };
 
 /** True, pokud cs-root cesta patří do launchnuté sekce daného locale.
@@ -473,9 +479,9 @@ export function plural(
   forms: { one: string; few: string; many: string },
 ): string {
   const abs = Math.abs(n);
-  // de: germánská dvojtvarost — 1 = singulár, všechno ostatní (vč. 0) = plurál.
-  // `few` se pro de nikdy nepoužije; v de.ts je proto few === many.
-  if (locale === 'de') return abs === 1 ? forms.one : forms.many;
+  // de + en: germánská dvojtvarost — 1 = singulár, všechno ostatní (vč. 0) = plurál.
+  // `few` se pro de/en nikdy nepoužije; ve slovnících je proto few === many.
+  if (locale === 'de' || locale === 'en') return abs === 1 ? forms.one : forms.many;
   if (locale === 'uk' || locale === 'pl') {
     const mod10 = abs % 10;
     const mod100 = abs % 100;
@@ -493,7 +499,7 @@ export function plural(
  *  na pl ZAPOMÍNALY — /pl/znacky/<slug>/ pak psalo „Treść ostatnio zweryfikowana:
  *  květen 2026" (český měsíc). Používej tohle, ne vlastní ternář. */
 export const BCP47: Record<Locale, string> = {
-  cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', uk: 'uk-UA', de: 'de-DE',
+  cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', uk: 'uk-UA', de: 'de-DE', en: 'en-GB',
 };
 export function bcp47(locale: string): string {
   return BCP47[locale as Locale] ?? BCP47.cs;

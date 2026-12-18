@@ -768,6 +768,7 @@ const cs: Record<string, string> = {
   'lang.uk': 'UA',
   'lang.pl': 'PL',
   'lang.de': 'DE',
+  'lang.en': 'EN',
   'puda.pl.crumbHome': 'Domů',
   'puda.pl.crumbSelf': 'Zemědělská půda',
   'puda.pl.h.reforma': 'Regulace trhu s půdou',

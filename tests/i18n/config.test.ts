@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { locales, defaultLocale, isLocale, localeNames } from '../../src/i18n/config';
 
 describe('i18n config', () => {
-  it('obsahuje cs, sk, uk, pl, de a default je cs', () => {
-    expect(locales).toEqual(['cs', 'sk', 'uk', 'pl', 'de']);
+  it('obsahuje cs, sk, uk, pl, de, en a default je cs', () => {
+    expect(locales).toEqual(['cs', 'sk', 'uk', 'pl', 'de', 'en']);
     expect(defaultLocale).toBe('cs');
   });
 
@@ -14,7 +14,8 @@ describe('i18n config', () => {
     expect(isLocale('pl')).toBe(true);
     expect(isLocale('de')).toBe(true);
     expect(isLocale('stroje')).toBe(false);
-    expect(isLocale('en')).toBe(false);
+    expect(isLocale('en')).toBe(true);
+    expect(isLocale('fr')).toBe(false);
   });
 
   it('má lidský název pro každý locale', () => {
@@ -23,5 +24,6 @@ describe('i18n config', () => {
     expect(localeNames.uk).toBe('Українська');
     expect(localeNames.pl).toBe('Polski');
     expect(localeNames.de).toBe('Deutsch');
+    expect(localeNames.en).toBe('English');
   });
 });

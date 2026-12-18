@@ -772,6 +772,7 @@ const uk: Record<string, string> = {
   'lang.uk': 'UA',
   'lang.pl': 'PL',
   'lang.de': 'DE',
+  'lang.en': 'EN',
   'puda.pl.crumbHome': 'Головна',
   'puda.pl.crumbSelf': 'Сільськогосподарська земля',
   'puda.pl.h.reforma': 'Регулювання ринку землі',

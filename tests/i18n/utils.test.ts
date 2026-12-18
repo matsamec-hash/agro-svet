@@ -36,7 +36,7 @@ describe('localizePath', () => {
 });
 
 describe('getAlternates (hreflang)', () => {
-  it('vrátí cs/sk/uk/pl/de + x-default, symetricky z libovolného locale', () => {
+  it('vrátí cs/sk/uk/pl/de/en + x-default, symetricky z libovolného locale', () => {
     const fromCs = getAlternates('/stroje/');
     const fromSk = getAlternates('/sk/stroje/');
     expect(fromCs).toEqual(fromSk);
@@ -46,6 +46,7 @@ describe('getAlternates (hreflang)', () => {
       { hreflang: 'uk', href: 'https://agro-svet.cz/uk/stroje/' },
       { hreflang: 'pl', href: 'https://agro-svet.cz/pl/stroje/' },
       { hreflang: 'de', href: 'https://agro-svet.cz/de/stroje/' },
+      { hreflang: 'en', href: 'https://agro-svet.cz/en/stroje/' },
       { hreflang: 'x-default', href: 'https://agro-svet.cz/stroje/' },
     ]);
   });
