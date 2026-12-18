@@ -1,4 +1,4 @@
-// Copy stránky /kontakt/ (kontaktní formulář) ve všech pěti jazycích.
+// Copy stránky /kontakt/ (kontaktní formulář) ve všech šesti jazycích.
 //
 // Proč stránka vůbec je: Impressum (§ 5 DDG, § 5 ECG) chce vedle e-mailu ještě
 // DRUHOU rychlou a přímou elektronickou cestu. Podle SDEU C-298/07 (DIV/
@@ -351,7 +351,62 @@ const de: KontaktCopy = {
   linkPrivacy: 'Datenschutzerklärung',
 };
 
-export const content: Record<Locale, KontaktCopy> = { cs, sk, pl, uk, de };
+const en: KontaktCopy = {
+  metaTitle: 'Contact — Agro-svet',
+  metaDescription: 'Contact the operator of agro-svet.cz: contact form and email info@samecdigital.com. We reply by email, usually within 2 working days.',
+  h1: 'Contact',
+  lead: 'Have a question, spotted an error in our content, or want to exercise your rights? Write to us using the form below or by email. We reply by email, usually within 2 working days.',
+
+  operatorHeading: 'Operator',
+  country: 'Czech Republic',
+  icoLabel: 'Company ID (IČO)',
+  emailHeading: 'Email',
+  languages: 'You can write to us in English, Czech, Slovak, Polish or Ukrainian.',
+
+  formHeading: 'Contact form',
+  topicLabel: 'Topic',
+  topicPlaceholder: '— please choose —',
+  topics: {
+    general: 'General enquiry',
+    error: 'Error in the content',
+    rights: 'Rights infringement (copyright, image rights, trademarks)',
+    privacy: 'Personal data (GDPR request)',
+    other: 'Other',
+  },
+  nameLabel: 'Name',
+  optional: '(optional)',
+  emailLabel: 'Your email address',
+  emailHint: 'We will reply to this address.',
+  urlLabel: 'Address of the page your message concerns',
+  messageLabel: 'Message',
+  messageHint: '10 to 4,000 characters.',
+  honeypotLabel: 'Please leave this field empty',
+  privacyBefore: 'We use the details from the form only to handle your message and to reply to it. For more information, see our ',
+  privacyLink: 'privacy policy',
+  privacyAfter: '.',
+  submit: 'Send message',
+
+  ok: 'Thank you, we have received your message. We will reply by email, usually within 2 working days.',
+  again: 'Write another message',
+  errors: {
+    topic: 'Please choose a topic for your message.',
+    name: 'The name is too long (120 characters at most).',
+    email: 'Please enter a valid email address so that we can reply.',
+    url: 'The page address is not valid. Please paste the full address, e.g. https://agro-svet.cz/…',
+    'message-short': 'The message is too short (at least 10 characters).',
+    'message-long': 'The message is too long (4,000 characters at most).',
+    rate: 'You have sent too many messages in a short time. Please try again in 15 minutes, or write to us at info@samecdigital.com.',
+    server: 'The message could not be sent. Please try again, or write to us directly at info@samecdigital.com.',
+  },
+
+  otherHeading: 'Other ways to contact us',
+  linkBazar: 'Report an unlawful listing in the classifieds marketplace',
+  csOnlyNote: ' (in Czech)',
+  linkDsa: 'Point of contact under the Digital Services Act (DSA)',
+  linkPrivacy: 'Privacy policy',
+};
+
+export const content: Record<Locale, KontaktCopy> = { cs, sk, pl, uk, de, en };
 
 export function kontaktCopy(locale: string): KontaktCopy {
   return content[locale as Locale] ?? cs;

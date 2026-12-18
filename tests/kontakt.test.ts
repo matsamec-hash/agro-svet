@@ -5,7 +5,7 @@
 //  - API: honeypot, validaci, throttle, 303 zpátky do jazyka odesílatele,
 //    že e-mail jde JEN provozovateli (žádná otevřená relay) a že selhání
 //    Resendu nekončí 500, ale hláškou,
-//  - texty ve všech pěti jazycích,
+//  - texty ve všech šesti jazycích (en je ve F0 „tmavé“, nelaunchnuté),
 //  - launch pro sk/uk/pl/de, sitemapu ve shodě s /dsa-kontakt a odkaz v patičce.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
@@ -298,7 +298,8 @@ describe('/kontakt — launch, sitemapa, patička', () => {
     expect(read('src/lib/sitemap-entries.ts')).toContain("['/kontakt/', 'yearly', '0.3', STATIC_LASTMOD]");
     for (const l of MIRROR_LOCALES) {
       expect(allowInMirror('/kontakt/', l, ctx), l).toBe(allowInMirror('/dsa-kontakt/', l, ctx));
-      expect(allowInMirror('/kontakt/', l, ctx), l).toBe(true);
+      // en je ve F0 „tmavé“ (nic nelaunchnuté) → v zrcadle sitemapy je jen tehdy, až se /kontakt launchne.
+      expect(allowInMirror('/kontakt/', l, ctx), l).toBe(l === 'en' ? isLaunchedPath('en', '/kontakt') : true);
     }
   });
 

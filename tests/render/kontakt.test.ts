@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { content } from '../../src/i18n/kontakt';
 import { locales } from '../../src/i18n/config';
+import { isLaunchedPath } from '../../src/i18n/utils';
 
 // /kontakt/ vykreslená ve všech jazycích. Texty natvrdo v šabloně by pod
 // /de prosákly česky (feedback-agro-svet-hardcoded-strings-bypass-i18n), a
@@ -38,14 +39,19 @@ describe('/kontakt/ — vykreslení', () => {
       expect(main).toContain(`name="locale" value="${l}"`);
       expect(main).toContain('mailto:info@samecdigital.com');
       expect(main).toContain('Na Břehu 378, 387 11 Katovice');
-      const prefix = l === 'cs' ? '' : `/${l}`;
+      // en je ve F0 „tmavé“ (LAUNCHED_PREFIXES.en = []): odkazy zůstávají na cs cestách
+      // a stránka je noindex. Všechny ostatní jazyky jsou launchnuté (prefix + indexovatelné).
+      const launched = l === 'cs' || isLaunchedPath(l, '/kontakt');
+      if (l !== 'en') expect(launched, `${l} má být launchnuté`).toBe(true);
+      const prefix = l === 'cs' || !launched ? '' : `/${l}`;
       expect(main).toContain(`href="${prefix}/dsa-kontakt/"`);
       expect(main).toContain(`href="${prefix}/zpracovani-osobnich-udaju/"`);
       // bazar je jen česky: bez prefixu, pod ne-cs s hreflang="cs"
       if (l === 'cs') expect(main).toMatch(/<a href="\/bazar\/nahlasit\/"(?! hreflang)[ >]/);
       else expect(main).toMatch(/<a href="\/bazar\/nahlasit\/" hreflang="cs"[ >]/);
-      // indexovatelné (launchnuté), ne noindex
-      expect(html).not.toMatch(/<meta name="robots" content="noindex/);
+      // launchnuté = indexovatelné, ne noindex; nelaunchnuté (en) = noindex
+      if (launched) expect(html).not.toMatch(/<meta name="robots" content="noindex/);
+      else expect(html).toMatch(/<meta name="robots" content="noindex/);
       expect(main).not.toContain(c.ok);
     });
   }
