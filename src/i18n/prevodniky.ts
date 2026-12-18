@@ -12,10 +12,10 @@
 // cs hodnoty jsou doslovná kopie původních hardcoded defaultů (byte-identita).
 import type { Locale } from './config';
 
-export type NumberLocale = 'cs-CZ' | 'sk-SK' | 'pl-PL' | 'uk-UA' | 'de-DE';
+export type NumberLocale = 'cs-CZ' | 'sk-SK' | 'pl-PL' | 'uk-UA' | 'de-DE' | 'en-GB';
 
 export const NUMBER_LOCALE: Record<Locale, NumberLocale> = {
-  cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', uk: 'uk-UA', de: 'de-DE',
+  cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', uk: 'uk-UA', de: 'de-DE', en: 'en-GB',
 };
 
 export interface AreaDefaults {
@@ -66,6 +66,16 @@ export const AREA_DEFAULTS: Record<Locale, AreaDefaults> = {
       m2: 'Quadratmeter', a: 'Ar', ha: 'Hektar', km2: 'Quadratkilometer',
       acre: 'Acre', jitro: 'Joch (österreichisch)', korec: 'Korec (tschechisch)',
       strych: 'Strych (tschechisch)', morgen: 'preußischer Morgen',
+    },
+  },
+  // EN: stejně jako u DE zůstává pevná sada českých/rakouských historických
+  // jednotek (jitro, korec, strych); popisek jen říká, odkud jednotka je.
+  en: {
+    ui: { inputLabel: 'Enter a value', unitSelectLabel: 'Choose a unit' },
+    unitNames: {
+      m2: 'square metre', a: 'are', ha: 'hectare', km2: 'square kilometre',
+      acre: 'acre', jitro: 'jitro (Austrian joch)', korec: 'korec (Czech)',
+      strych: 'strych (Czech)', morgen: 'Prussian morgen',
     },
   },
 };
@@ -130,6 +140,17 @@ export const WEIGHT_DEFAULTS: Record<Locale, WeightDefaults> = {
     commodityNames: {
       wheat: 'Weizen', corn: 'Mais', soy: 'Soja', barley: 'Gerste',
       oats: 'Hafer', rye: 'Roggen', canola: 'Raps (Canola)',
+    },
+  },
+  en: {
+    ui: {
+      inputLabel: 'Enter a weight', commodityLabel: 'Crop (for bushel)',
+      unitSelectLabel: 'Choose a unit', commoditySelectLabel: 'Choose a crop for bushel',
+    },
+    unitNames: { kg: 'kilogram', q: 'quintal (metric centner)', t: 'tonne', lb: 'pound (lb)', bu: 'bushel' },
+    commodityNames: {
+      wheat: 'wheat', corn: 'maize (corn)', soy: 'soybean', barley: 'barley',
+      oats: 'oats', rye: 'rye', canola: 'oilseed rape (canola)',
     },
   },
 };

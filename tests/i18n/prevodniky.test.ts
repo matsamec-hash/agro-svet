@@ -3,7 +3,7 @@ import { AREA_DEFAULTS, WEIGHT_DEFAULTS, areaDefaults, weightDefaults, NUMBER_LO
 import { locales } from '../../src/i18n/config';
 
 // Písmena, která daný jazyk NEMÁ → marker uniklé češtiny.
-const CZ_ONLY: Record<string, string> = { sk: 'ěřů', pl: 'ěřůčšžďťň', uk: 'ěřůčšž' };
+const CZ_ONLY: Record<string, string> = { sk: 'ěřů', pl: 'ěřůčšžďťň', uk: 'ěřůčšž', en: 'ěřůčšžďťňáéíóúýäöüß' };
 
 describe('prevodniky — výchozí stringy vložených převodníků', () => {
   it('každý locale má kompletní sadu klíčů', () => {
@@ -16,7 +16,7 @@ describe('prevodniky — výchozí stringy vložených převodníků', () => {
   });
 
   it('non-cs názvy jednotek a komodit neobsahují české znaky', () => {
-    for (const loc of ['sk', 'pl', 'uk'] as const) {
+    for (const loc of ['sk', 'pl', 'uk', 'en'] as const) {
       const blob = [
         ...Object.values(AREA_DEFAULTS[loc].unitNames),
         ...Object.values(AREA_DEFAULTS[loc].ui),
