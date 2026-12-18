@@ -1166,6 +1166,7 @@ const pl: Record<string, string> = {
   'enc.list.introMid': 'do sortowania i porównywania maszyn — do',
   'enc.list.introKatalog': 'katalogu maszyn',
   'enc.list.introEnd': '. Baza stale rośnie.',
+  'enc.list.introPlain': 'Encyklopedia agro-svět gromadzi {count} ciągników, kombajnów i innych maszyn rolniczych wraz z danymi technicznymi, opisem i mocą. Baza stale się rozrasta.',
   'enc.list.collName': 'Encyklopedia maszyn rolniczych',
   'enc.list.collDesc': 'Baza maszyn rolniczych — ciągniki, kombajny, młocarnie.',
   'enc.kat.traktor': 'Ciągnik',

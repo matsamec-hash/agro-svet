@@ -1165,6 +1165,7 @@ const cs: Record<string, string> = {
   'enc.list.introMid': 'pro řazení a srovnání strojů do',
   'enc.list.introKatalog': 'katalogu strojů',
   'enc.list.introEnd': '. Databáze průběžně roste.',
+  'enc.list.introPlain': 'Encyklopedie agro-svět shromažďuje {count} traktorů, kombajnů a další zemědělské techniky s technickými parametry, popisem a výkonem. Databáze průběžně roste.',
   'enc.list.collName': 'Encyklopedie zemědělských strojů',
   'enc.list.collDesc': 'Databáze zemědělských strojů — traktory, kombajny, sklízecí mlátičky.',
   'enc.kat.traktor': 'Traktor',

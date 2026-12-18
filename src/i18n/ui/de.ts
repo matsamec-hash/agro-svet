@@ -929,6 +929,7 @@ const de: Record<string, string> = {
   'enc.list.introMid': 'zum Sortieren und Vergleichen der Maschinen in den',
   'enc.list.introKatalog': 'Maschinenkatalog',
   'enc.list.introEnd': '. Die Datenbank wächst laufend.',
+  'enc.list.introPlain': 'Die Enzyklopädie von agro-svět versammelt {count} Traktoren, Mähdrescher und weitere Landtechnik mit technischen Daten, Beschreibung und Leistung. Die Datenbank wächst laufend.',
   'enc.list.collName': 'Enzyklopädie der Landmaschinen',
   'enc.list.collDesc': 'Datenbank der Landmaschinen — Traktoren, Mähdrescher, Erntemaschinen.',
   'enc.kat.traktor': 'Traktor',

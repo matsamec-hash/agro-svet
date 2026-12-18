@@ -10,7 +10,7 @@ import Anketa from '../../components/Anketa.astro';
 import { akcieProZnacku, ZNACKA_LOGO, ZNACKA_LOGO_LICENCE } from '../../lib/agro-integrace';
 import { brandPairs } from '../../lib/brand-comparator';
 import { tierLists, rankForTierList } from '../../lib/tier-lists';
-import { useTranslations, tf, getLocaleFromUrl, localizePath, localizeInternalHref, bcp47, isLaunchedPath, ceskaVerzeNebo404 } from '../../i18n/utils';
+import { useTranslations, tf, getLocaleFromUrl, localizePath, localizeInternalHref, bcp47, isLaunchedPath, ceskaVerzeNebo404, canLinkToSection } from '../../i18n/utils';
 
 const locale = Astro.locals.locale ?? getLocaleFromUrl(Astro.url);
 const tr = useTranslations(locale);
@@ -87,9 +87,14 @@ const brandModels = brandEncyclopedia;
 
 // Catalog models from stroje YAML (broader than encyklopedie). Sorted by
 // power; cap at 12 for the "all models" grid.
-const catalogModels = getAllModels(locale)
-  .filter((m) => m.brand_slug === znacka.id)
-  .sort((a, b) => (b.power_hp ?? 0) - (a.power_hp ?? 0));
+// EN (F1): /stroje není launchnuté → žádná mřížka modelů ani odkaz do katalogu.
+// Ostatní jazyky: canLinkToSection() je true, výstup se nemění.
+const strojeLive = canLinkToSection(locale, '/stroje/');
+const catalogModels = strojeLive
+  ? getAllModels(locale)
+      .filter((m) => m.brand_slug === znacka.id)
+      .sort((a, b) => (b.power_hp ?? 0) - (a.power_hp ?? 0))
+  : [];
 const catalogTop = catalogModels.slice(0, 12);
 // Fotky v kartách modelů jen tehdy, když je má KAŽDÝ zobrazený model (dnes Bednar):
 // jinak by mřížka střídala karty s fotkou a bez a vypadala rozbitě. Zmenšeniny
@@ -411,8 +416,8 @@ const modelListJsonLd = brandModels.length > 0
 
     <div style="margin-top:48px; display:flex; gap:10px; flex-wrap:wrap;">
       <a href={localizeInternalHref(locale, '/znacky/')} style="display:inline-flex; align-items:center; gap:8px; color:#1a1a1a; font-weight:400; font-size:14px; text-decoration:none; border:2px solid #1a1a1a; padding:10px 18px; border-radius:8px;">{NL}{tr('cat.zn.d.backToBrands')}{NL}</a>
-      <a href={localizeInternalHref(locale, `/stroje/${znacka.id}/`)} style="display:inline-flex; align-items:center; gap:8px; background:#0A0A0B; color:#FFEA00; font-weight:700; font-size:14px; text-decoration:none; padding:12px 18px; border-radius:8px;">{NL}{tf(locale, 'cat.zn.d.allModels', { brand: znacka.data.name })}{NL}</a>
-      <a href={`/bazar/?znacka=${znacka.id}`} style="display:inline-flex; align-items:center; gap:8px; background:#FFEA00; color:#0A0A0B; font-weight:700; font-size:14px; text-decoration:none; padding:12px 18px; border-radius:8px;">{NL}{tr('cat.zn.d.bazarAds')}{NL}</a>
+      {strojeLive && (<a href={localizeInternalHref(locale, `/stroje/${znacka.id}/`)} style="display:inline-flex; align-items:center; gap:8px; background:#0A0A0B; color:#FFEA00; font-weight:700; font-size:14px; text-decoration:none; padding:12px 18px; border-radius:8px;">{NL}{tf(locale, 'cat.zn.d.allModels', { brand: znacka.data.name })}{NL}</a>)}
+      {canLinkToSection(locale, '/bazar/') && (<a href={`/bazar/?znacka=${znacka.id}`} style="display:inline-flex; align-items:center; gap:8px; background:#FFEA00; color:#0A0A0B; font-weight:700; font-size:14px; text-decoration:none; padding:12px 18px; border-radius:8px;">{NL}{tr('cat.zn.d.bazarAds')}{NL}</a>)}
     </div>
 
     {/* Logo je z Commons; u licencí s povinnou atribucí (Bednar, Joskin) se

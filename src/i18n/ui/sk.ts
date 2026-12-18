@@ -1164,6 +1164,7 @@ const sk: Record<string, string> = {
   'enc.list.introMid': 'pre zoradenie a porovnanie strojov do',
   'enc.list.introKatalog': 'katalógu strojov',
   'enc.list.introEnd': '. Databáza priebežne rastie.',
+  'enc.list.introPlain': 'Encyklopédia agro-svet zhromažďuje {count} traktorov, kombajnov a ďalšej poľnohospodárskej techniky s technickými parametrami, popisom a výkonom. Databáza priebežne rastie.',
   'enc.list.collName': 'Encyklopédia poľnohospodárskych strojov',
   'enc.list.collDesc': 'Databáza poľnohospodárskych strojov — traktory, kombajny, obilné kombajny.',
   'enc.kat.traktor': 'Traktor',

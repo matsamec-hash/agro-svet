@@ -15,7 +15,7 @@ import HeroPhotoCredit from '../../components/HeroPhotoCredit.astro';
 import MachineVideo from '../../components/MachineVideo.astro';
 import { encSeoTitle } from '../../lib/seo-titles';
 import { TITLE_MAX } from '../../lib/head-meta';
-import { useTranslations, getLocaleFromUrl, localizePath, tf, BCP47 } from '../../i18n/utils';
+import { useTranslations, getLocaleFromUrl, localizePath, tf, BCP47, canLinkToSection } from '../../i18n/utils';
 
 const locale = Astro.locals.locale ?? getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
@@ -62,7 +62,8 @@ const schemaCategory: Record<string, string> = {
 const pageUrl = `${SITE_URL}${base}/encyklopedie/${slug}/`;
 // Datové dvojče v katalogu strojů (technická data + živé bazarové ceny). Odkaz +
 // sameAs rozlišuje intent: tato stránka = recenze, /stroje/ = data → konec kanibalizace.
-const strojeDataUrl = slug ? strojeUrlForEncSlug(slug) : null;
+const strojeLive = canLinkToSection(locale, '/stroje/');
+const strojeDataUrl = slug && strojeLive ? strojeUrlForEncSlug(slug) : null;
 const strojeDataHref = strojeDataUrl ? localizePath(locale, strojeDataUrl) : null;
 const heroImageAbs = item.data.heroImage
   ? (item.data.heroImage.startsWith('http') ? item.data.heroImage : `${SITE_URL}${item.data.heroImage}`)
@@ -514,9 +515,9 @@ const articleJsonLd = {
           ))}
         </div>
         <div class="related-cta">
-          <a href={localizePath(locale, `/stroje/${item.data.znacka}/`)} class="related-link">
+          {strojeLive && (<a href={localizePath(locale, `/stroje/${item.data.znacka}/`)} class="related-link">
             {tf(locale, 'enc.related.catalog', { brand: brandPrettyForLinks })}
-          </a>
+          </a>)}
           {hasBrandHub && (
             <a href={localizePath(locale, `/znacky/${item.data.znacka}/`)} class="related-link">
               {tf(locale, 'enc.related.history', { brand: brandPrettyForLinks })}
