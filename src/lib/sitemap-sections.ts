@@ -16,13 +16,14 @@ export const SITEMAP_SECTIONS = [
   'uk',
   'pl',
   'de',
+  'en',
 ] as const;
 
 export type SitemapSection = (typeof SITEMAP_SECTIONS)[number];
 
 // Jazykové mutace mají vlastní soubor každá. V Search Consoli je pak na první
 // pohled vidět, jestli se nová jazyková verze indexuje, nebo leží ladem.
-const LOCALE_SECTIONS = new Set<string>(['sk', 'uk', 'pl', 'de']);
+const LOCALE_SECTIONS = new Set<string>(['sk', 'uk', 'pl', 'de', 'en']);
 
 // První segment cesty → sekce. Co tu není, padá do 'ostatni'.
 const SEGMENT_SECTION: Record<string, SitemapSection> = {

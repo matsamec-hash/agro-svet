@@ -8,6 +8,12 @@ import {
 } from '../../src/lib/sitemap-mirror';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isLaunchedPath } from '../../src/i18n/utils';
+
+// Jazyky, ve kterých je daná sekce launchnutá. Aserce „TOHLE se zrcadlí“ dávají
+// smysl jen tam; aserce „TOHLE se nezrcadlí“ platí pro KAŽDÝ zrcadlený jazyk.
+// (EN je vitrína techniky a dat: /plodiny, /kviz ani /novinky v něm nejsou.)
+const launchedIn = (prefix: string) => MIRROR_LOCALES.filter((l) => isLaunchedPath(l, prefix));
 
 // PROČ: mirrory sitemapy byly čtyři nezávislé filtry a `de` přibylo bez bran,
 // které měly ostatní. Produkční sitemapa proto pro /de nabízela 2 710 detailů
@@ -40,7 +46,7 @@ describe('brána locale mirroru sitemapy', () => {
   });
 
   it('hub, pillar i faceta plodin se zrcadlí dál', () => {
-    for (const locale of MIRROR_LOCALES) {
+    for (const locale of launchedIn('/plodiny')) {
       expect(allowInMirror('/plodiny/', locale, ctx)).toBe(true);
       expect(allowInMirror('/plodiny/brambory/', locale, ctx)).toBe(true);
       expect(allowInMirror('/plodiny/skupina/obiloviny/', locale, ctx)).toBe(true);
@@ -51,6 +57,8 @@ describe('brána locale mirroru sitemapy', () => {
     for (const locale of MIRROR_LOCALES) {
       expect(allowInMirror('/kviz/jaky-traktor-potrebujete/', locale, ctx)).toBe(false);
       expect(allowInMirror('/kviz/jaka-vcela-pro-vas/', locale, ctx)).toBe(false);
+    }
+    for (const locale of launchedIn('/kviz')) {
       expect(allowInMirror('/kviz/', locale, ctx)).toBe(true);
       expect(allowInMirror('/kviz/historie-znacek/', locale, ctx)).toBe(true);
     }
@@ -63,7 +71,7 @@ describe('brána locale mirroru sitemapy', () => {
       expect(allowInMirror('/novinky/kategorie/dotace/', locale, ctx)).toBe(false);
       expect(allowInMirror('/novinky/kategorie/legislativa/', locale, ctx)).toBe(false);
     }
-    for (const locale of MIRROR_LOCALES) {
+    for (const locale of launchedIn('/novinky')) {
       expect(allowInMirror('/novinky/fendt-1050-vario-rekordni-priplatek/', locale, ctx)).toBe(true);
     }
   });

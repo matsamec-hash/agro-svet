@@ -13,12 +13,12 @@ import { isLaunchedPath, isPrerenderedOnlyPath, isNoindexPath } from '../i18n/ut
 import { isLockedSectionPath, HIDDEN_NEWS_CATEGORIES } from '../i18n/nav';
 import { isRetiredLocale } from '../i18n/config';
 
-export type MirrorLocale = 'sk' | 'uk' | 'pl' | 'de';
+export type MirrorLocale = 'sk' | 'uk' | 'pl' | 'de' | 'en';
 
 /** Všechny jazyky, které kdy sitemapa zrcadlila — včetně stažených. Slouží jen
  *  k tomu, aby typ a data (HIDDEN_NEWS_CATEGORIES, howto overlaye) zůstaly
  *  kompletní; zrcadlí se podle MIRROR_LOCALES níž. */
-export const ALL_MIRROR_LOCALES: readonly MirrorLocale[] = ['sk', 'uk', 'pl', 'de'];
+export const ALL_MIRROR_LOCALES: readonly MirrorLocale[] = ['sk', 'uk', 'pl', 'de', 'en'];
 
 /** Jazyky, které se REÁLNĚ zrcadlí do sitemapy. Pořadí je závazné: každý mirror
  *  vylučuje už zrcadlené cesty těch před ním, aby se mirror nezrcadlil sám do

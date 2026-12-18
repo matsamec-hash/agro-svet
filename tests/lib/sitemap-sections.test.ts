@@ -19,6 +19,7 @@ describe('sitemapSection', () => {
     expect(sitemapSection('https://agro-svet.cz/uk/plodiny/pshenytsia/')).toBe('uk');
     expect(sitemapSection('https://agro-svet.cz/pl/plemena/')).toBe('pl');
     expect(sitemapSection('https://agro-svet.cz/de/stroje/fendt/')).toBe('de');
+    expect(sitemapSection('https://agro-svet.cz/en/znacky/')).toBe('en');
   });
 
   it('homepage a neznámé sekce padají do ostatni', () => {
