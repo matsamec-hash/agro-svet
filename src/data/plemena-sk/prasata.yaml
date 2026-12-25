@@ -3,6 +3,84 @@ name: Prasa domáce
 name_plural: Plemená prasiat
 description: |
   Prehľad plemien prasiat chovaných v Českej republike a Európe. Materské plemená (Biele ušľachtilé, Česká landrasa) tvoria základ chovov, otcovské línie (Pietrain, Duroc, Hampshire) zabezpečujú svalnatosť a kvalitu mäsa. Dataset zahŕňa pôvod, hmotnosť, plodnosť a hlavné chovné znaky vrátane českého pôvodného Přeštického čiernostrakaného.
+# SEO blok rozcestníka (pozri docs/seo-bod2-2026-12-25.md). Šablóna ho vykreslí len ak je vyplnený.
+seo_title: "Plemená ošípaných a druhy prasiat: materské a otcovské"
+seo_description: "Plemená ošípaných: materské (biele ušľachtilé, landras) a otcovské (duroc, hampshire, pietrain), české a staré plemená. Samec a samica prasaťa."
+intro: |
+  <p><strong>Domáce prasatá (ošípané) sa chovajú ako materské a otcovské plemená.</strong>
+  Materské plemená – <a href="/sk/plemena/prasata/bile-uslechtile/">biele ušľachtilé</a> a landras – dávajú plodné prasnice,
+  otcovské – <a href="/sk/plemena/prasata/duroc/">duroc</a>, <a href="/sk/plemena/prasata/hampshire/">hampshire</a>
+  a <a href="/sk/plemena/prasata/pietrain/">pietrain</a> – svalnatosť a prírastok potomstva. Pôvodné české plemeno je
+  <a href="/sk/plemena/prasata/prestice-cernostrakate/">přeštické čiernostrakané prasa</a>. Prehľad s ďalšími plemenami
+  je nižšie, katalóg všetkých plemien pod ním.</p>
+sections:
+  - h2: Druhy prasiat – materské a otcovské plemená
+    html: |
+      <p>Pod hľadaným „druhy prasiat“ sa myslia plemená. V chovoch sa rozlišujú podľa toho, na čo slúžia:
+      <strong>materské</strong> sa vyberajú pre plodnosť a materské vlastnosti, <strong>otcovské</strong>
+      pre svalnatosť, prírastok a kvalitu mäsa. Materské prasnice sa krížia s otcovským kancom a výsledné
+      prasiatka idú do výkrmu.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Skupina</th><th>Plemená</th><th>Čím sú známe</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Materské</strong></td>
+            <td><a href="/sk/plemena/prasata/bile-uslechtile/">Biele ušľachtilé</a>, biele mäsové, slovenský landras domáci,
+            čiernostrakaté; v Česku české biele ušľachtilé a <a href="/sk/plemena/prasata/ceska-landrasa/">česká landrasa</a></td>
+            <td>Vysoká reprodukčná úžitkovosť, mliečnosť, konštitučná pevnosť. Biele mäsové plemeno bolo vyšľachtené na Slovensku
+            a uznané v roku 1980.</td></tr>
+          <tr><td><strong>Otcovské</strong></td>
+            <td><a href="/sk/plemena/prasata/duroc/">Duroc</a>, <a href="/sk/plemena/prasata/hampshire/">Hampshire</a>,
+            <a href="/sk/plemena/prasata/pietrain/">Pietrain</a>, slovenské mäsové, belgický a nemecký landras, York;
+            v Česku duroc, <a href="/sk/plemena/prasata/bile-otcovske/">biele otcovské</a> a pietrain</td>
+            <td>Výkrmové a jatočné parametre, svalnatosť a kvalita mäsa. Pri pietraine sa v českom programe CzePig používajú len
+            zvieratá odolné voči stresu (genotyp NN).</td></tr>
+          <tr><td><strong>Pôvodné české</strong></td>
+            <td><a href="/sk/plemena/prasata/prestice-cernostrakate/">Přeštické čiernostrakané</a></td>
+            <td>Národný genetický zdroj Česka, pomalší rast, mäso s mramorovaním (přeštická šunka).</td></tr>
+          <tr><td><strong>Staré a gastronomické plemená</strong></td>
+            <td><a href="/sk/plemena/prasata/mangalica/">Mangalica</a>, <a href="/sk/plemena/prasata/berkshire/">Berkshire</a>,
+            <a href="/sk/plemena/prasata/tamworth/">Tamworth</a>, <a href="/sk/plemena/prasata/gloucester-old-spot/">Gloucester Old Spot</a>,
+            <a href="/sk/plemena/prasata/iberico/">Iberské prasa</a>, <a href="/sk/plemena/prasata/cinta-senese/">Cinta Senese</a></td>
+            <td>U nás vzácne alebo len v dovážanom mäse a šunkách. Cenené mramorované mäso a tuk.</td></tr>
+          <tr><td><strong>Divoké a miniatúrne</strong></td>
+            <td><a href="/sk/plemena/prasata/divoke-prase/">Divé prasa</a>, <a href="/sk/plemena/prasata/vietnamske-brisate/">Vietnamské bríšaté prasa</a></td>
+            <td>Divé prasa je predok všetkých domácich prasiat, vietnamské bríšaté sa chová hlavne ako maznáčik.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Zdroje: <a href="https://moodle.uniag.sk/pluginfile.php/13001/mod_resource/content/1/Plemena%20osipane.pdf" target="_blank" rel="noopener nofollow">učebný materiál SPU v Nitre – Plemená ošípaných</a>
+      (plemená na Slovensku), <a href="https://www.schpcm.cz/pkonline/CzePig/czepig_default.aspx" target="_blank" rel="noopener nofollow">Svaz chovatelů prasat – CzePig</a>
+      (české mateřské ČBU a ČL, otcovské D, BO a P).</p>
+  - h2: Samec, samica a mláďa prasaťa
+    html: |
+      <p>Nevykastrovaný samec domáceho prasaťa je <strong>kanec</strong>, vykastrovaný <strong>brav</strong>. Samica sa volá
+      <strong>prasnica</strong> (v užšom zmysle sviňa, ak už porodila), mladá prasnica prasnička. Mláďa v období cicania
+      je ciciak, po odstave do veku 4 mesiacov odstavča.</p>
+      <p class="src">Zdroj: <a href="https://sk.wikipedia.org/wiki/Prasa_dom%C3%A1ce" target="_blank" rel="noopener nofollow">Wikipédia – Prasa domáce</a>.</p>
+faq:
+  - q: Aké druhy prasiat existujú?
+    a: >
+      „Druhy prasiat“ sú v skutočnosti plemená jedného druhu – prasaťa domáceho (<em>Sus scrofa domestica</em>), ktoré pochádza
+      z <a href="/sk/plemena/prasata/divoke-prase/">divého prasaťa</a> (<em>Sus scrofa</em>). V chovoch sa plemená delia na
+      materské a otcovské.
+  - q: Ktoré plemená ošípaných sú materské a ktoré otcovské?
+    a: >
+      Podľa učebného materiálu SPU v Nitre patria medzi materské plemená biele ušľachtilé, biele mäsové, landras domáci
+      a čiernostrakaté, medzi otcovské duroc, hampshire, slovenské mäsové, pietrain, belgický a nemecký landras a York.
+      V Česku sú v programe CzePig materské české biele ušľachtilé a česká landrasa, otcovské duroc, bílé otcovské a pietrain.
+  - q: Ako sa volá samec prasaťa?
+    a: >
+      Samec domáceho prasaťa sa volá kanec, vykastrovaný samec brav. Samica je prasnica (sviňa) a mláďatá sa podľa veku
+      volajú ciciak a odstavča.
+  - q: Koľko váži prasa domáce?
+    a: >
+      Podľa českej Wikipédie sa hmotnosť domáceho prasaťa pohybuje od 30 do 400 kg, porážková hmotnosť býva spravidla
+      80–120 kg. Podľa učebného materiálu SPU váži kanec bielej ušľachtilej ošípanej 300–320 kg a prasnica 220–250 kg.
+      Divoké prasa je ľahšie, pozri <a href="/sk/plemena/prasata/divoke-prase/">koľko váži diviak</a>.
+  - q: Aké je najväčšie prasa na svete?
+    a: >
+      Podľa <a href="https://www.guinnessworldrecords.com/news/2019/2/chinese-new-year-8-fantastic-pig-records-to-celebrate-the-year-of-the-pig-558428" target="_blank" rel="noopener nofollow">Guinnessovej knihy rekordov</a>
+      je najťažšie prasa v histórii Big Bill, prasa plemena Poland China s hmotnosťou 1 157 kg a dĺžkou 2,74 m.
+      Bežné plemená prasiat sú výrazne ľahšie.
 plemena:
 - slug: bile-uslechtile
   name: Biele ušľachtilé prasa
@@ -359,8 +437,6 @@ plemena:
   - maso
   - ostatni
   color: tmavo hnedá až čierna, štetinová srsť, hrebeňovitý chrbát
-  weight_male_kg: 200
-  weight_female_kg: 130
   description: |
     Divoký predok všetkých domácich prasiat. V ČR voľne žijúce ako lovná zver, ale tiež chované v oborách a na farmách pre produkciu zveriny. Mäso tmavé, chudé, s výraznou chuťou — cenená surovina pre reštaurácie a poľovnícke údeniny. Kríženie s domácim prasaťom (tzv. "kanec divočák") niekedy využívané pre špecializované produkty.
   wikipedia: https://cs.wikipedia.org/wiki/Prase_divok%C3%A9
@@ -369,12 +445,39 @@ plemena:
   image_credit: Valentin Panzirsch
   image_license: CC BY-SA 3.0 at
   image_source_url: https://commons.wikimedia.org/wiki/File:Wildschwein,_N%C3%A4he_Pulverstampftor.jpg
+  h1: Divoké prasa (diviak, Sus scrofa)
+  seo_title: 'Divoké prasa: koľko váži diviak, kanec a bachyňa'
+  seo_description: 'Koľko váži diviak? Spravidla samce 50 – 190 kg, samice 35 – 160 kg; vo väčšine Európy samce 75 – 100 kg. Latinsky Sus scrofa, rekordy a poľovnícke názvy.'
+  answer: |
+    <p><strong>Diviak lesný (<em>Sus scrofa</em>) váži spravidla 50 – 190 kg (samec, kanec) a 35 – 160 kg (samica, bachyňa).</strong>
+    Vo väčšine Európy majú samce v priemere 75 – 100 kg a samice 60 – 80 kg; najväčšie kusy v západnej a strednej Európe dosahujú
+    okolo 200 kg (kanec) a 120 kg (bachyňa). Najťažšie zaznamenané kance mali 277 kg (Francúzsko, 1999) a takmer 300 kg (Rumunsko, Rusko).</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Zdroj / oblasť</th><th>Kanec (samec)</th><th>Bachyňa (samica)</th></tr></thead>
+      <tbody>
+        <tr><td>Slovenská Wikipédia – spravidla</td><td>50 – 190 kg</td><td>35 – 160 kg</td></tr>
+        <tr><td>Väčšina Európy (priemer)</td><td>75 – 100 kg</td><td>60 – 80 kg</td></tr>
+        <tr><td>Východná Európa (priemer)</td><td>110 – 130 kg</td><td>95 kg</td></tr>
+        <tr><td>Západná a stredná Európa – najväčšie kusy</td><td>200 kg</td><td>120 kg</td></tr>
+        <tr><td>Karpaty – v niektorých oblastiach podľa slovenskej Wikipédie</td><td>až 350 kg</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Zdroje: <a href="https://sk.wikipedia.org/wiki/Diviak_lesn%C3%BD" target="_blank" rel="noopener nofollow">Wikipédia – Diviak lesný</a>,
+    <a href="https://en.wikipedia.org/wiki/Wild_boar" target="_blank" rel="noopener nofollow">Wikipedia – Wild boar</a> (hmotnosti podľa oblastí),
+    <a href="https://cs.wikipedia.org/wiki/Prase_divok%C3%A9" target="_blank" rel="noopener nofollow">Wikipedie – Prase divoké</a> (rekordy 277 kg a takmer 300 kg).
+    Údaje sa v literatúre líšia podľa oblasti, ročného obdobia a veku zvierat.</p>
   body: |
     <h2>Prasa divé (diviak) — pôvodný predok domácich prasiat</h2>
     <p><strong>Prasa divé</strong> (<em>Sus scrofa</em>), ľudovo <strong>diviak</strong> alebo „divé prasa", je voľne žijúci druh, z ktorého bola domestikáciou odvodená všetky <a href="/sk/plemena/prasata/">domáce plemená prasiat</a>. V poľovníckej reči sa označuje ako <strong>čierna zver</strong>. V Slovenskej republike patrí medzi najrozšírenejšiu raticovú zver a početne stále rastie.</p>
 
     <h3>Ako spoznať divé prasa</h3>
-    <p>Diviak má tmavohnedú až čiernu štetinovú srsť, charakteristický hrebeňovitý chrbát a pretiahnutý rypák. Kanci dorastajú okolo 200 kg, bachyne zhruba 130 kg. Od domáceho prasaťa sa líši mohutnejšou prednou časťou tela, kratšími nohami a výraznými klami u dospelých kancov.</p>
+    <p>Diviak má tmavohnedú až čiernu štetinovú srsť, charakteristický hrebeňovitý chrbát a pretiahnutý rypák. Od domáceho prasaťa sa líši mohutnejšou prednou časťou tela, kratšími nohami a výraznými klami u dospelých kancov. Diviak lesný býva dlhý 0,9 až 1,8 m. Typickú hmotnosť podľa oblastí nájdete v prehľade vyššie.</p>
+
+    <h3>Samec, samica a mláďa – poľovnícke názvy</h3>
+    <p>Samec diviaka sa nazýva <strong>kanec</strong>, samica <strong>bachyňa</strong>. Mladý kanec do veku 2. roku života sa nazýva <strong>lanštiak</strong>, mláďatá sú <strong>prasce</strong>.</p>
+
+    <h3>Čím sa diviak živí</h3>
+    <p>Prasa divé je typický všežravec. Podľa českej Wikipédie požiera trávu, hľuzy, orechy, bobule, korene, hmyz, malé plazy aj mršiny. Zdroj: <a href="https://cs.wikipedia.org/wiki/Prase_divok%C3%A9" target="_blank" rel="noopener nofollow">Wikipedie – Prase divoké</a>.</p>
 
     <h3>Chov a produkcia zveriny</h3>
     <p>Okrem voľne žijúcej populácie sa prasa divé chová v oborách a na farmách pre produkciu <strong>zveriny</strong> — tmavého, chudého mäsa s výraznou chuťou, ceneného v gastronómii a poľovníckych údeninách. Krížením s domácim prasaťom (tzv. „kanec diviak") vznikajú špecializované produkty. Ak hľadáte chovné zvieratá alebo zverinu, <a href="/bazar/?category=zvirata&amp;q=divok%C3%A9%20prase">pozrite si ponuku v Agro bazári</a>.</p>
@@ -384,7 +487,16 @@ plemena:
       Odborný (atlasový) názov je <strong>prasa divé</strong>, latinsky <em>Sus scrofa</em>. V bežnej reči sa používa tvar „divé prasa" aj označenie <strong>diviak</strong>, v poľovníctve potom „čierna zver". Ide o ten istý druh — divého predka domácich prasiat.
   - q: Koľko váži divé prasa?
     a: |
-      Dospelý kanec diviaka dorastá zhruba 200 kg, bachyne približne 130 kg. Hmotnosť kolíše podľa veku, lokality a dostupnosti potravy.
+      Podľa slovenskej Wikipédie spravidla 50 – 190 kg (kanec, samec) a 35 – 160 kg (bachyňa, samica). Vo väčšine Európy majú dospelé samce v priemere 75 – 100 kg a samice 60 – 80 kg; najväčšie kusy v západnej a strednej Európe dosahujú okolo 200 kg, resp. 120 kg. Hmotnosť kolíše podľa veku, lokality a dostupnosti potravy.
+  - q: Koľko váži diviak alebo kanec najviac?
+    a: |
+      Slovenská Wikipédia uvádza, že v niektorých oblastiach, napríklad v Karpatoch, môžu samce dosiahnuť až 350 kg. Najťažší doložený kanec vo Francúzsku (1999) vážil 277 kg a v Rumunsku a Rusku boli zaznamenané samce s hmotnosťou takmer 300 kg.
+  - q: Ako sa volá samec a samica diviaka?
+    a: |
+      Samec je <strong>kanec</strong>, samica <strong>bachyňa</strong>. Mladý kanec do 2. roku života je lanštiak, mláďatá sú prasce.
+  - q: Čo žerie divé prasa?
+    a: |
+      Je to všežravec: tráva, hľuzy, orechy, bobule, korene, hmyz, malé plazy aj mršiny.
   - q: Dá sa divé prasa chovať na farme?
     a: |
       Áno. Prasa divé sa chová v oborách a na farmách pre produkciu zveriny. Chov podlieha poľovníckym a veterinárnym predpisom; mäso (zverina) je tmavé, chudé a vyhľadávané reštauráciami aj výrobcami poľovníckych údenín.

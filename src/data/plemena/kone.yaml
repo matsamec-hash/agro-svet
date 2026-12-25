@@ -5,6 +5,113 @@ description: >
   Plemena koní v České republice — teplokrevní sportovní, chladnokrevní tažní,
   pony, ušlechtilí a regionální rasy. Zahrnuje domácí i importovaná plemena.
 
+# SEO blok rozcestníku (viz docs/seo-bod2-2026-12-25.md): title/description jazykem
+# hledajících, přímá odpověď, přehled teplokrevník × chladnokrevník (tažní) × pony, FAQ.
+# Šablona ho vykreslí jen když je vyplněný.
+seo_title: "Plemena koní: tažní, teplokrevní, pony – přehled a druhy"
+seo_description: "Plemena koní podle typu: tažní chladnokrevníci (norik, českomoravský belgik), teplokrevníci a sportovní koně, plnokrevníci a pony. Příklady a katalog."
+intro: |
+  <p><strong>Koně se podle temperamentu a stavby těla dělí na chladnokrevníky (tažní koně), teplokrevníky
+  (jezdecké a sportovní koně) a plnokrevníky; zvláštní skupinu tvoří pony, malí koně do 148 cm v kohoutku.</strong>
+  Mezi tažná plemena patří <a href="/plemena/kone/norik/">norik</a>, <a href="/plemena/kone/slezsky-norik/">slezský norik</a>,
+  <a href="/plemena/kone/czech-moravsky-kun/">českomoravský belgik</a>, <a href="/plemena/kone/ardenny/">ardenský kůň</a>,
+  <a href="/plemena/kone/perseron/">perseron</a> a <a href="/plemena/kone/shire/">shire</a>, mezi teplokrevníky
+  <a href="/plemena/kone/cesky-teplokrevnik/">český teplokrevník</a>, <a href="/plemena/kone/hannoversky-kun/">hannoverský</a>
+  a <a href="/plemena/kone/holsteiner/">holštýnský kůň</a>, mezi pony <a href="/plemena/kone/shetlandsky-pony/">shetlandský pony</a>
+  a <a href="/plemena/kone/welsh-pony/">welsh pony</a>. Přehled je níže, katalog všech plemen pod ním.</p>
+sections:
+  - h2: Druhy koní – tažní, teplokrevní a pony
+    html: |
+      <p>Plemeno koně se nejčastěji určuje podle <strong>temperamentu a využití</strong>. Tabulka řadí plemena z našeho
+      katalogu (odkazy vedou na jejich stránky) do skupin.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Skupina</th><th>Jak je poznáte</th><th>Plemena v katalogu</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chladnokrevní (tažní) koně</strong></td>
+            <td>Mohutná stavba těla, klidní a dobromyslní. Používají se nejčastěji jako tažní koně – v zemědělství, lese
+            a při těžkém tahu. Váží zpravidla 700 kg až 1 t.</td>
+            <td><a href="/plemena/kone/norik/">Norik</a>, <a href="/plemena/kone/slezsky-norik/">Slezský norik</a>,
+            <a href="/plemena/kone/czech-moravsky-kun/">Českomoravský belgik</a>, <a href="/plemena/kone/ardenny/">Ardenský kůň</a>,
+            <a href="/plemena/kone/perseron/">Perseron</a>, <a href="/plemena/kone/shire/">Shire</a></td></tr>
+          <tr><td><strong>Teplokrevní koně</strong></td>
+            <td>Ušlechtilejší stavba těla, živí. Používají se pod sedlem, ve sportu nebo jako všestranní užitkoví koně.
+            Jezdečtí koně váží 300 až 700 kg podle plemene.</td>
+            <td><a href="/plemena/kone/cesky-teplokrevnik/">Český teplokrevník</a>, <a href="/plemena/kone/hannoversky-kun/">Hannoverský kůň</a>,
+            <a href="/plemena/kone/holsteiner/">Holštýnský kůň</a>, <a href="/plemena/kone/oldenburg/">Oldenburský kůň</a>,
+            <a href="/plemena/kone/kws/">Nizozemský teplokrevník</a>, <a href="/plemena/kone/starokladrubsky-kun/">Starokladrubský kůň</a></td></tr>
+          <tr><td><strong>Plnokrevní koně</strong></td>
+            <td>Ušlechtilá plemena určená hlavně pro dostihy a vytrvalostní jezdectví.</td>
+            <td><a href="/plemena/kone/anglicky-plnokrevnik/">Anglický plnokrevník</a>, <a href="/plemena/kone/arab/">Arab</a></td></tr>
+          <tr><td><strong>Pony</strong></td>
+            <td>Malý kůň do 148 cm kohoutkové výšky. Vhodný pro děti a rekreační ježdění.</td>
+            <td><a href="/plemena/kone/shetlandsky-pony/">Shetlandský pony</a>, <a href="/plemena/kone/welsh-pony/">Welsh pony</a></td></tr>
+          <tr><td><strong>Menší horská a severská plemena</strong></td>
+            <td>Nenáročná, vytrvalá plemena nižšího vzrůstu (podle katalogu 138–148 cm).</td>
+            <td><a href="/plemena/kone/hucul/">Hucul</a>, <a href="/plemena/kone/haflinger/">Haflinger</a>,
+            <a href="/plemena/kone/islandsky-kun/">Islandský kůň</a>, <a href="/plemena/kone/fjordsky-kun/">Fjordský kůň</a></td></tr>
+          <tr><td><strong>Další jezdecká plemena</strong></td>
+            <td>Western a showring, barokní typ.</td>
+            <td><a href="/plemena/kone/quarter-horse/">American Quarter Horse</a>, <a href="/plemena/kone/appaloosa/">Appaloosa</a>,
+            <a href="/plemena/kone/friz/">Fríský kůň</a></td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Zdroje: <a href="https://cs.wikipedia.org/wiki/K%C5%AF%C5%88_dom%C3%A1c%C3%AD" target="_blank" rel="noopener nofollow">Wikipedie – Kůň domácí</a>
+      (dělení podle temperamentu, hmotnost), <a href="https://cs.wikipedia.org/wiki/Pony" target="_blank" rel="noopener nofollow">Wikipedie – Pony</a>
+      (hranice 148 cm), <a href="https://cs.wikipedia.org/wiki/Chladnokrevn%C3%ADk" target="_blank" rel="noopener nofollow">Wikipedie – Chladnokrevník</a>.</p>
+  - h2: Tažní koně – plemena chovaná v Česku
+    html: |
+      <p>Tažní koně jsou chladnokrevná plemena šlechtěná na těžkou práci. Dvě z nich jsou české a zařazená mezi genetické
+      zdroje České republiky: <strong>slezský norik</strong> (od roku 1995) a <strong>českomoravský belgický kůň</strong>
+      (od roku 1999). Používají se na těžký tah, v lese a v zemědělství, dnes také k hipoterapii a rekreačnímu ježdění.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Tažné plemeno</th><th>Původ</th><th>Poznámka</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/plemena/kone/slezsky-norik/">Slezský norik</a></td><td>Česko</td>
+            <td>Původně využíván pro polní a lesní práce, genetický zdroj ČR od roku 1995.</td></tr>
+          <tr><td><a href="/plemena/kone/czech-moravsky-kun/">Českomoravský belgik</a></td><td>Česko</td>
+            <td>Odvozen z belgického chladnokrevníka, vhodný pro těžkou tahovou práci, genetický zdroj ČR od roku 1999.</td></tr>
+          <tr><td><a href="/plemena/kone/norik/">Norik</a></td><td>Rakousko (Alpy)</td>
+            <td>Alpské tažné plemeno, odolné; chováno pro těžkou tahovou práci a v lesnictví.</td></tr>
+          <tr><td><a href="/plemena/kone/ardenny/">Ardenský kůň</a></td><td>Belgie, Francie</td>
+            <td>Jedno z nejstarších tažných plemen Evropy, klidný a mimořádně silný.</td></tr>
+          <tr><td><a href="/plemena/kone/perseron/">Perseron</a></td><td>Francie</td>
+            <td>Silný, inteligentní, snadno ovladatelný; v Česku vzácný.</td></tr>
+          <tr><td><a href="/plemena/kone/shire/">Shire</a></td><td>Velká Británie</td>
+            <td>Největší plemeno koní na světě; v Česku minoritní.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Zdroje: <a href="https://ifauna.cz/clanky/5740-geneticke-zdroje-ceske-republiky-chladnokrevni-kone.html" target="_blank" rel="noopener nofollow">iFauna – Genetické zdroje České republiky: chladnokrevní koně</a>,
+      <a href="https://cs.wikipedia.org/wiki/Chladnokrevn%C3%ADk" target="_blank" rel="noopener nofollow">Wikipedie – Chladnokrevník</a>.</p>
+faq:
+  - q: Jaká plemena koní jsou tažní?
+    a: >
+      Tažní koně jsou chladnokrevná plemena. Nejznámější jsou <a href="/plemena/kone/norik/">norik</a>,
+      <a href="/plemena/kone/slezsky-norik/">slezský norik</a>, <a href="/plemena/kone/czech-moravsky-kun/">českomoravský belgik</a>,
+      <a href="/plemena/kone/ardenny/">ardenský kůň</a>, <a href="/plemena/kone/perseron/">perseron</a> a
+      <a href="/plemena/kone/shire/">shire</a>. V Česku jsou slezský norik a českomoravský belgický kůň vedeni jako
+      genetické zdroje.
+  - q: Jaký je rozdíl mezi teplokrevníkem a chladnokrevníkem?
+    a: >
+      Chladnokrevní koně mají mohutnou stavbu těla, jsou klidní a dobromyslní a používají se nejčastěji jako tažní koně.
+      Teplokrevní koně mají ušlechtilejší stavbu těla, jsou živí a používají se pod sedlem, ve sportu nebo jako všestranní
+      užitkoví koně. Názvy odkazují na temperament, ne na skutečnou teplotu krve.
+  - q: Co je pony a do kolika centimetrů se měří?
+    a: >
+      Pony je malý kůň do 148 cm kohoutkové výšky. Typickými zástupci jsou
+      <a href="/plemena/kone/shetlandsky-pony/">shetlandský pony</a> a <a href="/plemena/kone/welsh-pony/">welsh pony</a>.
+  - q: Kolik váží kůň?
+    a: >
+      Podle České Wikipedie váží jezdečtí koně 300 až 700 kg podle plemene a tažní koně 700 kg až 1 tunu. Největší kůň
+      v historii byl pravděpodobně shirský kůň Sampson, který měřil 220 cm a vrcholnou váhu odhadovali na 1 500 kg.
+  - q: Kolik plemen koní se chová v Česku?
+    a: >
+      Ministerstvo zemědělství k 14. 4. 2026 evidovalo šlechtitelské programy pro 24 plemen a populací koňovitých,
+      například český teplokrevník, starokladrubský kůň, norický kůň, slezský norický kůň, českomoravský belgický kůň,
+      anglický plnokrevník, arabský kůň, hafling nebo huculský kůň.
+  - q: Které je největší plemeno koní?
+    a: >
+      <a href="/plemena/kone/shire/">Shire</a> je považován za největší plemeno koní na světě.
+
 plemena:
   # ========== TEPLOKREVNÍ / SPORTOVNÍ ==========
   - slug: cesky-teplokrevnik

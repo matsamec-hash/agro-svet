@@ -6,6 +6,96 @@ description: >
   kombinovaná. Kromě komerčních plemen zahrnuje i české regionální a krajové
   rasy.
 
+# SEO blok rozcestníku (viz docs/seo-bod2-2026-12-25.md): title/description jazykem
+# hledajících, přímá odpověď, přehled podle užitkovosti, FAQ. Šablona ho vykreslí jen
+# když je vyplněný.
+seo_title: "Plemena ovcí: masná, mléčná a vlnařská – přehled druhů"
+seo_description: "Plemena ovcí podle užitkovosti: masná (suffolk, texel), mléčná (východofríská, lacaune), vlnařská a kombinovaná. Která se chovají v ČR."
+intro: |
+  <p><strong>Plemena ovcí se podle užitkovosti dělí na masná, mléčná, vlnařská a kombinovaná.</strong>
+  Na maso se v Česku chovají například <a href="/plemena/ovce/suffolk/">suffolk</a>,
+  <a href="/plemena/ovce/texel/">texel</a>, <a href="/plemena/ovce/charollais/">charollais</a>,
+  <a href="/plemena/ovce/hampshire/">hampshire</a> nebo <a href="/plemena/ovce/dorper/">dorper</a>,
+  na mléko <a href="/plemena/ovce/vychodofrizska/">východofríská ovce</a> a
+  <a href="/plemena/ovce/lacaune/">lacaune</a>, vlnu dává především
+  <a href="/plemena/ovce/merino/">merino</a> a kombinovanou užitkovost mají původní
+  <a href="/plemena/ovce/sumavska/">šumavská ovce</a> a <a href="/plemena/ovce/valaska/">valaška</a>.
+  Přehled s příklady je níže, katalog všech plemen pod ním.</p>
+sections:
+  - h2: Druhy ovcí podle užitkovosti
+    html: |
+      <p>Ovce se nechovají jen „na maso“. Plemena se liší tím, k čemu je chovatel potřebuje: jehněčí maso,
+      mléko na sýry, vlna, nebo všechno trochu. Tabulka řadí plemena z našeho katalogu (odkazy vedou na
+      jejich stránky) a doplňuje další plemena, která se v Česku chovají.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Užitkovost</th><th>Plemena</th><th>Čím jsou známá</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Masná</strong></td>
+            <td><a href="/plemena/ovce/suffolk/">Suffolk</a>, <a href="/plemena/ovce/texel/">Texel</a>,
+            <a href="/plemena/ovce/charollais/">Charollais</a>, <a href="/plemena/ovce/hampshire/">Hampshire</a>,
+            <a href="/plemena/ovce/dorper/">Dorper</a>, <a href="/plemena/ovce/beltex/">Beltex</a>;
+            dále berrichon du Cher, oxford down, clun forest, německá černohlavá ovce</td>
+            <td>Chovají se na jehněčí maso. Suffolk je nejrozšířenější masné plemeno v Evropě, texel má nízký obsah tuku,
+            dorperovi vlna přirozeně opadává.</td></tr>
+          <tr><td><strong>Mléčná</strong></td>
+            <td><a href="/plemena/ovce/vychodofrizska/">Východofríská ovce</a>, <a href="/plemena/ovce/lacaune/">Lacaune</a></td>
+            <td>Ovčí mléko na sýry a brynzu. Východofríská ovce je nejvýkonnější mléčné plemeno, lacaune je základ sýra Roquefort.</td></tr>
+          <tr><td><strong>Vlnařská a vlnařsko-masná</strong></td>
+            <td><a href="/plemena/ovce/merino/">Merino</a>, <a href="/plemena/ovce/merinolandschaf/">Merinolandschaf</a></td>
+            <td>Jemná vlna a maso. V Česku má chov pro vlnu kvůli nízkým výkupním cenám jen okrajový význam.</td></tr>
+          <tr><td><strong>Kombinovaná (původní a horská)</strong></td>
+            <td><a href="/plemena/ovce/sumavska/">Šumavská ovce</a>, <a href="/plemena/ovce/valaska/">Valaška</a>;
+            dále zušlechtěná valaška, cigája, bergschaf, jacob, jurská ovce</td>
+            <td>Nenáročná plemena pro extenzivní pastvu, využívaná na maso, mléko i vlnu zároveň.</td></tr>
+          <tr><td><strong>Plodná</strong></td>
+            <td><a href="/plemena/ovce/romanov/">Romanovská ovce</a>; dále olkuská ovce</td>
+            <td>Vysoká plodnost (u romanovské 2–4 jehňata ve vrhu), používá se i při křížení.</td></tr>
+          <tr><td><strong>Okrasná a hobby</strong></td>
+            <td><a href="/plemena/ovce/ovce-kamerunske/">Kamerunská ovce</a></td>
+            <td>Bezvlné plemeno pro malé hobby chovy.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Zdroje: <a href="https://cs.wikipedia.org/wiki/Ovce_dom%C3%A1c%C3%AD" target="_blank" rel="noopener nofollow">Wikipedie – Ovce domácí</a>
+      (seznam užitkových plemen chovaných v Česku, rozdělení podle užitkovosti),
+      <a href="https://www.schok.cz/" target="_blank" rel="noopener nofollow">Svaz chovatelů ovcí a koz</a>.</p>
+  - h2: Které ovce se chovají v Česku
+    html: |
+      <p>Ministerstvo zemědělství vedlo k 14. 4. 2026 u ovcí šlechtitelské programy pro 37 plemen a linií,
+      například suffolk, texel, charollais, hampshire, dorper, lacaune, východofrískou, merinolandschaf, šumavskou ovci,
+      valašskou ovci, zušlechtěnou valašku, cigáju nebo romanovskou ovci. Podle České Wikipedie ovce od 90. let
+      chovají většinou drobní chovatelé a v roce 2022 jich bylo v Česku 174 196.</p>
+      <p>Mezi původní regionální plemena patří <a href="/plemena/ovce/sumavska/">šumavská ovce</a> ze Šumavy,
+      vedená jako chráněná genetická rezerva, a horská <a href="/plemena/ovce/valaska/">valaška</a>.</p>
+      <p class="src">Zdroje: <a href="https://mze.gov.cz/public/portal/mze/-a93772---F3dDnpsL/uznana-chovatelska-sdruzeni-a-chovatelske-podniky-prasat-recognised-breed-societies-and-breeding-operations" target="_blank" rel="noopener nofollow">Ministerstvo zemědělství – Uznaná chovatelská sdružení a chovatelské podniky (verze 14. 4. 2026, oddíl Ovce)</a>,
+      <a href="https://cs.wikipedia.org/wiki/Ovce_dom%C3%A1c%C3%AD" target="_blank" rel="noopener nofollow">Wikipedie – Ovce domácí</a>.</p>
+faq:
+  - q: Jaká plemena ovcí jsou nejlepší na maso?
+    a: >
+      Z masných plemen chovaných v Česku uvádí česká Wikipedie suffolk, texel, charollais, hampshire, dorper,
+      berrichon du Cher, oxford down, clun forest a německou černohlavou ovci. <a href="/plemena/ovce/suffolk/">Suffolk</a>
+      je nejrozšířenější masné plemeno v Evropě, <a href="/plemena/ovce/texel/">texel</a> má nízký obsah tuku a vysoký
+      podíl libového masa a <a href="/plemena/ovce/dorper/">dorper</a> vlnu nepotřebuje, protože mu přirozeně opadává.
+      Které je „nejlepší“, záleží na pastvě, chovném cíli a odbytu jehňat.
+  - q: Která plemena ovcí jsou mléčná?
+    a: >
+      Mezi mléčná plemena patří <a href="/plemena/ovce/vychodofrizska/">východofríská ovce</a>, označovaná za
+      nejvýkonnější mléčné plemeno, a <a href="/plemena/ovce/lacaune/">lacaune</a>, ze které se získává mléko
+      pro sýr Roquefort. Ovčí mléko se zpracovává na sýry a brynzu.
+  - q: Kolik plemen ovcí se chová v Česku?
+    a: >
+      Ministerstvo zemědělství k 14. 4. 2026 evidovalo u ovcí šlechtitelské programy pro 37 plemen a linií
+      (u Svazu chovatelů ovcí a koz a u Dorper Asociace CZ). Většina z nich se chová v malých stádech drobných chovatelů.
+  - q: Která plemena ovcí se chovají kvůli vlně?
+    a: >
+      Vlnařské je <a href="/plemena/ovce/merino/">merino</a> s velmi jemnou vlnou, vlnu i maso dává
+      <a href="/plemena/ovce/merinolandschaf/">merinolandschaf</a>. Chov ovcí pro vlnu má v Česku vzhledem
+      k nízkým výkupním cenám jen okrajový význam.
+  - q: Jaké je původní české plemeno ovcí?
+    a: >
+      Typickým původním plemenem je <a href="/plemena/ovce/sumavska/">šumavská ovce</a> z Šumavy – nenáročné a odolné
+      plemeno vedené jako chráněná genetická rezerva. Z horských plemen se v Česku chová také
+      <a href="/plemena/ovce/valaska/">valaška</a>.
+
 plemena:
   # ========== MASNÁ PLEMENA ==========
   - slug: suffolk

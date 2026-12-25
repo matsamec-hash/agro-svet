@@ -3,6 +3,77 @@ name: Ovce
 name_plural: Plemená oviec
 description: |
   Plemená oviec chované v Českej republike — mäsové, vlnárske, mliečne a kombinované. Okrem komerčných plemien zahŕňa aj české regionálne a krajové rasy.
+# SEO blok rozcestníka (pozri docs/seo-bod2-2026-12-25.md). Šablóna ho vykreslí len ak je vyplnený.
+seo_title: "Plemená oviec: mäsové, mliečne a vlnárske – prehľad"
+seo_description: "Plemená oviec podľa úžitkovosti: mäsové (suffolk, texel), mliečne (východofrízska, lacaune), vlnárske a kombinované. Ktoré ovce sa chovajú na mäso."
+intro: |
+  <p><strong>Plemená oviec sa podľa úžitkovosti delia na mäsové, mliečne, vlnárske a kombinované.</strong>
+  Na mäso sa využívajú napríklad <a href="/sk/plemena/ovce/suffolk/">Suffolk</a>,
+  <a href="/sk/plemena/ovce/texel/">Texel</a>, <a href="/sk/plemena/ovce/charollais/">Charollais</a>,
+  Ile de France alebo Oxford Down, na mlieko <a href="/sk/plemena/ovce/vychodofrizska/">východofrízska ovca</a>
+  a <a href="/sk/plemena/ovce/lacaune/">lacaune</a>, na vlnu merino a kombinovanú úžitkovosť majú
+  zošľachtená valaška a cigája. Prehľad s príkladmi je nižšie, katalóg všetkých plemien pod ním.</p>
+sections:
+  - h2: Druhy oviec podľa úžitkovosti
+    html: |
+      <p>Ovce sa nechovajú len „na mäso“. Plemená sa líšia tým, na čo ich chovateľ potrebuje: jahňacie mäso, mlieko
+      na syry a bryndzu, vlnu, alebo od všetkého trochu. Tabuľka radí plemená z nášho katalógu (odkazy vedú na ich stránky)
+      a dopĺňa ďalšie plemená, ktoré sa chovajú na Slovensku.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Úžitkovosť</th><th>Plemená</th><th>Čím sú známe</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mäsové</strong></td>
+            <td><a href="/sk/plemena/ovce/suffolk/">Suffolk</a>, <a href="/sk/plemena/ovce/texel/">Texel</a>,
+            <a href="/sk/plemena/ovce/charollais/">Charollais</a>; ďalej Ile de France, Berrichon du Cher, Oxford Down</td>
+            <td>Chovajú sa na jahňacie mäso. Texel je špičkové mäsové plemeno z Holandska, Charollais patrí medzi najlepšie
+            mäsové plemená v Európe.</td></tr>
+          <tr><td><strong>Mliečne</strong></td>
+            <td><a href="/sk/plemena/ovce/vychodofrizska/">Východofrízska ovca</a>, <a href="/sk/plemena/ovce/lacaune/">Lacaune</a></td>
+            <td>Ovčie mlieko na syry a bryndzu. Lacaune dáva podľa slovenských učebných materiálov 350–550 l mlieka a patrí
+            do mäsovo-mliekového až mliekového typu.</td></tr>
+          <tr><td><strong>Vlnárske a vlnovo-mäsové</strong></td>
+            <td><a href="/sk/plemena/ovce/merino/">Merino</a> (slovenská merinka)</td>
+            <td>Jemná vlna a mäso; slovenská merinka je národné plemeno vlnovo-mäsového typu.</td></tr>
+          <tr><td><strong>Kombinované (pôvodné a horské)</strong></td>
+            <td><a href="/sk/plemena/ovce/valaska/">Valaška</a>, zošľachtená valaška, cigája</td>
+            <td>Mäsovo-mliekové typy; zošľachtená valaška aj cigája dávajú 80–100 l mlieka za dojnú periódu.
+            Chovajú sa najmä v podhorských a horských oblastiach.</td></tr>
+          <tr><td><strong>Plodné a kožušinové</strong></td>
+            <td><a href="/sk/plemena/ovce/romanov/">Romanovská ovca</a></td>
+            <td>Veľmi vysoko plodné plemeno (plodnosť 250–300 %), kožuchové.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Zdroje: <a href="https://sk.wikipedia.org/wiki/N%C3%A1rodn%C3%A9_plemen%C3%A1_Slovenska" target="_blank" rel="noopener nofollow">Wikipédia – Národné plemená Slovenska</a>,
+      <a href="https://moodle.uniag.sk/pluginfile.php/13243/mod_resource/content/1/Plemena%20oviec.pdf" target="_blank" rel="noopener nofollow">učebný materiál SPU v Nitre – Plemená oviec</a>.</p>
+  - h2: Ktoré ovce sa chovajú na Slovensku
+    html: |
+      <p>Za národné plemená Slovenska sa považujú cigája, slovenská merinka a zošľachtená valaška. Podľa učebných materiálov
+      SPU v Nitre sa na mäso povoľujú plemená Ile de France, Berrichon du Cher, Charollais, Suffolk, Oxford Down a Texel,
+      na mlieko východofrízska ovca a lacaune; chovajú sa aj Bergschaf a Zwartbles.</p>
+      <p>Vybrané národné plemená (podľa Wikipédie): cigája – baran 70–80 kg, bahnica 50–55 kg; slovenská merinka – baran 80–90 kg,
+      bahnica 60–65 kg; zošľachtená valaška – baran 65–75 kg, bahnica 45–50 kg.</p>
+      <p class="src">Zdroje: <a href="https://sk.wikipedia.org/wiki/N%C3%A1rodn%C3%A9_plemen%C3%A1_Slovenska" target="_blank" rel="noopener nofollow">Wikipédia – Národné plemená Slovenska</a>,
+      <a href="https://moodle.uniag.sk/pluginfile.php/13243/mod_resource/content/1/Plemena%20oviec.pdf" target="_blank" rel="noopener nofollow">učebný materiál SPU v Nitre – Plemená oviec</a>.</p>
+faq:
+  - q: Ktoré plemená oviec sú najlepšie na mäso?
+    a: >
+      Podľa učebných materiálov SPU v Nitre sa na Slovensku povoľujú mäsové plemená Ile de France, Berrichon du Cher,
+      Charollais, Suffolk, Oxford Down a Texel. <a href="/sk/plemena/ovce/texel/">Texel</a> je špičkové mäsové plemeno z Holandska
+      a <a href="/sk/plemena/ovce/charollais/">Charollais</a> patrí medzi najlepšie mäsové plemená v Európe. Ktoré je „najlepšie“,
+      závisí od pasienkov, chovateľského cieľa a odbytu jahniat.
+  - q: Ktoré plemená oviec sú mliečne?
+    a: >
+      Medzi mliečne plemená patria <a href="/sk/plemena/ovce/vychodofrizska/">východofrízska ovca</a> a
+      <a href="/sk/plemena/ovce/lacaune/">lacaune</a>. Ovčie mlieko sa spracúva na syry a bryndzu. Kombinované
+      plemená s mliečnou úžitkovosťou sú zošľachtená valaška a cigája.
+  - q: Ktoré plemená oviec sú národné slovenské?
+    a: >
+      Wikipédia uvádza ako národné plemená Slovenska cigáju (mäsovo-mliečny typ), slovenskú merinku (vlnovo-mäsový typ)
+      a zošľachtenú valašku (mäsovo-mliečny typ).
+  - q: Aké ovce sa chovajú kvôli vlne?
+    a: >
+      Vlnárske a vlnovo-mäsové je <a href="/sk/plemena/ovce/merino/">merino</a> a slovenská merinka s jemnou vlnou.
+      Zošľachtená valaška a cigája majú polohrubú a polojemnú vlnu, pôvodná valaška hrubú.
 plemena:
 - slug: suffolk
   name: Suffolk

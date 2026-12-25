@@ -34,6 +34,22 @@ export interface Plemeno {
   body?: string;
   /** Volitelné Q&A → FAQPage JSON-LD + viditelná sekce (mirror detailu strojů). */
   faq?: { q: string; a: string }[];
+  /**
+   * Volitelný SEO přepis detailu (jen když je vyplněný — ostatní plemena a jazyky
+   * zůstávají beze změny): <title>, meta description a H1 jazykem, kterým lidé hledají
+   * („iberské prase", „kolik váží divočák"), místo šablony „{name} — plemeno {druh}".
+   */
+  seo_title?: string;
+  seo_description?: string;
+  h1?: string;
+  /** Krátká přímá odpověď (HTML, 2–3 věty, smí obsahovat tabulku) — vykreslí se hned pod hero. */
+  answer?: string;
+}
+
+export interface DruhSekce {
+  h2: string;
+  /** HTML sekce (odstavce, tabulky, seznamy). Obsah z repa, ne od uživatelů. */
+  html: string;
 }
 
 export interface Druh {
@@ -42,6 +58,18 @@ export interface Druh {
   name_plural: string;
   description: string;
   plemena: Plemeno[];
+  /**
+   * Volitelný SEO blok rozcestníku druhu. Šablona vykreslí každé pole jen když existuje,
+   * takže druhy a jazyky bez něj (hovězí, pl/uk/de) zůstávají beze změny.
+   */
+  seo_title?: string;
+  seo_description?: string;
+  /** Krátká přímá odpověď (HTML) hned pod hero. */
+  intro?: string;
+  /** Přehledy (např. podle užitkovosti) — vykreslí se mezi odpovědí a mřížkou plemen. */
+  sections?: DruhSekce[];
+  /** Q&A → viditelná sekce + FAQPage JSON-LD (jen při ≥ 2 položkách). */
+  faq?: { q: string; a: string }[];
 }
 
 export interface PlemenoFlat extends Plemeno {

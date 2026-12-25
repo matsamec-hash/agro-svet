@@ -5,7 +5,7 @@ import { safeJsonLd } from '../../../lib/json-ld';
 export const prerender = false;
 import Layout from '../../../layouts/Layout.astro';
 import { getDruh, getUzitkovostLabels } from '../../../lib/plemena';
-import { itemListSchema } from '../../../lib/structured-data';
+import { itemListSchema, faqPageSchema } from '../../../lib/structured-data';
 import { useTranslations, getLocaleFromUrl, tf, BCP47 } from '../../../i18n/utils';
 import PhotoCredits from '../../../components/PhotoCredits.astro';
 import AiIllustrationBadge from '../../../components/AiIllustrationBadge.astro';
@@ -65,14 +65,26 @@ const plemenaListJsonLd = sorted.length > 0
       tf(locale, 'plem.druh.listName', { name: druh.name.toLowerCase() }),
     )
   : null;
+
+// SEO blok druhu (volitelný, plní se z YAML daného jazyka): přepis title/description,
+// přímá odpověď, přehledy a FAQ. Pole, které v YAML chybí, se nevykreslí — druhy
+// a jazyky bez něj (hovězí, pl/uk/de) zůstávají beze změny.
+const druhIntro = druh.intro ?? null;
+const druhSections = druh.sections ?? [];
+const faqItems = druh.faq && druh.faq.length >= 2 ? druh.faq : null;
+const faqJsonLd = faqItems ? faqPageSchema(faqItems) : null;
+const pageTitle = druh.seo_title ?? tf(locale, 'plem.druh.title', { name: druh.name_plural });
+const pageDesc = druh.seo_description ?? tf(locale, 'plem.druh.desc', { name: druh.name.toLowerCase(), desc: druh.description.slice(0, 140) });
 ---
 
 <Layout
-  title={tf(locale, 'plem.druh.title', { name: druh.name_plural })}
-  description={tf(locale, 'plem.druh.desc', { name: druh.name.toLowerCase(), desc: druh.description.slice(0, 140) })}
+  title={pageTitle}
+  description={pageDesc}
+  titleMaxLength={druh.seo_title ? 65 : undefined}
 >
   <script type="application/ld+json" is:inline set:html={safeJsonLd(jsonLd)} />
   {plemenaListJsonLd && <script type="application/ld+json" is:inline set:html={safeJsonLd(plemenaListJsonLd)} />}
+  {faqJsonLd && <script type="application/ld+json" is:inline set:html={safeJsonLd(faqJsonLd)} />}
   <div class="druh-page">
 
     <nav class="breadcrumb" aria-label="Cesta">
@@ -126,6 +138,21 @@ const plemenaListJsonLd = sorted.length > 0
       </div>
     </section>
 
+    {druhIntro && (
+      <section class="answer-card" aria-label={druh.name_plural}>
+        <div class="prose" set:html={druhIntro} />
+      </section>
+    )}
+
+    {druhSections.map((s) => (
+      <section class="ov-card">
+        <div class="prose">
+          <h2>{s.h2}</h2>
+          <Fragment set:html={s.html} />
+        </div>
+      </section>
+    ))}
+
     <h2 class="section-title">{t('plem.druh.section.plemena')} <span class="section-title-c">{sorted.length}</span></h2>
 
     <div class="plemena-grid">
@@ -174,6 +201,20 @@ const plemenaListJsonLd = sorted.length > 0
         );
       })}
     </div>
+
+    {faqItems && (
+      <section class="faq-card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">{t('plem.detail.faq.h2')}</h2>
+        <dl class="faq-list">
+          {faqItems.map((qa) => (
+            <div class="faq-item">
+              <dt>{qa.q}</dt>
+              <dd set:html={qa.a} />
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
 
     <!-- Miniatury v mřížce mají místo jen na plaketku „AI ilustrace"; jméno
          autora a licenci k nim nese souhrnný blok na konci stránky. Do bloku
@@ -365,6 +406,53 @@ const plemenaListJsonLd = sorted.length > 0
   }
   .druh-page .pc-foot svg{transition:transform .15s}
   .druh-page .plemeno-card:hover .pc-foot svg{transform:translateX(3px)}
+
+  /* SEO blok druhu: přímá odpověď, přehledy, FAQ (jen když je v YAML) */
+  .druh-page .answer-card, .druh-page .ov-card, .druh-page .faq-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);
+    padding:22px 24px;box-shadow:var(--sh-1);margin-bottom:18px;
+  }
+  .druh-page .answer-card{border-left:5px solid var(--yellow);background:var(--bg-cream)}
+  .druh-page .faq-card{margin-top:32px;margin-bottom:0}
+  .druh-page .faq-card > h2{
+    font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;
+    margin:0 0 14px;line-height:1.1;color:var(--ink);
+  }
+  .druh-page .prose{color:var(--body);font-size:16px;line-height:1.7}
+  .druh-page .prose :global(h2){
+    font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;
+    color:var(--ink);line-height:1.15;margin:0 0 12px;
+  }
+  .druh-page .prose :global(h3){
+    font-family:'Chakra Petch',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;
+    color:var(--ink);margin:22px 0 8px;
+  }
+  .druh-page .prose :global(p){margin:0 0 12px}
+  .druh-page .prose :global(p:last-child){margin-bottom:0}
+  .druh-page .prose :global(ul){margin:0 0 12px;padding-left:20px}
+  .druh-page .prose :global(li){margin:0 0 6px}
+  .druh-page .prose :global(strong){color:var(--ink);font-weight:600}
+  .druh-page .prose :global(a){
+    color:#0A5E2E;text-decoration:underline;text-decoration-color:rgba(11,122,59,.35);
+    text-underline-offset:2px;font-weight:500;
+  }
+  .druh-page .prose :global(a:hover){text-decoration-color:#0B7A3B;background:var(--yellow-soft)}
+  .druh-page .prose :global(p.src){font-size:13px;line-height:1.5;color:var(--muted);margin-top:14px}
+  .druh-page .prose :global(.tbl-wrap){overflow-x:auto;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+  .druh-page .prose :global(table){width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;min-width:520px}
+  .druh-page .prose :global(th){
+    text-align:left;font:600 12px 'Chakra Petch',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);background:#FBFAF4;padding:10px 12px;border-bottom:2px solid var(--line-2);
+  }
+  .druh-page .prose :global(td){padding:10px 12px;border-bottom:1px dashed var(--line);vertical-align:top}
+  .druh-page .prose :global(tbody tr:last-child td){border-bottom:0}
+  .druh-page .faq-list{margin:0;padding:0;display:flex;flex-direction:column}
+  .druh-page .faq-item{padding:16px 0;border-bottom:1px dashed var(--line)}
+  .druh-page .faq-item:first-child{padding-top:0}
+  .druh-page .faq-item:last-child{border-bottom:0;padding-bottom:0}
+  .druh-page .faq-item dt{font:600 16px/1.4 'Chakra Petch',sans-serif;color:var(--ink);margin:0 0 8px;letter-spacing:-.005em}
+  .druh-page .faq-item dd{margin:0;font-size:15px;line-height:1.65;color:var(--body)}
+  .druh-page .faq-item dd :global(a){color:#0A5E2E;text-decoration:underline;text-underline-offset:2px}
 
   .druh-page .big-cta{
     margin-top:32px;padding:36px;border-radius:var(--r-xl);
